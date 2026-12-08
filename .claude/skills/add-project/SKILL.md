@@ -26,6 +26,7 @@ Ask for whatever is missing:
 - Folder: `assets/img/projects/<slug>/`, where `<slug>` is a short lowercase id (also used for `tab-<slug>` and `panel-<slug>`).
 - For each photo N, make `<slug>-N-900.webp` and `<slug>-N-1600.webp` (900 and 1600 px wide, quality about 80). Keep the real `width`/`height` of the 1600 file in the `<img>` tag.
 - A film poster is `<slug>-film.webp` at 1280×720.
+- When done, run `python3 tools/check_images.py`. It must report 0 problems.
 - Write Hebrew `alt` text that describes what is actually in each photo.
 
 ## 3. Edit `index.html` (Hebrew only)

@@ -6,4 +6,16 @@ As of Matanosh/Matan@3fb2178 (2026-11-16):
 - After each change: axe check, Playwright pass at phone and desktop sizes in all three languages, commit, push, trigger the Render deploy, republish the Claude artifact copy.
 - 2026-11-15: Lesson: test the phone menu after scrolling, not only at the top (bug fixed in commit 55ec011).
 
+## Images and videos (2026-12-08)
+
+Where each kind of file lives:
+- `assets/img/projects/<slug>/`: one folder per project. Photos are `<slug>-N-900.webp` and `<slug>-N-1600.webp`. The film or video poster is `<slug>-film.webp`. The large opening images are `<slug>-N-full.webp` and `<slug>-hero-<width>.webp`. Older single-size photos (GALE, E11EVEN) are `<slug>-N-800.webp`.
+- `assets/img/team/`: one photo per person, `<first-name>.webp`.
+- `assets/img/press/`: press clippings and TV thumbnails.
+- `assets/img/club/`: VIP club video posters (`club-poster-<lang>.webp`, `club-presenter-poster.webp`).
+- `assets/img/` itself holds only site-wide files: `favicon.png`, `og.jpg` (share preview), `msgroup-logo.png`.
+- `assets/video/`: the site's videos. `assets/press/`: press PDFs. `marketing/`: material made for outside the site.
+
+Before each commit, run `python3 tools/check_images.py`. It finds missing files, unused files, duplicates and badly named project images.
+
 Related: [hosting-and-domain](hosting-and-domain.md).
