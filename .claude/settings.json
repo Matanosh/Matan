@@ -76,6 +76,7 @@
     "markdown-html-skills@claude-code-skills": true,
     "compliance-os@claude-code-skills": true,
     "agent-launcher-skills@claude-code-skills": true,
-    "loop-library@claude-code-skills": true
+    "loop-library@claude-code-skills": true,
+    "agenthub@claude-code-skills": true
   }
 }
