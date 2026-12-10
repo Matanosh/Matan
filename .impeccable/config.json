@@ -5,5 +5,20 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dubai.html"
+        ],
+        "createdAt": "2026-12-10T06:07:59.283Z",
+        "reason": "Claude: static scan misses padding from dubai.css/site.css (sections 72-120px block + .wrap gutter, fact rows 22px, chips from site.css); desktop and phone screenshots on 2026-12-10 show ample inset"
+      }
+    ]
   }
 }
