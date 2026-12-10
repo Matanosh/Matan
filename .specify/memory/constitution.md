@@ -1,50 +1,122 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: (unratified template) → 1.0.0
+- Principles defined (all new):
+  I. Hebrew Source, Faithful Translations (RTL + EN/FR LTR)
+  II. Accessibility First (WCAG 2.1 AA)
+  III. No Build Step, Plain Files
+  IV. Privacy by Default (No Third-Party Trackers)
+  V. Honest Content
+- Added sections: Technical Constraints; Development Workflow & Quality Gates; Governance
+- Removed sections: none
+- Templates: plan/spec/tasks templates read this file at runtime; no template edits required.
+- Deferred TODOs:
+  - TODO(GOOGLE_FONTS): pages load fonts from fonts.googleapis.com, a third-party request
+    that conflicts with Principle IV. Self-host the fonts in assets/ to comply.
+  - User input described the site as "bilingual EN/FR"; the repo is Hebrew-primary with EN/FR
+    generated from it. Principle I follows the repo. Confirm with the owner.
+-->
+
+# MS Group Global Website Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Hebrew Source, Faithful Translations
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- The Hebrew site (repo root, `lang="he"`, `dir="rtl"`) is the source of truth for all content.
+- The English (`/en/`) and French (`/fr/`) sites MUST be full, equal versions: every page,
+  section and form that exists in Hebrew MUST exist in both, with `lang` and `dir="ltr"` set.
+- EN/FR pages MUST be produced by `tools/build_i18n.py` and `tools/build_legal.py`; both MUST be
+  re-run after any Hebrew text change, and a failed string match MUST be fixed, not bypassed.
+- Every page MUST link to its counterparts in the other two languages and declare them with
+  `hreflang` alternates.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Rationale: the audience reads Hebrew first; translations drift unless generated from one source.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Accessibility First (WCAG 2.1 AA)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- Every page, in all three languages, on phone and desktop, MUST meet WCAG 2.1 Level AA.
+- Required at minimum: semantic landmarks and heading order; text alternatives for meaningful
+  images; full keyboard operation with visible focus; text contrast ≥ 4.5:1 (≥ 3:1 for large
+  text and UI parts); labelled form fields with announced errors; no content lost at 200% zoom
+  or 320px width.
+- Scroll-driven and animated effects MUST respect `prefers-reduced-motion` and MUST NOT be the
+  only way to reach content.
+- The accessibility statement pages (`accessibility.html` in each language) MUST stay accurate
+  to the site's real state.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: accessibility is a legal duty in Israel and a mark of the premium standard the brand
+promises.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. No Build Step, Plain Files
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- The published site MUST be plain static HTML, CSS and JavaScript that works when its files are
+  served as they are: no bundler, transpiler, framework runtime or server code.
+- Deployment MAY only copy files (see `render.yaml`). Local helper scripts in `tools/` MAY
+  generate committed HTML (translations, checks), but their output MUST be committed and readable
+  as plain files.
+- New dependencies loaded by pages MUST be vendored into `assets/`, not pulled from a CDN.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: the owner edits through Claude, not as a developer; the site must host anywhere for
+free and every page must stay editable as a plain file.
+
+### IV. Privacy by Default (No Third-Party Trackers)
+
+- Pages MUST NOT load analytics, ad pixels, session recorders, social widgets or any other
+  third-party tracking script, iframe or beacon.
+- Pages MUST NOT make requests to third-party hosts at load time; fonts, images and scripts are
+  served from the site's own origin.
+- The site MUST NOT set non-essential cookies or use browser storage to identify visitors.
+- Any personal data collected (the consultation form) MUST go only where the privacy policy says,
+  and the privacy pages MUST be updated in the same change that alters data handling.
+- Any exception requires a constitution amendment naming the host, the data it receives and why.
+
+Rationale: investors trust a firm that does not sell them out; fewer third parties also means
+fewer legal and performance risks.
+
+### V. Honest Content
+
+- The site MUST NOT present invented facts: prices, figures, project details, testimonials,
+  contacts and company claims MUST come from the owner or a named source.
+- A feature that is not wired up MUST NOT pretend to work (e.g. a form whose destination is
+  undecided MUST NOT claim the request was sent).
+- AI-generated images MUST follow `docs/policies/ai-images-policy.md`.
+
+Rationale: credibility is the product; one false number undoes the professional first impression.
+
+## Technical Constraints
+
+- Platform: static site on Render (`render.yaml`), domain `global.msgp.co.il`.
+- Languages: Hebrew (RTL, root), English (`/en/`), French (`/fr/`).
+- Layouts MUST work in both directions; prefer logical CSS properties (`margin-inline-start`, etc.)
+  over physical left/right.
+- No horizontal page scroll at any width from 320px upward.
+- Brand tokens, type and components follow `DESIGN.md`; product facts follow `PRODUCT.md`.
+
+## Development Workflow & Quality Gates
+
+Before a change is published:
+
+1. If Hebrew text changed, `tools/build_i18n.py` and `tools/build_legal.py` have been run and
+   their output committed.
+2. `node tools/site_check.mjs` passes for all pages × languages × {phone, desktop}: no JS errors,
+   no broken local files, no horizontal scroll, working phone menu, and no axe-core violations
+   at WCAG AA (axe-core MUST be installed for the gate to count).
+3. A network check confirms no request leaves the site's own origin (Principle IV).
+4. New claims or figures are traced to a source (Principle V).
+
+Work is tracked in GitHub Issues on `Matanosh/Matan` (see `docs/agents/issue-tracker.md`).
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution overrides other practice documents where they conflict; `PRODUCT.md`,
+  `DESIGN.md` and `CLAUDE.md` give runtime guidance within it.
+- Every spec, plan and review MUST check compliance with the five principles; any deviation MUST
+  be written down with its reason in the plan's complexity/deviation section and approved by the
+  owner.
+- Amendments: edit this file through `/speckit-constitution`, state the reason, get the owner's
+  approval, and commit with a message naming the new version.
+- Versioning: MAJOR for removing or redefining a principle; MINOR for a new principle or section
+  or materially wider guidance; PATCH for wording and clarifications.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-10
