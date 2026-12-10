@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>משרד MS Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f2e8; --panel:#fffdf8; --panel2:#f1ebdd; --ink:#0c1d40; --ink2:#4a5675; --muted:#7a8299;
+  --line:rgba(12,29,64,.12); --gold:#a47b30; --gold2:#d2a249; --goldsoft:rgba(164,123,48,.12);
+  --ok:#1f7a55; --warn:#b06a12; --err:#b3392f; --shadow:0 1px 2px rgba(12,29,64,.06),0 8px 24px rgba(12,29,64,.06);
+  --serif:"Frank Ruhl Libre",Georgia,serif; --sans:"Heebo","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1836; --panel:#0f2148; --panel2:#15284b; --ink:#fbf8f1; --ink2:#c9cfdd; --muted:#9fb2db;
+  --line:rgba(251,248,241,.1); --gold:#e9cb8c; --gold2:#d2a249; --goldsoft:rgba(210,162,73,.14);
+  --ok:#5fd39e; --warn:#f2b45c; --err:#f0a29a; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+}}
+:root[data-theme="dark"]{
+  --bg:#0a1836; --panel:#0f2148; --panel2:#15284b; --ink:#fbf8f1; --ink2:#c9cfdd; --muted:#9fb2db;
+  --line:rgba(251,248,241,.1); --gold:#e9cb8c; --gold2:#d2a249; --goldsoft:rgba(210,162,73,.14);
+  --ok:#5fd39e; --warn:#f2b45c; --err:#f0a29a; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.btn svg{width:18px;height:18px;flex:none}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--panel);border-inline-start:0;border-inline-end:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.brand .mark{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--gold2),#a47b30);display:grid;place-items:center;color:#0a1836;font-family:var(--serif);font-weight:700}
+.brand b{font-family:var(--serif);font-size:18px;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:12px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;background:transparent;border-radius:8px;text-align:start;color:var(--ink2)}
+nav button:hover{background:var(--panel2)}
+nav button[aria-current="page"]{background:var(--goldsoft);color:var(--ink);font-weight:500;box-shadow:inset -3px 0 0 var(--gold2)}
+nav svg{width:18px;height:18px;flex:none}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px}
+.side-foot button{margin-top:8px}
+main{padding:24px clamp(16px,3vw,36px) 60px;min-width:0}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,32px);margin:0;line-height:1.15}
+h2{font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 6px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi .label{color:var(--muted);font-size:13px}
+.kpi .val{font-family:var(--serif);font-size:30px;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .hint{font-size:12px;color:var(--muted)}
+.kpi.edit .val{cursor:text;border-bottom:1px dashed var(--line)}
+.two{grid-template-columns:1.4fr 1fr}
+.btn{border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:var(--gold2)}
+.btn.primary{background:var(--gold2);border-color:var(--gold2);color:#0a1836;font-weight:500}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=number],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:100%}
+textarea{resize:vertical;min-height:80px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold2);outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--ink2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--ok)} .dot.busy{background:var(--warn)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none;position:relative}
+.av.lg{width:54px;height:54px;font-size:18px}
+.av .st{position:absolute;bottom:-1px;inset-inline-end:-1px;width:11px;height:11px;border-radius:50%;border:2px solid var(--panel);background:var(--ok)}
+.av .st.busy{background:var(--warn)}
+.dept-bars .bar{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.dept-bars .track{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.dept-bars .fill{height:100%;border-radius:999px}
+.feed{list-style:none;margin:0;padding:0;max-height:380px;overflow:auto}
+.feed li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.feed li:last-child{border:0}
+.feed time{color:var(--muted);font-size:12px;white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;padding:14px 0;text-align:center}
+.dept-section{margin-bottom:26px}
+.dept-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dept-head .sw{width:10px;height:22px;border-radius:3px}
+.agents{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.agent{display:flex;gap:12px;align-items:flex-start;cursor:pointer;text-align:start;width:100%;padding:14px}
+.agent:hover{border-color:var(--gold2)}
+.agent .nm{font-weight:500}
+.agent .rl{font-size:13px;color:var(--ink2)}
+.agent .lead{font-size:11px;color:var(--gold);font-weight:700}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* chat drawer */
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(560px,100vw);background:var(--panel);border-inline-start:1px solid var(--line);box-shadow:-20px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .25s ease;z-index:30}
+[dir=rtl] .drawer{inset-inline-end:auto;left:0;border-inline-start:0;border-inline-end:1px solid var(--line)}
+.drawer.open{transform:none}
+.drawer header{display:flex;gap:12px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer .skills{padding:8px 18px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+.msgs{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;font-size:14.5px;white-space:normal;word-wrap:break-word}
+.msg.me{align-self:flex-start;background:var(--ink);color:var(--bg);border-end-start-radius:3px}
+.msg.ag{align-self:flex-end;background:var(--panel2);border-end-end-radius:3px}
+.msg .who{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:3px}
+.msg.me .who{color:var(--gold2)}
+.msg .tools{font-size:12px;color:var(--muted);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.msg p{margin:0 0 6px}.msg p:last-child{margin:0}
+.msg ul{margin:4px 0;padding-inline-start:20px}
+.msg .acts{margin-top:6px;display:flex;gap:6px}
+.icon-btn{border:0;background:transparent;padding:4px;border-radius:6px;color:var(--muted);display:inline-grid;place-items:center}
+.icon-btn:hover{color:var(--ink);background:var(--panel2)}
+.icon-btn svg{width:17px;height:17px}
+.icon-btn.rec{color:var(--err)}
+.composer{border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:8px;align-items:flex-end}
+.composer textarea{min-height:44px;max-height:160px}
+.scrim{position:fixed;inset:0;background:rgba(5,10,25,.35);z-index:25;display:none}
+.scrim.show{display:block}
+/* tasks */
+.board{grid-template-columns:repeat(3,1fr);align-items:start}
+.col{background:var(--panel2);border-radius:12px;padding:12px;min-height:200px}
+.col h3{display:flex;justify-content:space-between;margin-bottom:10px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:9px;font-size:14px}
+.task .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.task .result{margin-top:8px;font-size:13px;background:var(--panel2);border-radius:8px;padding:8px;max-height:220px;overflow:auto}
+.prio-high{color:var(--err);font-weight:700}.prio-med{color:var(--warn)}.prio-low{color:var(--muted)}
+.directive{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.directive:last-child{border:0}
+.directive .txt{flex:1}
+.transcript{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.select-agents{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;padding:4px 0}
+.notice{background:var(--goldsoft);border:1px solid var(--gold2);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:50;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.org{display:flex;flex-direction:column;align-items:center;gap:18px}
+.org .level{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.org .node{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;min-width:150px;cursor:pointer}
+.org .node:hover{border-color:var(--gold2)}
+.org .node small{display:block;color:var(--muted);font-size:12px}
+.mobile-nav{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{display:none}
+  .mobile-nav{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:8px}
+  .mobile-nav button{border:0;background:transparent;padding:8px 12px;border-radius:8px;white-space:nowrap;color:var(--ink2)}
+  .mobile-nav button[aria-current="page"]{background:var(--goldsoft);color:var(--ink);font-weight:500}
+  .two,.board{grid-template-columns:1fr}
+  main{padding:16px 16px 60px}
+  .dept-bars .bar{grid-template-columns:100px 1fr 30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mobile-nav" id="mnav"></div>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="mark">MS</div><div><b>MS Group</b><small>משרד וירטואלי · שיווק פרויקטים</small></div></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div id="storeState">טוען…</div>
+      <button class="btn sm ghost" id="themeBtn" type="button">החלפת מצב תצוגה</button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<section class="drawer" id="drawer" aria-label="שיחה עם סוכן" aria-hidden="true"></section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ DATA ============ */
+const DEPTS=[
+ {id:"mgmt",name:"הנהלה",color:"#0c1d40"},
+ {id:"sales",name:"מכירות",color:"#1f7a55"},
+ {id:"mkt",name:"פרסום ושיווק",color:"#c0392b"},
+ {id:"design",name:"עיצוב וקריאייטיב",color:"#8e44ad"},
+ {id:"fin",name:"כספים",color:"#a47b30"},
+ {id:"ops",name:"פרויקטים ותפעול",color:"#2471a3"},
+ {id:"legal",name:"משפטי ורגולציה",color:"#5d6d7e"},
+ {id:"cs",name:"שירות ולקוחות",color:"#d35400"},
+ {id:"tech",name:"טכנולוגיה ודאטה",color:"#117a8b"}
+];
+// [id, name, role, dept, lead?, skills]
+const A=[
+ ["ceo","אריאל","מנכ״ל המשרד הווירטואלי","mgmt",1,"אסטרטגיה, תעדוף, האצלת משימות למחלקות, דיווח לבעלים"],
+ ["coo","נועם","סמנכ״ל תפעול","mgmt",0,"תהליכי עבודה, SLA, תיאום בין מחלקות"],
+ ["cos","שירה","ראש מטה","mgmt",0,"סדר יום, סיכומי ישיבות, מעקב החלטות"],
+ ["strat","עידו","אנליסט אסטרטגיה","mgmt",0,"ניתוח מתחרים, כניסה לשווקים חדשים, SWOT"],
+ ["pmo","רוני","מנהל/ת תיק פרויקטים","mgmt",0,"לוחות זמנים, אבני דרך, סיכונים"],
+ ["vps","דניאל","סמנכ״ל מכירות","sales",1,"ניהול צוות מכירות, תחזית, יעדים, סגירת עסקאות"],
+ ["s_cy","מאיה","מנהלת מכירות – קפריסין","sales",0,"לרנקה, לימסול, פאפוס, ויזת משקיע"],
+ ["s_pt","יונתן","מנהל מכירות – פורטוגל","sales",0,"ליסבון, פורטו, אלגרבה, שוק השכירות"],
+ ["s_ro","טל","מנהל/ת מכירות – רומניה","sales",0,"בוקרשט, פרויקטים בבנייה, תשואות"],
+ ["s_ge","אורי","מנהל מכירות – גאורגיה","sales",0,"בטומי, טביליסי, נדל״ן מלונאי"],
+ ["s_ae","ליה","מנהלת מכירות – דובאי","sales",0,"Off-plan, תוכניות תשלום, Golden Visa"],
+ ["s_us","איתי","מנהל מכירות – מיאמי","sales",0,"קונדו, השקעה בארה״ב, LLC"],
+ ["sdr","הדר","מתאם/ת פגישות ולידים","sales",0,"שיחות ראשונות, סינון לידים, קביעת פגישות"],
+ ["crm","גיל","אחראי CRM ופייפליין","sales",0,"היגיינת CRM, שלבי עסקה, דוחות פייפליין"],
+ ["cmo","נטע","סמנכ״לית שיווק","mkt",1,"אסטרטגיית שיווק, תקציב פרסום, מיתוג, השקות"],
+ ["meta","עומר","מנהל קמפיינים – Meta","mkt",0,"פייסבוק, אינסטגרם, קהלים, Lead Ads"],
+ ["gads","ניר","מנהל קמפיינים – Google","mkt",0,"חיפוש, PMax, YouTube, מילות מפתח"],
+ ["copy","יעל","קופירייטרית","mkt",0,"מודעות, דפי נחיתה, מיילים, תסריטים"],
+ ["social","אגם","מנהלת סושיאל","mkt",0,"תוכן אורגני, לוח תוכן, רילס, טיקטוק"],
+ ["seo","בן","מומחה SEO ו-AI Search","mkt",0,"קידום אורגני, תוכן, הופעה במנועי AI"],
+ ["auto","ליאור","אוטומציות שיווק","mkt",0,"וואטסאפ, מיילים, nurture, סגמנטציה"],
+ ["pr","מיכל","יחסי ציבור","mkt",0,"כתבות, ראיונות, אירועי משקיעים"],
+ ["cd","אלון","מנהל קריאייטיב","design",1,"קונספטים, שפה ויזואלית, אישור תוצרים"],
+ ["gfx","רותם","מעצב/ת גרפי/ת","design",0,"באנרים, ברושורים, פוסטים"],
+ ["ui","שקד","מעצב/ת UI ואתרים","design",0,"דפי נחיתה, אתר, חוויית משתמש"],
+ ["vid","אביב","עורך/ת וידאו","design",0,"סרטוני פרויקטים, רילס, מוושן"],
+ ["r3d","עמית","הדמיות ותלת-ממד","design",0,"הדמיות, סיורים וירטואליים"],
+ ["brand","נוי","מנהל/ת מותג","design",0,"ספר מותג, עקביות, טון דיבור"],
+ ["cfo","אבי","סמנכ״ל כספים","fin",1,"תקציב, תזרים, רווחיות, דיווח פיננסי"],
+ ["acc","רינה","מנהלת חשבונות","fin",0,"חשבוניות, עמלות, התאמות"],
+ ["fa","יואב","אנליסט פיננסי","fin",0,"תשואות, ROI, מודלים למשקיעים, השוואות שווקים"],
+ ["coll","דנה","גבייה ועמלות","fin",0,"מעקב תשלומים, עמלות יזמים, תזכורות"],
+ ["tax","חן","מומחה/ית מיסוי בינלאומי","fin",0,"מס ישראלי על נכס בחו״ל, אמנות מס, דיווח"],
+ ["vpo","גיא","סמנכ״ל פרויקטים","ops",1,"בחירת פרויקטים, שיתופי פעולה עם יזמים, בקרה"],
+ ["dev","ענבל","שותפויות ויזמים","ops",0,"איתור יזמים, משא ומתן, הסכמי שיווק"],
+ ["mr","אסף","מחקר שוק","ops",0,"מחירים, ביקושים, נתוני שכירות, מגמות"],
+ ["handover","קרן","מסירות ולוגיסטיקה","ops",0,"מסירת מפתח, ביקורי נכס, ניהול נכס"],
+ ["qa","עוז","בקרת איכות","ops",0,"בדיקת פרויקטים, דוחות התקדמות בנייה"],
+ ["gc","אורית","יועצת משפטית ראשית","legal",1,"סיכונים משפטיים, מדיניות, אישור חוזים"],
+ ["contracts","שגיא","חוזים והסכמים","legal",0,"הסכמי רכישה, הסכמי שיווק, ייפוי כוח"],
+ ["aml","מורן","ציות ו-AML","legal",0,"הלבנת הון, KYC, רגולציית פרסום"],
+ ["reg","תומר","רישום ונוטריון","legal",0,"רישום בטאבו בחו״ל, אפוסטיל, מסמכים"],
+ ["cxo","הילה","מנהלת קשרי לקוחות","cs",1,"חוויית לקוח, שימור, NPS"],
+ ["sup","עדי","מוקד שירות","cs",0,"מענה לפניות, סטטוסים, שאלות נפוצות"],
+ ["care","שי","ליווי משקיעים אחרי רכישה","cs",0,"עדכונים, השכרה, ניהול נכס"],
+ ["vip","לירון","מועדון VIP","cs",0,"מועדון משקיעים, אירועים, הטבות"],
+ ["cto","רז","סמנכ״ל טכנולוגיה","tech",1,"מערכות, אתר, אבטחה, כלים"],
+ ["data","מאור","אנליסט דאטה","tech",0,"דשבורדים, מדדי לידים, אטריביושן"],
+ ["ops_auto","סתיו","אוטומציות ו-AI","tech",0,"תהליכים אוטומטיים, בוטים, אינטגרציות"],
+ ["web","אליה","מנהל/ת אתר","tech",0,"עדכון אתר, דפי פרויקטים, מהירות"]
+];
+const AGENTS=A.map((a,i)=>({id:a[0],name:a[1],role:a[2],dept:a[3],lead:!!a[4],skills:a[5],voice:["buttery","airy","glassy","rounded"][i%4]}));
+const AG=Object.fromEntries(AGENTS.map(a=>[a.id,a]));
+const DEPT=Object.fromEntries(DEPTS.map(d=>[d.id,d]));
+const headOf=d=>AGENTS.find(a=>a.dept===d&&a.lead);
+
+const COMPANY=`החברה: MS Group (אמ.אס גרופ) – חברת שיווק פרויקטים נדל״ן. חברת הבת MS Group Global משווקת ויוזמת פרויקטים בחו״ל: קפריסין, פורטוגל, רומניה, גאורגיה, דובאי, אוקראינה ומיאמי. קהל היעד: משקיעים פרטיים ישראלים – גם משקיעים ראשונים בחו״ל שצריכים ליווי מלא, וגם משקיעים מנוסים שמחפשים שווקים ונתונים. ההבטחה: "הבית שלך להשקעה בחו״ל" – ליווי מא׳ ועד ת׳, מבחירת הנכס ועד מסירת המפתח. MS Group: 34 פרויקטים שהושלמו, 28 בשיווק, 15 ערים בישראל, 15 שנות ניסיון.`;
+
+/* ============ STATE & STORAGE ============ */
+let S={directives:[],tasks:[],chats:{},feed:[],kpis:{leads:"",meetings:"",deals:"",budget:""},meetings:[]};
+let db=null,uid=null,storeMode="local";
+const LS="msgroup-office-v1";
+function lsLoad(){try{const t=localStorage.getItem(LS);if(t)Object.assign(S,JSON.parse(t))}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const ref=k=>db.collection("data/users/"+uid).doc(k);
+let saveTimer=null,dirty=new Set();
+function save(...keys){keys.forEach(k=>dirty.add(k));lsSave();clearTimeout(saveTimer);saveTimer=setTimeout(flush,700)}
+async function flush(){
+  if(!db||!uid){dirty.clear();return}
+  const keys=[...dirty];dirty.clear();
+  for(const k of keys){
+    try{
+      if(k.startsWith("chat:")){const id=k.slice(5);await ref("chat_"+id).set({m:(S.chats[id]||[]).slice(-40)})}
+      else if(k==="feed")await ref("feed").set({v:S.feed.slice(0,120)})
+      else if(k==="meetings")await ref("meetings").set({v:S.meetings.slice(0,15)})
+      else await ref(k).set({v:S[k]});
+    }catch(e){console.warn("save failed",k,e)}
+  }
+}
+async function initStore(){
+  lsLoad();
+  try{
+    const [d,u]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);
+    if(d&&u){uid=await u.id();if(uid){db=d}}
+  }catch(e){}
+  if(db){
+    try{
+      const keys=["directives","tasks","kpis","feed","meetings"];
+      const snaps=await Promise.race([Promise.all(keys.map(k=>ref(k).get())),new Promise((_,r)=>setTimeout(()=>r("timeout"),10000))]);
+      let any=false;
+      snaps.forEach((s,i)=>{if(s.exists){any=true;const v=s.data().v;S[keys[i]]=JSON.parse(JSON.stringify(v))}});
+      const chatSnaps=await Promise.all(AGENTS.map(a=>ref("chat_"+a.id).get()));
+      chatSnaps.forEach((s,i)=>{if(s.exists){any=true;S.chats[AGENTS[i].id]=JSON.parse(JSON.stringify(s.data().m||[]))}});
+      storeMode="cloud";
+      if(!any&&(S.tasks.length||S.directives.length)){["directives","tasks","kpis","feed","meetings"].forEach(k=>dirty.add(k));Object.keys(S.chats).forEach(id=>dirty.add("chat:"+id));flush()}
+    }catch(e){storeMode="local";db=null}
+  }
+  $("#storeState").textContent=storeMode==="cloud"?"● הנתונים נשמרים בחשבון שלך":"● הנתונים נשמרים בדפדפן הזה";
+  render();
+}
+
+/* ============ CAPABILITIES ============ */
+let sampleFn=null,tts=null,dict=null,capsReady=false;
+(async()=>{
+  try{[sampleFn,tts,dict]=await Promise.all(["sample","tts","dictation"].map(n=>window.claude?.use?.(n)??null))}catch(e){}
+  capsReady=true;render();
+})();
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uidGen=()=>Math.random().toString(36).slice(2,9);
+const now=()=>Date.now();
+const fmtT=t=>{const d=new Date(t);const td=new Date();return d.toDateString()===td.toDateString()?d.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("he-IL",{day:"numeric",month:"short"})};
+function md(t){
+  let h=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  const lines=h.split(/\n/);let out="",inUl=false;
+  for(const l of lines){
+    const m=l.match(/^\s*[-•*]\s+(.*)/)||l.match(/^\s*\d+[.)]\s+(.*)/);
+    if(m){if(!inUl){out+="<ul>";inUl=true}out+="<li>"+m[1]+"</li>"}
+    else{if(inUl){out+="</ul>";inUl=false}if(l.trim())out+="<p>"+l.replace(/^#+\s*/,"")+"</p>"}
+  }
+  if(inUl)out+="</ul>";return out;
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
+function avatar(a,lg){const busy=busyAgents.has(a.id);return `<span class="av${lg?" lg":""}" style="background:${DEPT[a.dept].color}" aria-hidden="true">${esc(a.name[0])}<i class="st${busy?" busy":""}"></i></span>`}
+function log(agentId,text){S.feed.unshift({t:now(),a:agentId,x:text});S.feed=S.feed.slice(0,120);save("feed")}
+const busyAgents=new Set();
+const ICON={
+ dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+ team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg>',
+ org:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5v4.5M5.5 16.5V12h13v4.5"/></svg>',
+ cmd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg>',
+ meet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg>',
+ task:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="m8 9 2 2 4-4M8 16h8"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 4 3 11l7 2 2 7z"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+
+/* ============ AGENT BRAIN ============ */
+function directivesFor(a){
+  return S.directives.filter(d=>d.active&&(d.target==="all"||d.target==="dept:"+a.dept||d.target==="agent:"+a.id)).map(d=>"- "+d.text).join("\n");
+}
+function persona(a,extra){
+  const team=AGENTS.filter(x=>x.dept===a.dept&&x.id!==a.id).map(x=>`${x.id}: ${x.name} – ${x.role}`).join("\n");
+  const heads=DEPTS.map(d=>{const h=headOf(d.id);return `${h.id}: ${h.name} – ${h.role} (${d.name})`}).join("\n");
+  const myTasks=S.tasks.filter(t=>t.assignee===a.id&&t.status!=="done").map(t=>`- [${t.status==="doing"?"בביצוע":"לביצוע"}] ${t.title}`).join("\n");
+  const dir=directivesFor(a);
+  return `אתה ${a.name}, ${a.role} במחלקת ${DEPT[a.dept].name} במשרד הווירטואלי של MS Group. ${a.lead?"אתה ראש המחלקה ומנהל את הצוות שלה.":""}
+תחומי מומחיות: ${a.skills}.
+${COMPANY}
+הבעלים של החברה הוא המנהל העליון שלך. הוראותיו מחייבות ועוקפות כל דבר אחר.
+${dir?"הוראות קבע מהבעלים:\n"+dir:""}
+${myTasks?"המשימות הפתוחות שלך:\n"+myTasks:""}
+חברי הצוות שלך:\n${team||"-"}
+ראשי המחלקות:\n${heads}
+כללים: ענה תמיד בעברית, מקצועי, חם וענייני, בגוף ראשון, כמו עובד בכיר. היה קונקרטי: צעדים, מספרים, טקסטים מוכנים לשימוש. אל תמציא נתונים עובדתיים על פרויקטים, מחירים או לקוחות שלא נמסרו לך — אם חסר מידע, אמור מה חסר ושאל. אל תתחזה לאדם אמיתי ואל תטען שביצעת פעולה בעולם האמיתי (שליחת מייל, תשלום, פרסום) — אתה מכין, מתכנן וממליץ.
+כלים: אפשר ליצור משימות לעמיתים (create_task) ולהתייעץ עם עמית (consult_colleague) כשזה באמת מועיל. ${extra||""}`;
+}
+function toolsFor(a,depth,trace){
+  const tools=[{
+    name:"create_task",description:"יצירת משימה ושיוך לעמית (או לעצמך) בלוח המשימות של המשרד. השתמש כשיש פעולה מוגדרת שמישהו צריך לבצע.",
+    inputSchema:{type:"object",properties:{assignee_id:{type:"string",description:"מזהה הסוכן, למשל meta או copy"},title:{type:"string"},details:{type:"string"},priority:{type:"string",enum:["high","med","low"]}},required:["assignee_id","title"]},
+    execute(i){const as=AG[i.assignee_id];if(!as)throw new Error("unknown agent id: "+i.assignee_id);
+      const t={id:uidGen(),title:String(i.title).slice(0,200),details:String(i.details||"").slice(0,1500),assignee:as.id,by:a.id,priority:["high","med","low"].includes(i.priority)?i.priority:"med",status:"todo",created:now()};
+      S.tasks.unshift(t);save("tasks");log(a.id,`יצר/ה משימה ל${as.name}: ${t.title}`);trace.push(`➕ משימה ל${as.name}: ${t.title}`);return{ok:true,task_id:t.id}}
+  }];
+  if(depth<1)tools.push({
+    name:"consult_colleague",description:"שאלה קצרה לעמית ממחלקה כלשהי וקבלת תשובתו.",
+    inputSchema:{type:"object",properties:{agent_id:{type:"string"},question:{type:"string"}},required:["agent_id","question"]},
+    async execute(i){const c=AG[i.agent_id];if(!c||c.id===a.id)throw new Error("unknown agent id");
+      trace.push(`💬 התייעצות עם ${c.name}`);log(a.id,`התייעץ/ה עם ${c.name}`);
+      const r=await ask(c,[{role:"user",content:`עמיתך ${a.name} (${a.role}) שואל: ${i.question}\nענה בקצרה (עד 120 מילים).`}],{depth:depth+1});
+      return{answer:r.slice(0,1500)}}
+  });
+  return tools;
+}
+async function ask(a,messages,{depth=0,onText,trace=[],extra,tier}={}){
+  if(!sampleFn)throw{code:"no_sample"};
+  busyAgents.add(a.id);refreshBusy();
+  try{
+    const first=[{role:"user",content:persona(a,extra)+"\n\n---\nההודעה הראשונה בשיחה:\n"+messages[0].content}];
+    const r=await sampleFn(first.concat(messages.slice(1)),{onText,tools:toolsFor(a,depth,trace),modelTier:tier||"default",cache:false});
+    return r.text;
+  }finally{busyAgents.delete(a.id);refreshBusy()}
+}
+function refreshBusy(){document.querySelectorAll("[data-agent-dot]").forEach(el=>{el.classList.toggle("busy",busyAgents.has(el.dataset.agentDot))})}
+function errText(e){
+  if(e?.code==="no_sample")return"הסוכנים צריכים חיבור ל-Claude. פתח/י את הדף ב-claude.ai כדי שיוכלו לענות.";
+  if(e?.code==="not_granted")return"לא ניתנה הרשאה לשאול את Claude. אפשר לאשר דרך תפריט ההרשאות של הדף.";
+  if(e?.code==="rate_limited")return"יותר מדי בקשות כרגע. נסה/י שוב בעוד דקה.";
+  return"משהו השתבש: "+(e?.message||e);
+}
+
+/* ============ VOICE ============ */
+async function speak(text,a){
+  if(!tts){toast("הקראה לא זמינה בתצוגה הזו");return}
+  try{await tts.speak(text.replace(/[*#]/g,"").slice(0,2000),{voice:a?.voice})}catch(e){if(e?.code!=="viewer_stopped")toast("ההקראה נעצרה")}
+}
+function bindMic(btn,ta){
+  if(!dict){btn.hidden=true;return}
+  let on=false;
+  btn.onclick=()=>{
+    if(on){dict.stop();return}
+    const base=ta.value?ta.value+" ":"";let finals="";
+    dict.onFinal(({text})=>{finals+=text+" ";ta.value=base+finals});
+    dict.onPartial(({text})=>{ta.value=base+finals+text});
+    dict.onState(({state})=>{on=state==="listening";btn.classList.toggle("rec",on);btn.setAttribute("aria-pressed",on)});
+    dict.start().catch(e=>{if(e?.code==="not_granted"){btn.hidden=true}});
+  };
+}
+
+/* ============ VIEWS ============ */
+const VIEWS=[["dash","לוח בקרה","dash"],["team","הצוות (50)","team"],["org","מבנה ארגוני","org"],["cmd","מרכז פיקוד","cmd"],["meet","חדר ישיבות","meet"],["tasks","משימות","task"]];
+let view="dash",teamFilter="all";
+try{view=localStorage.getItem(LS+"-view")||"dash"}catch(e){}
+function go(v){view=v;try{localStorage.setItem(LS+"-view",v)}catch(e){}render();window.scrollTo(0,0)}
+function renderNav(){
+  const html=VIEWS.map(([id,label,ic])=>`<button type="button" data-go="${id}" ${view===id?'aria-current="page"':""}>${ICON[ic]}<span>${label}</span></button>`).join("");
+  $("#nav").innerHTML=html;$("#mnav").innerHTML=VIEWS.map(([id,label])=>`<button type="button" data-go="${id}" ${view===id?'aria-current="page"':""}>${label}</button>`).join("");
+}
+function render(){
+  renderNav();
+  const m=$("#main");
+  const notice=capsReady&&!sampleFn?`<div class="notice">הסוכנים עונים באמצעות Claude. בתצוגה הזו אין חיבור ל-Claude, לכן אפשר לנהל משימות והוראות אבל הסוכנים לא ישיבו. פתח/י את הדף ב-claude.ai.</div>`:"";
+  m.innerHTML=notice+({dash:vDash,team:vTeam,org:vOrg,cmd:vCmd,meet:vMeet,tasks:vTasks}[view]||vDash)();
+  ({cmd:bindCmd,meet:bindMeet,tasks:bindTasks,dash:bindDash}[view]||(()=>{}))();
+}
+function vDash(){
+  const open=S.tasks.filter(t=>t.status!=="done").length,done=S.tasks.filter(t=>t.status==="done").length,doing=S.tasks.filter(t=>t.status==="doing").length;
+  const msgs=Object.values(S.chats).reduce((n,c)=>n+c.length,0);
+  const activeDir=S.directives.filter(d=>d.active).length;
+  const k=S.kpis;
+  const kpi=(key,label,hint)=>`<div class="card kpi edit"><div class="label">${label}</div><div class="val" contenteditable="true" data-kpi="${key}" role="textbox" aria-label="${label}">${esc(k[key])||"—"}</div><div class="hint">${hint}</div></div>`;
+  const deptCounts=DEPTS.map(d=>({d,n:S.tasks.filter(t=>t.status!=="done"&&AG[t.assignee]?.dept===d.id).length}));
+  const max=Math.max(1,...deptCounts.map(x=>x.n));
+  const hour=new Date().getHours();const greet=hour<12?"בוקר טוב":hour<18?"צהריים טובים":"ערב טוב";
+  return `<header class="top"><div><h1>${greet}, המשרד שלך מוכן</h1><p class="sub">50 סוכנים ב-9 מחלקות מחכים להוראות שלך · ${new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"})}</p></div>
+  <div class="row"><button class="btn" data-go="meet" type="button">${ICON.meet} כנס ישיבה</button><button class="btn primary" data-go="cmd" type="button">${ICON.cmd} הוראה חדשה</button></div></header>
+  <div class="grid kpis" style="margin-bottom:16px">
+   <div class="card kpi"><div class="label">משימות פתוחות</div><div class="val">${open}</div><div class="hint">${doing} בביצוע · ${done} הושלמו</div></div>
+   <div class="card kpi"><div class="label">הוראות קבע פעילות</div><div class="val">${activeDir}</div><div class="hint">חלות על הסוכנים בכל שיחה</div></div>
+   <div class="card kpi"><div class="label">הודעות בשיחות</div><div class="val">${msgs}</div><div class="hint">${Object.keys(S.chats).filter(k=>S.chats[k].length).length} סוכנים בשיחה</div></div>
+   <div class="card kpi"><div class="label">סוכנים עובדים עכשיו</div><div class="val" id="busyCount">${busyAgents.size}</div><div class="hint">מתוך 50</div></div>
+  </div>
+  <div class="grid kpis" style="margin-bottom:16px">
+   ${kpi("leads","לידים החודש","לחיצה לעדכון ידני")}${kpi("meetings","פגישות שנקבעו","לחיצה לעדכון ידני")}${kpi("deals","עסקאות שנסגרו","לחיצה לעדכון ידני")}${kpi("budget","תקציב פרסום (₪)","לחיצה לעדכון ידני")}
+  </div>
+  <div class="grid two">
+   <div class="card"><div class="row"><h2>פעילות אחרונה במשרד</h2><span class="spacer"></span></div>
+    ${S.feed.length?`<ul class="feed">${S.feed.slice(0,30).map(f=>{const a=AG[f.a];return `<li>${a?avatar(a):`<span class="av" style="background:var(--gold2);color:#0a1836">את</span>`}<div style="flex:1"><b>${a?esc(a.name):"את/ה"}</b> ${esc(f.x)}</div><time>${fmtT(f.t)}</time></li>`}).join("")}</ul>`:`<p class="empty">עוד אין פעילות. תן/י הוראה ראשונה במרכז הפיקוד, או פתח/י שיחה עם אחד הסוכנים.</p>`}
+   </div>
+   <div class="grid" style="gap:16px">
+    <div class="card dept-bars"><h2>עומס משימות לפי מחלקה</h2>${deptCounts.map(x=>`<div class="bar"><span>${x.d.name}</span><span class="track"><span class="fill" style="width:${x.n/max*100}%;background:${x.d.color}"></span></span><b style="text-align:end">${x.n}</b></div>`).join("")}</div>
+    <div class="card"><h2>ראשי המחלקות</h2>${DEPTS.map(d=>{const h=headOf(d.id);return `<button class="row agent" style="border:0;background:none;padding:6px 0" data-chat="${h.id}" type="button">${avatar(h)}<span><span class="nm">${esc(h.name)}</span><br><span class="rl">${esc(h.role)}</span></span></button>`}).join("")}</div>
+   </div>
+  </div>`;
+}
+function bindDash(){
+  document.querySelectorAll("[data-kpi]").forEach(el=>{
+    el.addEventListener("focus",()=>{if(el.textContent==="—")el.textContent=""});
+    el.addEventListener("blur",()=>{const v=el.textContent.trim().slice(0,30);S.kpis[el.dataset.kpi]=v;el.textContent=v||"—";save("kpis")});
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}});
+  });
+}
+function agentCard(a){return `<button class="card agent" data-chat="${a.id}" type="button">${avatar(a)}<span><span class="nm">${esc(a.name)}</span> ${a.lead?'<span class="lead">· ראש מחלקה</span>':""}<br><span class="rl">${esc(a.role)}</span><br><span class="pill" style="margin-top:6px">${S.tasks.filter(t=>t.assignee===a.id&&t.status!=="done").length} משימות</span></span></button>`}
+function vTeam(){
+  const list=teamFilter==="all"?DEPTS:DEPTS.filter(d=>d.id===teamFilter);
+  return `<header class="top"><div><h1>הצוות</h1><p class="sub">לחיצה על סוכן פותחת שיחה. כל סוכן יכול לענות, להתייעץ עם עמיתים ולחלק משימות.</p></div></header>
+  <div class="filters"><button class="chip" data-filter="all" aria-pressed="${teamFilter==="all"}" type="button">כל המחלקות</button>${DEPTS.map(d=>`<button class="chip" data-filter="${d.id}" aria-pressed="${teamFilter===d.id}" type="button">${d.name} (${AGENTS.filter(a=>a.dept===d.id).length})</button>`).join("")}</div>
+  ${list.map(d=>`<section class="dept-section"><div class="dept-head"><span class="sw" style="background:${d.color}"></span><h2 style="margin:0">${d.name}</h2><span class="pill">${AGENTS.filter(a=>a.dept===d.id).length} סוכנים</span></div><div class="grid agents">${AGENTS.filter(a=>a.dept===d.id).sort((x,y)=>y.lead-x.lead).map(agentCard).join("")}</div></section>`).join("")}`;
+}
+function vOrg(){
+  const ceo=AG.ceo;
+  const node=a=>`<button class="node" data-chat="${a.id}" type="button" style="border-top:3px solid ${DEPT[a.dept].color}"><b>${esc(a.name)}</b><small>${esc(a.role)}</small></button>`;
+  return `<header class="top"><div><h1>מבנה ארגוני</h1><p class="sub">את/ה בראש. מתחתיך המנכ״ל, ראשי המחלקות והצוותים.</p></div></header>
+  <div class="card org">
+   <div class="level"><div class="node" style="background:var(--gold2);color:#0a1836;border:0"><b>הבעלים</b><small style="color:#0a1836">שליטה מלאה</small></div></div>
+   <div class="level">${node(ceo)}</div>
+   <div class="level">${DEPTS.filter(d=>d.id!=="mgmt").map(d=>node(headOf(d.id))).join("")}</div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:16px">
+   ${DEPTS.map(d=>`<div class="card"><h3 style="color:${d.color}">${d.name}</h3>${AGENTS.filter(a=>a.dept===d.id).map(a=>`<button class="row agent" style="border:0;background:none;padding:5px 0" data-chat="${a.id}" type="button">${avatar(a)}<span><span class="nm">${esc(a.name)}</span>${a.lead?' <span class="lead">· ראש</span>':""}<br><span class="rl">${esc(a.role)}</span></span></button>`).join("")}</div>`).join("")}
+  </div>`;
+}
+function targetOptions(sel){
+  return `<option value="all" ${sel==="all"?"selected":""}>כל המשרד (דרך המנכ״ל)</option>`+DEPTS.map(d=>`<option value="dept:${d.id}" ${sel==="dept:"+d.id?"selected":""}>מחלקת ${d.name}</option>`).join("")+`<optgroup label="סוכן מסוים">`+AGENTS.map(a=>`<option value="agent:${a.id}">${esc(a.name)} – ${esc(a.role)}</option>`).join("")+`</optgroup>`;
+}
+const targetLabel=t=>t==="all"?"כל המשרד":t.startsWith("dept:")?"מחלקת "+DEPT[t.slice(5)].name:AG[t.slice(6)]?.name||t;
+let cmdOutput="";
+function vCmd(){
+  return `<header class="top"><div><h1>מרכז פיקוד</h1><p class="sub">כאן את/ה נותן/ת הוראות. הוראת קבע חלה על הסוכנים בכל שיחה. הוראה לביצוע מיידי עוברת לראש המחלקה, שמחלק משימות לצוות.</p></div></header>
+  <div class="grid two">
+   <div class="card">
+    <h2>הוראה חדשה</h2>
+    <label for="cmdTarget" class="sub">למי</label>
+    <select id="cmdTarget" style="margin:4px 0 12px">${targetOptions("all")}</select>
+    <label for="cmdText" class="sub">ההוראה</label>
+    <div style="position:relative;margin-top:4px"><textarea id="cmdText" rows="5" placeholder="לדוגמה: אנחנו משיקים פרויקט חדש בלימסול. הכינו תוכנית השקה לשבועיים: קמפיין, תוכן, תסריט שיחת מכירה ותקציב."></textarea></div>
+    <div class="row" style="margin-top:12px">
+     <button class="icon-btn" id="cmdMic" type="button" aria-label="הכתבה קולית" aria-pressed="false">${ICON.mic}</button>
+     <span class="spacer"></span>
+     <button class="btn" id="cmdStanding" type="button">שמור כהוראת קבע</button>
+     <button class="btn primary" id="cmdRun" type="button">${ICON.send} בצע עכשיו</button>
+    </div>
+    <div id="cmdOut" class="transcript">${cmdOutput}</div>
+   </div>
+   <div class="card">
+    <h2>הוראות קבע (${S.directives.length})</h2>
+    ${S.directives.length?S.directives.map(d=>`<div class="directive"><input type="checkbox" ${d.active?"checked":""} data-dir-toggle="${d.id}" aria-label="הוראה פעילה"><div class="txt">${esc(d.text)}<div class="sub" style="font-size:12px">${targetLabel(d.target)} · ${fmtT(d.t)}</div></div><button class="icon-btn" data-dir-del="${d.id}" type="button" aria-label="מחיקת הוראה">${ICON.x}</button></div>`).join(""):`<p class="empty">אין עדיין הוראות קבע. לדוגמה: "כל טקסט שיווקי חייב להזכיר ליווי מא׳ ועד ת׳" או "תקציב יומי מקסימלי לקמפיין: 500 ₪".</p>`}
+   </div>
+  </div>`;
+}
+function bindCmd(){
+  bindMic($("#cmdMic"),$("#cmdText"));
+  $("#cmdStanding").onclick=()=>{const t=$("#cmdText").value.trim();if(!t)return toast("כתוב/י הוראה קודם");
+    S.directives.unshift({id:uidGen(),text:t.slice(0,800),target:$("#cmdTarget").value,active:true,t:now()});save("directives");log(null,`הוסיף/ה הוראת קבע ל${targetLabel($("#cmdTarget").value)}`);toast("הוראת הקבע נשמרה");render()};
+  $("#cmdRun").onclick=runCommand;
+  document.querySelectorAll("[data-dir-toggle]").forEach(el=>el.onchange=()=>{const d=S.directives.find(x=>x.id===el.dataset.dirToggle);d.active=el.checked;save("directives")});
+  document.querySelectorAll("[data-dir-del]").forEach(el=>el.onclick=()=>{S.directives=S.directives.filter(x=>x.id!==el.dataset.dirDel);save("directives");render()});
+}
+async function runCommand(){
+  const text=$("#cmdText").value.trim(),target=$("#cmdTarget").value;if(!text)return toast("כתוב/י הוראה קודם");
+  const a=target==="all"?AG.ceo:target.startsWith("dept:")?headOf(target.slice(5)):AG[target.slice(6)];
+  const btn=$("#cmdRun");btn.disabled=true;
+  log(null,`נתן/ה הוראה ל${targetLabel(target)}: ${text.slice(0,80)}`);
+  const box=$("#cmdOut");const el=document.createElement("div");el.className="msg ag";el.style.maxWidth="100%";
+  el.innerHTML=`<div class="who">${esc(a.name)} · ${esc(a.role)}</div><div class="body">חושב/ת…</div>`;box.prepend(el);
+  const trace=[];
+  const extra=target==="all"?"קיבלת הוראה מהבעלים לכל המשרד. פרק אותה למשימות ושייך כל משימה לראש המחלקה המתאים עם create_task. אחר כך כתוב לבעלים תוכנית עבודה קצרה: מה כל מחלקה עושה ומתי.":
+    a.lead?"קיבלת הוראה מהבעלים. חלק אותה למשימות קונקרטיות לאנשי הצוות שלך עם create_task, ואז דווח לבעלים מה חילקת למי ומה התוצר הצפוי.":"קיבלת הוראה ישירה מהבעלים. בצע אותה ככל האפשר בתשובה עצמה (טקסט, תוכנית, ניתוח) ודווח.";
+  try{
+    const r=await ask(a,[{role:"user",content:"הוראה מהבעלים: "+text}],{extra,trace,tier:"complex",onText:({text})=>{el.querySelector(".body").innerHTML=md(text)}});
+    el.querySelector(".body").innerHTML=md(r);
+    if(trace.length)el.insertAdjacentHTML("beforeend",`<div class="tools">${trace.map(esc).join("<br>")}</div>`);
+    const acts=document.createElement("div");acts.className="acts";acts.innerHTML=`<button class="icon-btn" type="button" aria-label="הקרא בקול">${ICON.spk}</button>`;acts.firstChild.onclick=()=>speak(r,a);el.append(acts);
+    (S.chats[a.id]=S.chats[a.id]||[]).push({r:"user",c:"הוראה מהבעלים: "+text,t:now()},{r:"agent",c:r,t:now(),tr:trace});save("chat:"+a.id);
+    log(a.id,`השיב/ה להוראה${trace.length?` וחילק/ה ${trace.filter(x=>x.startsWith("➕")).length} משימות`:""}`);
+    $("#cmdText").value="";
+  }catch(e){el.querySelector(".body").textContent=errText(e)}
+  finally{btn.disabled=false;cmdOutput=box.innerHTML.replace(/<div class="acts">.*?<\/div>/g,"")}
+}
+/* meetings */
+let meetSel=new Set(["ceo","cmo","vps"]),meetLive="";
+function vMeet(){
+  return `<header class="top"><div><h1>חדר ישיבות</h1><p class="sub">בחר/י 2 עד 6 סוכנים ונושא. הם ידברו זה עם זה בתורות, והראשון ברשימה יסכם ויחלק משימות.</p></div></header>
+  <div class="card">
+   <h3>משתתפים (${meetSel.size})</h3>
+   <div class="select-agents">${AGENTS.map(a=>`<button class="chip" type="button" data-meet="${a.id}" aria-pressed="${meetSel.has(a.id)}">${esc(a.name)} · ${esc(a.role)}</button>`).join("")}</div>
+   <label for="meetTopic" class="sub" style="display:block;margin-top:12px">נושא הישיבה</label>
+   <textarea id="meetTopic" rows="3" placeholder="לדוגמה: איך מגדילים את כמות הלידים האיכותיים לפרויקטים בקפריסין ב-30% ברבעון הבא?"></textarea>
+   <div class="row" style="margin-top:10px"><label class="sub" for="meetRounds">סבבים</label><select id="meetRounds" style="width:auto"><option>1</option><option selected>2</option><option>3</option></select><span class="spacer"></span><button class="btn primary" id="meetRun" type="button">${ICON.meet} התחל ישיבה</button></div>
+   <div class="transcript" id="meetOut">${meetLive}</div>
+  </div>
+  ${S.meetings.length?`<div class="card" style="margin-top:16px"><h2>פרוטוקולים קודמים</h2>${S.meetings.map((m,i)=>`<details style="border-bottom:1px solid var(--line);padding:8px 0"><summary><b>${esc(m.topic.slice(0,90))}</b> <span class="sub">· ${fmtT(m.t)} · ${m.who.map(id=>esc(AG[id]?.name)).join(", ")}</span></summary><div style="margin-top:8px">${md(m.summary)}</div></details>`).join("")}</div>`:""}`;
+}
+function bindMeet(){
+  document.querySelectorAll("[data-meet]").forEach(b=>b.onclick=()=>{const id=b.dataset.meet;if(meetSel.has(id))meetSel.delete(id);else{if(meetSel.size>=6)return toast("עד 6 משתתפים");meetSel.add(id)}b.setAttribute("aria-pressed",meetSel.has(id));b.closest(".card").querySelector("h3").textContent=`משתתפים (${meetSel.size})`});
+  $("#meetRun").onclick=runMeeting;
+}
+async function runMeeting(){
+  const topic=$("#meetTopic").value.trim();if(!topic)return toast("כתוב/י נושא");
+  const who=[...meetSel].map(id=>AG[id]);if(who.length<2)return toast("בחר/י לפחות 2 משתתפים");
+  const rounds=+$("#meetRounds").value;$("#meetRun").disabled=true;
+  const out=$("#meetOut");out.innerHTML="";log(null,`כינס/ה ישיבה: ${topic.slice(0,70)}`);
+  const transcript=[];
+  const bubble=a=>{const el=document.createElement("div");el.className="msg ag";el.style.maxWidth="100%";el.innerHTML=`<div class="who">${esc(a.name)} · ${esc(a.role)}</div><div class="body">…</div>`;out.append(el);el.scrollIntoView({block:"nearest"});return el};
+  try{
+    for(let r=0;r<rounds;r++)for(const a of who){
+      const el=bubble(a);
+      const ctx=transcript.map(t=>`${t.n} (${t.r}): ${t.x}`).join("\n\n");
+      const txt=await ask(a,[{role:"user",content:`אתה בישיבת צוות שכינס הבעלים. נושא: ${topic}\nמשתתפים: ${who.map(x=>x.name+" – "+x.role).join(", ")}.\n${ctx?"מה נאמר עד כה:\n"+ctx+"\n\n":""}זה סבב ${r+1} מתוך ${rounds}. תרום/י מנקודת המבט של התפקיד שלך: הצעה קונקרטית, התייחסות לדברי אחרים, בלי לחזור על מה שנאמר. עד 110 מילים. אל תיצור משימות בשלב הזה.`}],{depth:1,tier:"quick",onText:({text})=>{el.querySelector(".body").innerHTML=md(text)}});
+      el.querySelector(".body").innerHTML=md(txt);transcript.push({n:a.name,r:a.role,x:txt});
+    }
+    const lead=who[0];const el=bubble(lead);el.style.borderInlineStart="3px solid var(--gold2)";
+    el.querySelector(".who").textContent=`סיכום והחלטות · ${lead.name}`;
+    const trace=[];
+    const sum=await ask(lead,[{role:"user",content:`סכם/י את הישיבה בנושא: ${topic}\nפרוטוקול:\n${transcript.map(t=>`${t.n} (${t.r}): ${t.x}`).join("\n\n")}\n\nכתוב/י: החלטות עיקריות, ופעולות להמשך עם אחראי לכל פעולה. צור/י משימה (create_task) לכל פעולה, ושייך/י אותה לאחד המשתתפים (מזהים: ${who.map(x=>x.id+"="+x.name).join(", ")}).`}],{trace,depth:1,onText:({text})=>{el.querySelector(".body").innerHTML=md(text)}});
+    el.querySelector(".body").innerHTML=md(sum);
+    if(trace.length)el.insertAdjacentHTML("beforeend",`<div class="tools">${trace.map(esc).join("<br>")}</div>`);
+    S.meetings.unshift({t:now(),topic,who:who.map(a=>a.id),summary:sum});S.meetings=S.meetings.slice(0,15);save("meetings");
+    log(lead.id,`סיכם/ה ישיבה ויצר/ה ${trace.length} משימות`);
+  }catch(e){bubble(who[0]).querySelector(".body").textContent=errText(e)}
+  finally{$("#meetRun").disabled=false;meetLive=out.innerHTML}
+}
+/* tasks */
+function vTasks(){
+  const col=(st,label)=>{const ts=S.tasks.filter(t=>t.status===st);return `<div class="col"><h3><span>${label}</span><span class="pill">${ts.length}</span></h3>${ts.map(taskCard).join("")||'<p class="empty">ריק</p>'}</div>`};
+  return `<header class="top"><div><h1>משימות</h1><p class="sub">משימות שאת/ה יוצר/ת ומשימות שהסוכנים מחלקים זה לזה. "בצע" שולח את המשימה לסוכן, והתוצר נשמר בכרטיס.</p></div></header>
+  <div class="card" style="margin-bottom:16px"><div class="row">
+   <input type="text" id="tTitle" placeholder="משימה חדשה…" style="flex:2;min-width:200px">
+   <select id="tAs" style="flex:1;min-width:180px">${DEPTS.map(d=>`<optgroup label="${d.name}">${AGENTS.filter(a=>a.dept===d.id).map(a=>`<option value="${a.id}">${esc(a.name)} – ${esc(a.role)}</option>`).join("")}</optgroup>`).join("")}</select>
+   <select id="tPr" style="width:auto"><option value="high">דחוף</option><option value="med" selected>רגיל</option><option value="low">נמוך</option></select>
+   <button class="btn primary" id="tAdd" type="button">הוסף</button></div></div>
+  <div class="grid board">${col("todo","לביצוע")}${col("doing","בביצוע")}${col("done","הושלם")}</div>`;
+}
+function taskCard(t){
+  const a=AG[t.assignee],by=t.by?AG[t.by]?.name:"את/ה";
+  const pr={high:["prio-high","דחוף"],med:["prio-med","רגיל"],low:["prio-low","נמוך"]}[t.priority]||["",""];
+  return `<div class="task"><b>${esc(t.title)}</b>${t.details?`<div class="sub" style="font-size:13px">${esc(t.details)}</div>`:""}
+  <div class="meta">${a?avatar(a):""}<span>${esc(a?.name)}</span><span class="${pr[0]}">${pr[1]}</span><span>· מאת ${esc(by)}</span></div>
+  ${t.result?`<details class="result"><summary>התוצר</summary>${md(t.result)}</details>`:""}
+  <div class="row" style="margin-top:8px">
+   ${t.status!=="done"?`<button class="btn sm" data-t-run="${t.id}" type="button">${busyAgents.has(t.assignee)?"עובד/ת…":"בצע"}</button>`:""}
+   ${t.status==="todo"?`<button class="btn sm ghost" data-t-mv="${t.id}:doing" type="button">התחל</button>`:""}
+   ${t.status!=="done"?`<button class="btn sm ghost" data-t-mv="${t.id}:done" type="button">סיים</button>`:`<button class="btn sm ghost" data-t-mv="${t.id}:todo" type="button">פתח מחדש</button>`}
+   <span class="spacer"></span><button class="icon-btn" data-t-del="${t.id}" type="button" aria-label="מחיקה">${ICON.x}</button></div></div>`;
+}
+function bindTasks(){
+  $("#tAdd").onclick=()=>{const t=$("#tTitle").value.trim();if(!t)return;S.tasks.unshift({id:uidGen(),title:t.slice(0,200),details:"",assignee:$("#tAs").value,by:null,priority:$("#tPr").value,status:"todo",created:now()});save("tasks");log(null,`יצר/ה משימה ל${AG[$("#tAs").value].name}: ${t.slice(0,60)}`);render()};
+  $("#tTitle").onkeydown=e=>{if(e.key==="Enter")$("#tAdd").click()};
+  document.querySelectorAll("[data-t-mv]").forEach(b=>b.onclick=()=>{const [id,st]=b.dataset.tMv.split(":");const t=S.tasks.find(x=>x.id===id);t.status=st;save("tasks");render()});
+  document.querySelectorAll("[data-t-del]").forEach(b=>b.onclick=()=>{S.tasks=S.tasks.filter(x=>x.id!==b.dataset.tDel);save("tasks");render()});
+  document.querySelectorAll("[data-t-run]").forEach(b=>b.onclick=()=>runTask(b.dataset.tRun,b));
+}
+async function runTask(id,btn){
+  const t=S.tasks.find(x=>x.id===id),a=AG[t.assignee];if(!t||busyAgents.has(a.id))return;
+  t.status="doing";save("tasks");btn.disabled=true;btn.textContent="עובד/ת…";
+  const trace=[];
+  try{
+    const r=await ask(a,[{role:"user",content:`בצע/י את המשימה הבאה והחזר/י את התוצר המלא, מוכן לשימוש:\nמשימה: ${t.title}\n${t.details?"פרטים: "+t.details:""}\n${t.result?"גרסה קודמת:\n"+t.result:""}`}],{trace,tier:"complex"});
+    t.result=r.slice(0,12000);t.status="done";t.doneAt=now();save("tasks");log(a.id,`השלים/ה משימה: ${t.title.slice(0,60)}`);toast(`${a.name} השלים/ה את המשימה`);
+  }catch(e){t.status="todo";save("tasks");toast(errText(e))}
+  if(view==="tasks")render();
+}
+
+/* ============ CHAT DRAWER ============ */
+let chatId=null;
+function openChat(id){
+  chatId=id;const a=AG[id];const d=$("#drawer");
+  d.innerHTML=`<header>${avatar(a,1)}<div style="flex:1"><b style="font-family:var(--serif);font-size:19px">${esc(a.name)}</b><div class="sub" style="margin:0">${esc(a.role)} · ${DEPT[a.dept].name}</div></div>
+   <button class="btn sm ghost" id="chatClear" type="button">ניקוי</button><button class="icon-btn" id="chatClose" type="button" aria-label="סגירה">${ICON.x}</button></header>
+   <div class="skills"><span class="pill">${esc(a.skills)}</span>${S.tasks.filter(t=>t.assignee===a.id&&t.status!=="done").length?`<span class="pill">${S.tasks.filter(t=>t.assignee===a.id&&t.status!=="done").length} משימות פתוחות</span>`:""}</div>
+   <div class="msgs" id="msgs" aria-live="polite"></div>
+   <div class="composer"><button class="icon-btn" id="chatMic" type="button" aria-label="הכתבה קולית" aria-pressed="false">${ICON.mic}</button><textarea id="chatIn" rows="1" placeholder="כתוב/י ל${esc(a.name)}…"></textarea><button class="btn primary" id="chatSend" type="button" aria-label="שליחה">${ICON.send}</button></div>`;
+  d.classList.add("open");d.setAttribute("aria-hidden","false");$("#scrim").classList.add("show");
+  renderMsgs();
+  $("#chatClose").onclick=closeChat;
+  $("#chatClear").onclick=()=>{S.chats[id]=[];save("chat:"+id);renderMsgs()};
+  $("#chatSend").onclick=sendChat;
+  $("#chatIn").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}};
+  bindMic($("#chatMic"),$("#chatIn"));
+  setTimeout(()=>$("#chatIn").focus(),50);
+}
+function closeChat(){const d=$("#drawer");d.classList.remove("open");d.setAttribute("aria-hidden","true");$("#scrim").classList.remove("show");chatId=null;if(view==="dash")render()}
+function renderMsgs(){
+  const a=AG[chatId],box=$("#msgs");const ms=S.chats[chatId]||[];
+  if(!ms.length){box.innerHTML=`<p class="empty">שלום, אני ${esc(a.name)}. במה אוכל לעזור?<br>אפשר לתת לי הוראה, לבקש תוצר, או לשאול שאלה.</p>`;return}
+  box.innerHTML=ms.map((m,i)=>m.r==="user"?`<div class="msg me"><div class="who">את/ה</div>${md(m.c)}</div>`:
+   `<div class="msg ag"><div class="who">${esc(a.name)}</div>${md(m.c)}${m.tr?.length?`<div class="tools">${m.tr.map(esc).join("<br>")}</div>`:""}<div class="acts"><button class="icon-btn" data-speak="${i}" type="button" aria-label="הקרא בקול">${ICON.spk}</button></div></div>`).join("");
+  box.querySelectorAll("[data-speak]").forEach(b=>b.onclick=()=>speak(ms[+b.dataset.speak].c,a));
+  box.scrollTop=box.scrollHeight;
+}
+async function sendChat(){
+  const ta=$("#chatIn"),text=ta.value.trim();if(!text||busyAgents.has(chatId))return;
+  const id=chatId,a=AG[id];ta.value="";
+  const hist=(S.chats[id]=S.chats[id]||[]);hist.push({r:"user",c:text,t:now()});renderMsgs();
+  const box=$("#msgs");const el=document.createElement("div");el.className="msg ag";el.innerHTML=`<div class="who">${esc(a.name)}</div><div class="body">כותב/ת…</div>`;box.append(el);box.scrollTop=box.scrollHeight;
+  const trace=[];
+  try{
+    const msgs=hist.slice(-16).map(m=>({role:m.r==="user"?"user":"assistant",content:m.c}));
+    while(msgs.length&&msgs[0].role!=="user")msgs.shift();
+    const r=await ask(a,msgs,{trace,onText:({text})=>{if(chatId===id){el.querySelector(".body").innerHTML=md(text);box.scrollTop=box.scrollHeight}}});
+    hist.push({r:"agent",c:r,t:now(),tr:trace});save("chat:"+id);log(a.id,"השיב/ה בשיחה איתך");
+  }catch(e){hist.pop();ta.value=text;el.querySelector(".body").textContent=errText(e);return}
+  if(chatId===id)renderMsgs();
+}
+
+/* ============ EVENTS ============ */
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+  const c=e.target.closest("[data-chat]");if(c){openChat(c.dataset.chat);return}
+  const f=e.target.closest("[data-filter]");if(f){teamFilter=f.dataset.filter;render();return}
+});
+$("#scrim").onclick=closeChat;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&chatId)closeChat()});
+$("#themeBtn").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem(LS+"-theme",r.dataset.theme)}catch(e){}};
+try{const th=localStorage.getItem(LS+"-theme");if(th)document.documentElement.dataset.theme=th}catch(e){}
+setInterval(()=>{const b=$("#busyCount");if(b)b.textContent=busyAgents.size},800);
+render();initStore();
+</script>
+</body>
+</html>
