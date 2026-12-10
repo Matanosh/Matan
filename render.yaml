@@ -6,7 +6,7 @@ services:
     name: ms-group-global
     branch: ccr-c38204d4-t5wcpg
     autoDeployTrigger: commit
-    buildCommand: rm -rf public && mkdir -p public && cp -r index.html privacy.html terms.html accessibility.html en fr assets public/
+    buildCommand: rm -rf public && mkdir -p public && cp -r index.html dubai.html privacy.html terms.html accessibility.html en fr assets public/
     staticPublishPath: ./public
     pullRequestPreviewsEnabled: false
     domains:

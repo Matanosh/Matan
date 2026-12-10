@@ -18,7 +18,8 @@ const { chromium } = require('playwright'); // the global install, found via NOD
 const ROOT = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, '.cache', 'site-check');
 const LANGS = { he: '', en: 'en/', fr: 'fr/' };
-const PAGES = ['index.html', 'privacy.html', 'terms.html', 'accessibility.html'];
+const PAGES = ['index.html', 'dubai.html', 'privacy.html', 'terms.html', 'accessibility.html'];
+const HE_ONLY = ['dubai.html']; // ad landing pages, Hebrew only
 const SIZES = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml',
@@ -53,6 +54,7 @@ let checks = 0;
 
 for (const [lang, dir] of Object.entries(LANGS)) {
   for (const page of PAGES) {
+    if (lang !== 'he' && HE_ONLY.includes(page)) continue;
     for (const [size, viewport] of Object.entries(SIZES)) {
       const label = `${lang} ${dir}${page} @${size}`;
       const ctx = await browser.newContext({ viewport, reducedMotion: 'reduce' });
