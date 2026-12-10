@@ -47,3 +47,11 @@ MIT License (each folder's `LICENSE`), © 2026 Matt Pocock.
 `implement-spec` by relative path, and those in turn call `writing-for-agents`, `tdd`,
 `codebase-design` and `setup-matt-pocock-skills`, so they come along. Upstream marks
 `chief-of-staff` as in-progress.
+
+## claude-office-skills/skills
+
+37 skills copied from https://github.com/claude-office-skills/skills at commit 9c4c7d5
+(MIT License, Copyright (c) 2026 Claude Office Skills Contributors): the documents, PDF,
+contracts and business-writing subset. Local changes: each `name:` set to its folder name
+(upstream used display names), and 16 skills whose upstream `description` was a broken
+`">"` were given a one-line description.
