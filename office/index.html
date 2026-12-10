@@ -76,7 +76,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .av .st.busy{background:var(--warn)}
 .dept-bars .bar{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
 .dept-bars .track{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
-.dept-bars .fill{height:100%;border-radius:999px}
+.dept-bars .fill{display:block;height:100%;border-radius:999px}
 .feed{list-style:none;margin:0;padding:0;max-height:380px;overflow:auto}
 .feed li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .feed li:last-child{border:0}
@@ -244,7 +244,7 @@ const headOf=d=>AGENTS.find(a=>a.dept===d&&a.lead);
 const COMPANY=`החברה: MS Group (אמ.אס גרופ) – חברת שיווק פרויקטים נדל״ן. חברת הבת MS Group Global משווקת ויוזמת פרויקטים בחו״ל: קפריסין, פורטוגל, רומניה, גאורגיה, דובאי, אוקראינה ומיאמי. קהל היעד: משקיעים פרטיים ישראלים – גם משקיעים ראשונים בחו״ל שצריכים ליווי מלא, וגם משקיעים מנוסים שמחפשים שווקים ונתונים. ההבטחה: "הבית שלך להשקעה בחו״ל" – ליווי מא׳ ועד ת׳, מבחירת הנכס ועד מסירת המפתח. MS Group: 34 פרויקטים שהושלמו, 28 בשיווק, 15 ערים בישראל, 15 שנות ניסיון.`;
 
 /* ============ STATE & STORAGE ============ */
-let S={directives:[],tasks:[],chats:{},feed:[],kpis:{leads:"",meetings:"",deals:"",budget:""},meetings:[]};
+let S={directives:[],tasks:[],chats:{},feed:[],kpis:{leads:"",meetings:"",deals:"",budget:""},meetings:[],leads:[],leadsMeta:null};
 let db=null,uid=null,storeMode="local";
 const LS="msgroup-office-v1";
 function lsLoad(){try{const t=localStorage.getItem(LS);if(t)Object.assign(S,JSON.parse(t))}catch(e){}}
@@ -260,6 +260,7 @@ async function flush(){
       if(k.startsWith("chat:")){const id=k.slice(5);await ref("chat_"+id).set({m:(S.chats[id]||[]).slice(-40)})}
       else if(k==="feed")await ref("feed").set({v:S.feed.slice(0,120)})
       else if(k==="meetings")await ref("meetings").set({v:S.meetings.slice(0,15)})
+      else if(k==="leads"){const n=Math.ceil(S.leads.length/250);for(let i=0;i<n;i++)await ref("leads_"+i).set({v:S.leads.slice(i*250,i*250+250)});await ref("leadsMeta").set({v:{...(S.leadsMeta||{}),chunks:n}})}
       else await ref(k).set({v:S[k]});
     }catch(e){console.warn("save failed",k,e)}
   }
@@ -276,10 +277,12 @@ async function initStore(){
       const snaps=await Promise.race([Promise.all(keys.map(k=>ref(k).get())),new Promise((_,r)=>setTimeout(()=>r("timeout"),10000))]);
       let any=false;
       snaps.forEach((s,i)=>{if(s.exists){any=true;const v=s.data().v;S[keys[i]]=JSON.parse(JSON.stringify(v))}});
+      const lm=await ref("leadsMeta").get();
+      if(lm.exists){any=true;const meta=JSON.parse(JSON.stringify(lm.data().v));S.leadsMeta=meta;const cs=await Promise.all(Array.from({length:meta.chunks||0},(_,i)=>ref("leads_"+i).get()));S.leads=cs.flatMap(c=>c.exists?JSON.parse(JSON.stringify(c.data().v)):[])}
       const chatSnaps=await Promise.all(AGENTS.map(a=>ref("chat_"+a.id).get()));
       chatSnaps.forEach((s,i)=>{if(s.exists){any=true;S.chats[AGENTS[i].id]=JSON.parse(JSON.stringify(s.data().m||[]))}});
       storeMode="cloud";
-      if(!any&&(S.tasks.length||S.directives.length)){["directives","tasks","kpis","feed","meetings"].forEach(k=>dirty.add(k));Object.keys(S.chats).forEach(id=>dirty.add("chat:"+id));flush()}
+      if(!any&&(S.tasks.length||S.directives.length)){["directives","tasks","kpis","feed","meetings","leads"].forEach(k=>dirty.add(k));Object.keys(S.chats).forEach(id=>dirty.add("chat:"+id));flush()}
     }catch(e){storeMode="local";db=null}
   }
   $("#storeState").textContent=storeMode==="cloud"?"● הנתונים נשמרים בחשבון שלך":"● הנתונים נשמרים בדפדפן הזה";
@@ -322,6 +325,7 @@ const ICON={
  task:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="m8 9 2 2 4-4M8 16h8"/></svg>',
  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ crm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 4 3 11l7 2 2 7z"/></svg>',
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
@@ -344,6 +348,7 @@ ${myTasks?"המשימות הפתוחות שלך:\n"+myTasks:""}
 חברי הצוות שלך:\n${team||"-"}
 ראשי המחלקות:\n${heads}
 כללים: ענה תמיד בעברית, מקצועי, חם וענייני, בגוף ראשון, כמו עובד בכיר. היה קונקרטי: צעדים, מספרים, טקסטים מוכנים לשימוש. אל תמציא נתונים עובדתיים על פרויקטים, מחירים או לקוחות שלא נמסרו לך — אם חסר מידע, אמור מה חסר ושאל. אל תתחזה לאדם אמיתי ואל תטען שביצעת פעולה בעולם האמיתי (שליחת מייל, תשלום, פרסום) — אתה מכין, מתכנן וממליץ.
+${S.leads.length?`יש לך גישה לנתוני ה-CRM של החברה (Nadlan2U, ${S.leads.length} לידים, עודכן ${new Date(S.leadsMeta?.t||now()).toLocaleDateString("he-IL")}) דרך crm_summary ו-search_leads. השתמש בהם כשהשאלה נוגעת ללידים, מכירות או ביצועי שיווק, וצטט מספרים אמיתיים מהם.`:""}
 כלים: אפשר ליצור משימות לעמיתים (create_task) ולהתייעץ עם עמית (consult_colleague) כשזה באמת מועיל. ${extra||""}`;
 }
 function toolsFor(a,depth,trace){
@@ -354,6 +359,15 @@ function toolsFor(a,depth,trace){
       const t={id:uidGen(),title:String(i.title).slice(0,200),details:String(i.details||"").slice(0,1500),assignee:as.id,by:a.id,priority:["high","med","low"].includes(i.priority)?i.priority:"med",status:"todo",created:now()};
       S.tasks.unshift(t);save("tasks");log(a.id,`יצר/ה משימה ל${as.name}: ${t.title}`);trace.push(`➕ משימה ל${as.name}: ${t.title}`);return{ok:true,task_id:t.id}}
   }];
+  if(S.leads.length)tools.push({
+    name:"crm_summary",description:"סיכום נתוני הלידים שיובאו ממערכת ה-CRM Nadlan2U: כמות, פילוח לפי סטטוס, מקור, פרויקט, מדינה ונציג.",
+    inputSchema:{type:"object",properties:{}},
+    execute(){trace.push("📊 עיין/ה בסיכום ה-CRM");return crmSummary()}
+  },{
+    name:"search_leads",description:"חיפוש לידים ב-CRM Nadlan2U לפי טקסט חופשי, סטטוס, מקור או פרויקט. מחזיר עד 40 תוצאות.",
+    inputSchema:{type:"object",properties:{query:{type:"string"},status:{type:"string"},source:{type:"string"},project:{type:"string"},limit:{type:"number"}}},
+    execute(i){trace.push("🔎 חיפש/ה לידים ב-CRM");const r=filterLeads(i);return{total_matches:r.length,leads:r.slice(0,Math.min(40,i.limit||20)).map(l=>{const o={...l};delete o.id;return o})}}
+  });
   if(depth<1)tools.push({
     name:"consult_colleague",description:"שאלה קצרה לעמית ממחלקה כלשהי וקבלת תשובתו.",
     inputSchema:{type:"object",properties:{agent_id:{type:"string"},question:{type:"string"}},required:["agent_id","question"]},
@@ -399,8 +413,57 @@ function bindMic(btn,ta){
   };
 }
 
+/* ============ CRM (Nadlan2U import) ============ */
+const FIELDS={name:["שם","שם מלא","שם הלקוח","לקוח","שם פרטי","name","full name","contact"],phone:["טלפון","נייד","פלאפון","טל","phone","mobile","cell"],email:["מייל","אימייל","דוא\"ל","דואל","email","e-mail"],project:["פרויקט","פרוייקט","נכס","project","property"],country:["מדינה","יעד","עיר","country","city","location"],status:["סטטוס","מצב","שלב","status","stage"],source:["מקור","מקור הגעה","מקור ליד","קמפיין","source","campaign","utm_source"],budget:["תקציב","budget","price","מחיר"],owner:["נציג","אחראי","מטפל","סוכן","owner","agent","assigned"],created:["תאריך","תאריך יצירה","נוצר","תאריך כניסה","date","created","created at"],notes:["הערות","הערה","תיאור","notes","comments","description"]};
+const norm=h=>String(h||"").trim().toLowerCase().replace(/[\s_]+/g," ");
+function mapHeader(h){const n=norm(h);for(const [k,list] of Object.entries(FIELDS)){if(list.some(x=>n===norm(x)))return k}for(const [k,list] of Object.entries(FIELDS)){if(list.some(x=>norm(x).length>2&&n.includes(norm(x))))return k}return null}
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","||c===";"||c==="\t"){row.push(f);f=""}else if(c==="\n"){row.push(f);rows.push(row);row=[];f=""}else if(c!=="\r")f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>String(x).trim()))}
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,bad)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=ok;s.onerror=()=>bad(new Error("טעינת קורא האקסל נכשלה"));document.head.append(s)})}
+async function importFile(file){
+  let rows;
+  if(/\.xlsx?$/i.test(file.name)){await loadXLSX();const wb=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:""})}
+  else{let t=await file.text();if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);rows=parseCSV(t)}
+  if(rows.length<2)throw new Error("לא נמצאו שורות בקובץ");
+  let hi=rows.findIndex(r=>r.filter(c=>mapHeader(c)).length>=2);if(hi<0)hi=0;
+  const heads=rows[hi].map(h=>String(h).trim()),map=heads.map(mapHeader);
+  const leads=rows.slice(hi+1).slice(0,5000).map(r=>{const l={id:uidGen()},extra={};heads.forEach((h,i)=>{const v=String(r[i]??"").trim();if(!v)return;const k=map[i];if(k&&!l[k])l[k]=v.slice(0,300);else if(h)extra[h]=v.slice(0,200)});if(Object.keys(extra).length)l.extra=extra;return l}).filter(l=>Object.keys(l).length>1);
+  return{leads,mapped:heads.map((h,i)=>[h,map[i]]),file:file.name};
+}
+function countBy(k){const m={};S.leads.forEach(l=>{const v=(l[k]||"לא צוין").trim();m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function crmSummary(){const top=k=>Object.fromEntries(countBy(k).slice(0,15));const d=S.leads.map(l=>Date.parse(l.created)).filter(x=>!isNaN(x));return{total:S.leads.length,imported_at:new Date(S.leadsMeta?.t||0).toISOString(),date_range:d.length?{from:new Date(Math.min(...d)).toISOString().slice(0,10),to:new Date(Math.max(...d)).toISOString().slice(0,10)}:null,by_status:top("status"),by_source:top("source"),by_project:top("project"),by_country:top("country"),by_owner:top("owner")}}
+function filterLeads({query,status,source,project}={}){const has=(v,q)=>!q||String(v||"").toLowerCase().includes(String(q).toLowerCase());return S.leads.filter(l=>has(l.status,status)&&has(l.source,source)&&has(l.project,project)&&(!query||JSON.stringify(l).toLowerCase().includes(String(query).toLowerCase())))}
+let crmQuery="",crmPending=null;
+const FLABEL={name:"שם",phone:"טלפון",email:"מייל",project:"פרויקט",country:"מדינה/עיר",status:"סטטוס",source:"מקור",budget:"תקציב",owner:"נציג",created:"תאריך",notes:"הערות"};
+function vCRM(){
+  const imp=`<div class="card" style="margin-bottom:16px"><h2>ייבוא מ-Nadlan2U</h2>
+   <p class="sub" style="margin-top:0">ב-Nadlan2U מייצאים את רשימת הלידים או הלקוחות לאקסל, ומעלים את הקובץ כאן. העמודות מזוהות אוטומטית, בעברית או באנגלית. ייבוא חדש מחליף את הרשימה הקודמת.</p>
+   <div class="row"><label class="btn primary" style="cursor:pointer">בחירת קובץ Excel / CSV<input type="file" id="crmFile" accept=".xlsx,.xls,.csv" hidden></label>
+   ${S.leads.length?`<span class="sub">${S.leads.length} לידים · יובאו ${fmtT(S.leadsMeta?.t)} מהקובץ ${esc(S.leadsMeta?.file)}</span><span class="spacer"></span><button class="btn sm ghost" id="crmClear" type="button">מחיקת נתוני CRM</button>`:""}</div>
+   ${crmPending?`<div class="notice" style="margin-top:14px"><b>נמצאו ${crmPending.leads.length} רשומות בקובץ ${esc(crmPending.file)}.</b> זיהוי עמודות:<br>${crmPending.mapped.map(([h,k])=>`${esc(h)} ← ${k?FLABEL[k]:"<span class='sub'>נשמר כמידע נוסף</span>"}`).join(" · ")}<div class="row" style="margin-top:10px"><button class="btn primary sm" id="crmOk" type="button">אישור וייבוא</button><button class="btn sm" id="crmCancel" type="button">ביטול</button></div></div>`:""}
+  </div>`;
+  if(!S.leads.length)return `<header class="top"><div><h1>CRM · Nadlan2U</h1><p class="sub">הלידים מהמערכת שלך, זמינים לכל הסוכנים</p></div></header>${imp}`;
+  const box=(k,label)=>{const rows=countBy(k).slice(0,8),max=rows[0]?.[1]||1;return `<div class="card dept-bars"><h3>${label}</h3>${rows.map(([v,n])=>`<div class="bar"><span title="${esc(v)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v)}</span><span class="track"><span class="fill" style="width:${n/max*100}%;background:var(--gold2)"></span></span><b style="text-align:end">${n}</b></div>`).join("")}</div>`};
+  const list=filterLeads({query:crmQuery}).slice(0,200);
+  const cols=["name","phone","project","country","status","source","owner","created"].filter(k=>S.leads.some(l=>l[k]));
+  return `<header class="top"><div><h1>CRM · Nadlan2U</h1><p class="sub">${S.leads.length} לידים זמינים לכל הסוכנים. הם יכולים לנתח, לחפש ולבנות עליהם משימות.</p></div>
+   <div class="row"><button class="btn" data-chat="vps" type="button">ניתוח עם סמנכ״ל המכירות</button><button class="btn" data-chat="cmo" type="button">ניתוח מקורות עם השיווק</button></div></header>
+  ${imp}
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:16px">${box("status","לפי סטטוס")}${box("source","לפי מקור")}${box("project","לפי פרויקט")}${box("owner","לפי נציג")}</div>
+  <div class="card"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">רשימת לידים</h2><span class="spacer"></span><input type="text" id="crmQ" placeholder="חיפוש…" value="${esc(crmQuery)}" style="max-width:260px"></div>
+   <div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>${cols.map(k=>`<th style="text-align:start;padding:8px;border-bottom:1px solid var(--line);color:var(--muted);font-weight:500">${FLABEL[k]}</th>`).join("")}</tr></thead>
+   <tbody>${list.map(l=>`<tr>${cols.map(k=>`<td style="padding:8px;border-bottom:1px solid var(--line);white-space:nowrap">${esc(l[k]||"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+   <p class="sub">${list.length===200?"מוצגות 200 הראשונות. ":""}${filterLeads({query:crmQuery}).length} תוצאות</p></div>`;
+}
+function bindCRM(){
+  const f=$("#crmFile");if(f)f.onchange=async()=>{const file=f.files[0];if(!file)return;try{crmPending=await importFile(file);if(!crmPending.leads.length){crmPending=null;toast("לא נמצאו רשומות בקובץ")}render()}catch(e){toast(e.message||"הקובץ לא נקרא")}};
+  const ok=$("#crmOk");if(ok)ok.onclick=()=>{S.leads=crmPending.leads;S.leadsMeta={t:now(),file:crmPending.file};crmPending=null;save("leads");log(null,`ייבא/ה ${S.leads.length} לידים מ-Nadlan2U`);toast("הלידים יובאו");render()};
+  const c=$("#crmCancel");if(c)c.onclick=()=>{crmPending=null;render()};
+  const cl=$("#crmClear");if(cl)cl.onclick=()=>{if(!confirm("למחוק את כל נתוני ה-CRM מהמשרד? המערכת Nadlan2U עצמה לא תושפע."))return;S.leads=[];S.leadsMeta={t:now(),file:"",chunks:0};save("leads");render()};
+  const q=$("#crmQ");if(q)q.oninput=()=>{crmQuery=q.value;const pos=q.selectionStart;render();const n=$("#crmQ");n.focus();n.setSelectionRange(pos,pos)};
+}
+
 /* ============ VIEWS ============ */
-const VIEWS=[["dash","לוח בקרה","dash"],["team","הצוות (50)","team"],["org","מבנה ארגוני","org"],["cmd","מרכז פיקוד","cmd"],["meet","חדר ישיבות","meet"],["tasks","משימות","task"]];
+const VIEWS=[["dash","לוח בקרה","dash"],["team","הצוות (50)","team"],["org","מבנה ארגוני","org"],["cmd","מרכז פיקוד","cmd"],["meet","חדר ישיבות","meet"],["tasks","משימות","task"],["crm","CRM · Nadlan2U","crm"]];
 let view="dash",teamFilter="all";
 try{view=localStorage.getItem(LS+"-view")||"dash"}catch(e){}
 function go(v){view=v;try{localStorage.setItem(LS+"-view",v)}catch(e){}render();window.scrollTo(0,0)}
@@ -412,8 +475,8 @@ function render(){
   renderNav();
   const m=$("#main");
   const notice=capsReady&&!sampleFn?`<div class="notice">הסוכנים עונים באמצעות Claude. בתצוגה הזו אין חיבור ל-Claude, לכן אפשר לנהל משימות והוראות אבל הסוכנים לא ישיבו. פתח/י את הדף ב-claude.ai.</div>`:"";
-  m.innerHTML=notice+({dash:vDash,team:vTeam,org:vOrg,cmd:vCmd,meet:vMeet,tasks:vTasks}[view]||vDash)();
-  ({cmd:bindCmd,meet:bindMeet,tasks:bindTasks,dash:bindDash}[view]||(()=>{}))();
+  m.innerHTML=notice+({dash:vDash,team:vTeam,org:vOrg,cmd:vCmd,meet:vMeet,tasks:vTasks,crm:vCRM}[view]||vDash)();
+  ({cmd:bindCmd,meet:bindMeet,tasks:bindTasks,dash:bindDash,crm:bindCRM}[view]||(()=>{}))();
 }
 function vDash(){
   const open=S.tasks.filter(t=>t.status!=="done").length,done=S.tasks.filter(t=>t.status==="done").length,doing=S.tasks.filter(t=>t.status==="doing").length;
@@ -430,6 +493,7 @@ function vDash(){
    <div class="card kpi"><div class="label">משימות פתוחות</div><div class="val">${open}</div><div class="hint">${doing} בביצוע · ${done} הושלמו</div></div>
    <div class="card kpi"><div class="label">הוראות קבע פעילות</div><div class="val">${activeDir}</div><div class="hint">חלות על הסוכנים בכל שיחה</div></div>
    <div class="card kpi"><div class="label">הודעות בשיחות</div><div class="val">${msgs}</div><div class="hint">${Object.keys(S.chats).filter(k=>S.chats[k].length).length} סוכנים בשיחה</div></div>
+   ${S.leads.length?`<div class="card kpi" style="cursor:pointer" data-go="crm"><div class="label">לידים ב-CRM (Nadlan2U)</div><div class="val">${S.leads.length}</div><div class="hint">${esc((countBy("status")[0]||[""])[0])} · עודכן ${fmtT(S.leadsMeta?.t)}</div></div>`:`<div class="card kpi" style="cursor:pointer" data-go="crm"><div class="label">CRM · Nadlan2U</div><div class="val" style="font-size:20px">לא מחובר</div><div class="hint">לחיצה לייבוא לידים</div></div>`}
    <div class="card kpi"><div class="label">סוכנים עובדים עכשיו</div><div class="val" id="busyCount">${busyAgents.size}</div><div class="hint">מתוך 50</div></div>
   </div>
   <div class="grid kpis" style="margin-bottom:16px">
