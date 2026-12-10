@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "hebrew-document-generator": {
+      "source": "skills-il/localization",
+      "sourceType": "github",
+      "computedHash": "83d58961b4c612cd23f4c60db5c92e39b1d09dcdae5a5302c436f558328701b9"
+    }
+  }
+}
