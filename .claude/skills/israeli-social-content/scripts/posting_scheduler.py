@@ -59,7 +59,10 @@ def show_platform(name):
     print(f"Best days: {', '.join(f'{d} ({WEEK_DAYS_HE[d]})' for d in p['best_days'])}")
     print(f"Content types: {', '.join(p['post_types'])}")
     print("\nNote: No posting on Shabbat (Friday afternoon - Saturday night)")
-    print("      Avoid posting on Yom Kippur and Yom HaZikaron")
+    print("      No commercial content on Yom Kippur, Yom HaZikaron, Yom HaShoah or 7 October")
+    print("      Yom HaZikaron turns into Yom Ha'atzmaut at nightfall: check posts that cross it")
+    print("      Hebrew-calendar dates move every year: pull this year's dates from Hebcal")
+    print("      Keep a pause switch for security events (see SKILL.md Step 5)")
 
 def main():
     parser = argparse.ArgumentParser(description="Israeli social media posting scheduler")
