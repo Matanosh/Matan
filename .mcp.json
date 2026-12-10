@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "data-gov-il": {
+      "command": "npx",
+      "args": [
+        "data-gov-il-mcp"
+      ]
+    }
+  }
+}
