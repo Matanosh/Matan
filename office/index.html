@@ -75,7 +75,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .av .st{position:absolute;bottom:-1px;inset-inline-end:-1px;width:11px;height:11px;border-radius:50%;border:2px solid var(--panel);background:var(--ok)}
 .av .st.busy{background:var(--warn)}
 .dept-bars .bar{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
-.dept-bars .track{height:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.dept-bars .track{display:flex;height:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
 .dept-bars .fill{display:block;height:100%;border-radius:999px}
 .feed{list-style:none;margin:0;padding:0;max-height:380px;overflow:auto}
 .feed li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -260,7 +260,7 @@ async function flush(){
       if(k.startsWith("chat:")){const id=k.slice(5);await ref("chat_"+id).set({m:(S.chats[id]||[]).slice(-40)})}
       else if(k==="feed")await ref("feed").set({v:S.feed.slice(0,120)})
       else if(k==="meetings")await ref("meetings").set({v:S.meetings.slice(0,15)})
-      else if(k==="leads"){const n=Math.ceil(S.leads.length/250);for(let i=0;i<n;i++)await ref("leads_"+i).set({v:S.leads.slice(i*250,i*250+250)});await ref("leadsMeta").set({v:{...(S.leadsMeta||{}),chunks:n}})}
+      else if(k==="leads"){const n=Math.ceil(S.leads.length/250);for(let i=0;i<n;i++)await ref("leads_"+i).set({v:S.leads.slice(i*250,i*250+250)});const old=S.leadsMeta?.chunks||0;await ref("leadsMeta").set({v:{...(S.leadsMeta||{}),chunks:n}});S.leadsMeta={...(S.leadsMeta||{}),chunks:n};for(let i=n;i<old;i++)await ref("leads_"+i).delete().catch(()=>{})}
       else await ref(k).set({v:S[k]});
     }catch(e){console.warn("save failed",k,e)}
   }
@@ -348,7 +348,7 @@ ${myTasks?"המשימות הפתוחות שלך:\n"+myTasks:""}
 חברי הצוות שלך:\n${team||"-"}
 ראשי המחלקות:\n${heads}
 כללים: ענה תמיד בעברית, מקצועי, חם וענייני, בגוף ראשון, כמו עובד בכיר. היה קונקרטי: צעדים, מספרים, טקסטים מוכנים לשימוש. אל תמציא נתונים עובדתיים על פרויקטים, מחירים או לקוחות שלא נמסרו לך — אם חסר מידע, אמור מה חסר ושאל. אל תתחזה לאדם אמיתי ואל תטען שביצעת פעולה בעולם האמיתי (שליחת מייל, תשלום, פרסום) — אתה מכין, מתכנן וממליץ.
-${S.leads.length?`יש לך גישה לנתוני ה-CRM של החברה (Nadlan2U, ${S.leads.length} לידים, עודכן ${new Date(S.leadsMeta?.t||now()).toLocaleDateString("he-IL")}) דרך crm_summary ו-search_leads. השתמש בהם כשהשאלה נוגעת ללידים, מכירות או ביצועי שיווק, וצטט מספרים אמיתיים מהם.`:""}
+${S.leads.length?`יש לך גישה לנתוני ה-CRM של החברה (Nadlan2U, ${S.leads.length} לידים, לפי פרויקט: ${projects().map(([n,c])=>n+" – "+c).join("; ")}) דרך crm_summary ו-search_leads. השתמש בהם כשהשאלה נוגעת ללידים, מכירות או ביצועי שיווק, וצטט מספרים אמיתיים מהם.`:""}
 כלים: אפשר ליצור משימות לעמיתים (create_task) ולהתייעץ עם עמית (consult_colleague) כשזה באמת מועיל. ${extra||""}`;
 }
 function toolsFor(a,depth,trace){
@@ -360,9 +360,9 @@ function toolsFor(a,depth,trace){
       S.tasks.unshift(t);save("tasks");log(a.id,`יצר/ה משימה ל${as.name}: ${t.title}`);trace.push(`➕ משימה ל${as.name}: ${t.title}`);return{ok:true,task_id:t.id}}
   }];
   if(S.leads.length)tools.push({
-    name:"crm_summary",description:"סיכום נתוני הלידים שיובאו ממערכת ה-CRM Nadlan2U: כמות, פילוח לפי סטטוס, מקור, פרויקט, מדינה ונציג.",
-    inputSchema:{type:"object",properties:{}},
-    execute(){trace.push("📊 עיין/ה בסיכום ה-CRM");return crmSummary()}
+    name:"crm_summary",description:"סיכום הלידים מ-Nadlan2U. מחזיר את רשימת הפרויקטים, ולפרויקט שנבחר (או לכולם): כמות, טווח תאריכים, לידים לפי חודש, סטטוס, מקור, התנגדויות ונציג.",
+    inputSchema:{type:"object",properties:{project:{type:"string",description:"שם הפרויקט בדיוק כפי שמופיע ברשימת הפרויקטים. ריק = כל הפרויקטים"}}},
+    execute(i){trace.push("📊 עיין/ה בסיכום ה-CRM"+(i.project?" – "+i.project:""));return crmSummary(i.project)}
   },{
     name:"search_leads",description:"חיפוש לידים ב-CRM Nadlan2U לפי טקסט חופשי, סטטוס, מקור או פרויקט. מחזיר עד 40 תוצאות.",
     inputSchema:{type:"object",properties:{query:{type:"string"},status:{type:"string"},source:{type:"string"},project:{type:"string"},limit:{type:"number"}}},
@@ -414,7 +414,7 @@ function bindMic(btn,ta){
 }
 
 /* ============ CRM (Nadlan2U import) ============ */
-const FIELDS={name:["שם","שם מלא","שם הלקוח","לקוח","שם פרטי","name","full name","contact"],phone:["טלפון","נייד","פלאפון","טל","phone","mobile","cell"],email:["מייל","אימייל","דוא\"ל","דואל","email","e-mail"],project:["פרויקט","פרוייקט","נכס","project","property"],country:["מדינה","יעד","עיר","country","city","location"],status:["סטטוס","מצב","שלב","status","stage"],source:["מקור","מקור הגעה","מקור ליד","קמפיין","source","campaign","utm_source"],budget:["תקציב","budget","price","מחיר"],owner:["נציג","אחראי","מטפל","סוכן","owner","agent","assigned"],created:["תאריך","תאריך יצירה","נוצר","תאריך כניסה","date","created","created at"],notes:["הערות","הערה","תיאור","notes","comments","description"]};
+const FIELDS={name:["שם","שם מלא","שם הלקוח","לקוח","שם פרטי","name","full name","contact"],phone:["טלפון","נייד","סלולרי","טלפון נייד","פלאפון","טל","phone","mobile","cell"],email:["מייל","אימייל","דוא\"ל","דואל","email","e-mail"],project:["פרויקט","פרוייקט","נכס","project","property"],country:["מדינה","יעד","עיר","country","city","location"],status:["סטטוס","סטאטוס","סטטוס ליד","מצב","שלב","status","stage"],objection:["התנגדות","סיבת סירוב","objection"],source:["מקור","מקור הגעה","מקור ליד","קמפיין","source","campaign","utm_source"],budget:["תקציב","budget","price","מחיר"],owner:["נציג","אחראי","מטפל","סוכן","owner","agent","assigned"],created:["תאריך","תאריך יצירה","נוצר","תאריך כניסה","תאריך הגעה","date","created","created at"],notes:["הערות","הערה","תיאור","notes","comments","description"]};
 const norm=h=>String(h||"").trim().toLowerCase().replace(/[\s_]+/g," ");
 function mapHeader(h){const n=norm(h);for(const [k,list] of Object.entries(FIELDS)){if(list.some(x=>n===norm(x)))return k}for(const [k,list] of Object.entries(FIELDS)){if(list.some(x=>norm(x).length>2&&n.includes(norm(x))))return k}return null}
 function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","||c===";"||c==="\t"){row.push(f);f=""}else if(c==="\n"){row.push(f);rows.push(row);row=[];f=""}else if(c!=="\r")f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>String(x).trim()))}
@@ -426,39 +426,59 @@ async function importFile(file){
   if(rows.length<2)throw new Error("לא נמצאו שורות בקובץ");
   let hi=rows.findIndex(r=>r.filter(c=>mapHeader(c)).length>=2);if(hi<0)hi=0;
   const heads=rows[hi].map(h=>String(h).trim()),map=heads.map(mapHeader);
-  const leads=rows.slice(hi+1).slice(0,5000).map(r=>{const l={id:uidGen()},extra={};heads.forEach((h,i)=>{const v=String(r[i]??"").trim();if(!v)return;const k=map[i];if(k&&!l[k])l[k]=v.slice(0,300);else if(h)extra[h]=v.slice(0,200)});if(Object.keys(extra).length)l.extra=extra;return l}).filter(l=>Object.keys(l).length>1);
-  return{leads,mapped:heads.map((h,i)=>[h,map[i]]),file:file.name};
+  const leads=rows.slice(hi+1).slice(0,20000).map(r=>{const l={id:uidGen()},extra={};heads.forEach((h,i)=>{const v=String(r[i]??"").trim();if(!v)return;const k=map[i];if(k&&!l[k])l[k]=v.slice(0,300);else if(h)extra[h]=v.slice(0,200)});if(Object.keys(extra).length)l.extra=extra;return l}).filter(l=>Object.keys(l).length>1);
+  const pc=countIn(leads,"project");
+  return{leads,mapped:heads.map((h,i)=>[h,map[i]]),file:file.name,total:rows.length-hi-1,detected:pc[0]?.[0]||""};
 }
-function countBy(k){const m={};S.leads.forEach(l=>{const v=(l[k]||"לא צוין").trim();m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
-function crmSummary(){const top=k=>Object.fromEntries(countBy(k).slice(0,15));const d=S.leads.map(l=>Date.parse(l.created)).filter(x=>!isNaN(x));return{total:S.leads.length,imported_at:new Date(S.leadsMeta?.t||0).toISOString(),date_range:d.length?{from:new Date(Math.min(...d)).toISOString().slice(0,10),to:new Date(Math.max(...d)).toISOString().slice(0,10)}:null,by_status:top("status"),by_source:top("source"),by_project:top("project"),by_country:top("country"),by_owner:top("owner")}}
-function filterLeads({query,status,source,project}={}){const has=(v,q)=>!q||String(v||"").toLowerCase().includes(String(q).toLowerCase());return S.leads.filter(l=>has(l.status,status)&&has(l.source,source)&&has(l.project,project)&&(!query||JSON.stringify(l).toLowerCase().includes(String(query).toLowerCase())))}
-let crmQuery="",crmPending=null;
-const FLABEL={name:"שם",phone:"טלפון",email:"מייל",project:"פרויקט",country:"מדינה/עיר",status:"סטטוס",source:"מקור",budget:"תקציב",owner:"נציג",created:"תאריך",notes:"הערות"};
+function parseD(v){if(!v)return NaN;const m=String(v).match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1],+(m[4]||0),+(m[5]||0)).getTime()}return Date.parse(v)}
+function countIn(arr,k){const m={};arr.forEach(l=>{const v=String(l[k]||"לא צוין").trim();m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+const projLeads=p=>p&&p!=="all"?S.leads.filter(l=>l.project===p):S.leads;
+const projects=()=>countIn(S.leads,"project");
+function byMonth(arr){const m={};arr.forEach(l=>{const t=parseD(l.created);if(isNaN(t))return;const d=new Date(t);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");m[k]=(m[k]||0)+1});return Object.entries(m).sort()}
+function countBy(k){const m={};projLeads(crmProject).forEach(l=>{const v=(l[k]||"לא צוין").trim();m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function crmSummary(project){const arr=projLeads(project);const top=k=>Object.fromEntries(countIn(arr,k).slice(0,15));const d=arr.map(l=>parseD(l.created)).filter(x=>!isNaN(x));const pm=S.leadsMeta?.projects||{};
+  return{projects:projects().map(([name,count])=>({name,count,file:pm[name]?.file,imported_at:pm[name]?.t?new Date(pm[name].t).toISOString().slice(0,10):undefined})),scope:project||"all",total:arr.length,date_range:d.length?{from:new Date(Math.min(...d)).toISOString().slice(0,10),to:new Date(Math.max(...d)).toISOString().slice(0,10)}:null,by_month:Object.fromEntries(byMonth(arr).slice(-18)),by_status:top("status"),by_source:top("source"),by_objection:top("objection"),by_owner:top("owner"),by_country:top("country")}}
+function filterLeads({query,status,source,project}={}){const has=(v,q)=>!q||String(v||"").toLowerCase().includes(String(q).toLowerCase());return S.leads.filter(l=>has(l.status,status)&&has(l.source,source)&&(!project||project==="all"||l.project===project||has(l.project,project))&&(!query||JSON.stringify(l).toLowerCase().includes(String(query).toLowerCase())))}
+let crmQuery="",crmPending=null,crmProject="all";
+const FLABEL={name:"שם",phone:"טלפון",email:"מייל",project:"פרויקט",country:"מדינה/עיר",status:"סטטוס",source:"מקור",budget:"תקציב",owner:"נציג",created:"תאריך",notes:"הערות",objection:"התנגדות"};
 function vCRM(){
   const imp=`<div class="card" style="margin-bottom:16px"><h2>ייבוא מ-Nadlan2U</h2>
-   <p class="sub" style="margin-top:0">ב-Nadlan2U מייצאים את רשימת הלידים או הלקוחות לאקסל, ומעלים את הקובץ כאן. העמודות מזוהות אוטומטית, בעברית או באנגלית. ייבוא חדש מחליף את הרשימה הקודמת.</p>
+   <p class="sub" style="margin-top:0">ב-Nadlan2U מייצאים את רשימת הלידים של פרויקט לאקסל, ומעלים את הקובץ כאן. כל רשימה נשמרת תחת הפרויקט שלה. העמודות מזוהות אוטומטית.</p>
    <div class="row"><label class="btn primary" style="cursor:pointer">בחירת קובץ Excel / CSV<input type="file" id="crmFile" accept=".xlsx,.xls,.csv" hidden></label>
-   ${S.leads.length?`<span class="sub">${S.leads.length} לידים · יובאו ${fmtT(S.leadsMeta?.t)} מהקובץ ${esc(S.leadsMeta?.file)}</span><span class="spacer"></span><button class="btn sm ghost" id="crmClear" type="button">מחיקת נתוני CRM</button>`:""}</div>
-   ${crmPending?`<div class="notice" style="margin-top:14px"><b>נמצאו ${crmPending.leads.length} רשומות בקובץ ${esc(crmPending.file)}.</b> זיהוי עמודות:<br>${crmPending.mapped.map(([h,k])=>`${esc(h)} ← ${k?FLABEL[k]:"<span class='sub'>נשמר כמידע נוסף</span>"}`).join(" · ")}<div class="row" style="margin-top:10px"><button class="btn primary sm" id="crmOk" type="button">אישור וייבוא</button><button class="btn sm" id="crmCancel" type="button">ביטול</button></div></div>`:""}
+   ${S.leads.length?`<span class="sub">${S.leads.length} לידים ב-${projects().length} פרויקטים</span>`:""}</div>
+   ${crmPending?`<div class="notice" style="margin-top:14px"><b>נמצאו ${crmPending.leads.length} רשומות בקובץ ${esc(crmPending.file)}${crmPending.total>crmPending.leads.length?` (מתוך ${crmPending.total}; מעל 20,000 שורות נחתך)`:""}.</b>
+    <div class="row" style="margin:10px 0"><label for="crmProj"><b>לאיזה פרויקט שייכת הרשימה?</b></label><input type="text" id="crmProj" list="projList" value="${esc(crmPending.proj||"")}" style="max-width:280px"><datalist id="projList">${projects().map(([n])=>`<option value="${esc(n)}">`).join("")}</datalist></div>
+    <span class="sub">אם לפרויקט הזה כבר יש רשימה, היא תוחלף ברשימה החדשה. פרויקטים אחרים לא ישתנו.</span><br> זיהוי עמודות:<br>${crmPending.mapped.map(([h,k])=>`${esc(h)} ← ${k?FLABEL[k]:"<span class='sub'>נשמר כמידע נוסף</span>"}`).join(" · ")}<div class="row" style="margin-top:10px"><button class="btn primary sm" id="crmOk" type="button">אישור וייבוא</button><button class="btn sm" id="crmCancel" type="button">ביטול</button></div></div>`:""}
   </div>`;
   if(!S.leads.length)return `<header class="top"><div><h1>CRM · Nadlan2U</h1><p class="sub">הלידים מהמערכת שלך, זמינים לכל הסוכנים</p></div></header>${imp}`;
   const box=(k,label)=>{const rows=countBy(k).slice(0,8),max=rows[0]?.[1]||1;return `<div class="card dept-bars"><h3>${label}</h3>${rows.map(([v,n])=>`<div class="bar"><span title="${esc(v)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v)}</span><span class="track"><span class="fill" style="width:${n/max*100}%;background:var(--gold2)"></span></span><b style="text-align:end">${n}</b></div>`).join("")}</div>`};
-  const list=filterLeads({query:crmQuery}).slice(0,200);
-  const cols=["name","phone","project","country","status","source","owner","created"].filter(k=>S.leads.some(l=>l[k]));
+  if(crmProject!=="all"&&!S.leads.some(l=>l.project===crmProject))crmProject="all";
+  const pm=S.leadsMeta?.projects||{};
+  const tabs=`<div class="filters"><button class="chip" type="button" data-proj="all" aria-pressed="${crmProject==="all"}">כל הפרויקטים (${S.leads.length})</button>${projects().map(([n,c])=>`<button class="chip" type="button" data-proj="${esc(n)}" aria-pressed="${crmProject===n}">${esc(n)} (${c})</button>`).join("")}</div>`;
+  const cur=crmProject!=="all"?`<div class="row sub" style="margin:-8px 0 14px">קובץ: ${esc(pm[crmProject]?.file||"—")} · יובא ${pm[crmProject]?.t?fmtT(pm[crmProject].t):"—"}<span class="spacer"></span><button class="btn sm ghost" id="crmDelProj" type="button">מחיקת הפרויקט מהמשרד</button></div>`:"";
+  const months=byMonth(projLeads(crmProject)).slice(-12),mmax=Math.max(1,...months.map(x=>x[1]));
+  const monthBox=months.length?`<div class="card dept-bars"><h3>לידים לפי חודש</h3>${months.map(([k,n])=>`<div class="bar"><span>${k}</span><span class="track"><span class="fill" style="width:${n/mmax*100}%;background:var(--ink2)"></span></span><b style="text-align:end">${n}</b></div>`).join("")}</div>`:"";
+  const list=filterLeads({query:crmQuery,project:crmProject}).slice(0,200);
+  const cols=["name","phone",crmProject==="all"?"project":null,"status","source","owner","objection","created"].filter(Boolean).filter(k=>S.leads.some(l=>l[k]));
   return `<header class="top"><div><h1>CRM · Nadlan2U</h1><p class="sub">${S.leads.length} לידים זמינים לכל הסוכנים. הם יכולים לנתח, לחפש ולבנות עליהם משימות.</p></div>
    <div class="row"><button class="btn" data-chat="vps" type="button">ניתוח עם סמנכ״ל המכירות</button><button class="btn" data-chat="cmo" type="button">ניתוח מקורות עם השיווק</button></div></header>
-  ${imp}
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:16px">${box("status","לפי סטטוס")}${box("source","לפי מקור")}${box("project","לפי פרויקט")}${box("owner","לפי נציג")}</div>
+  ${imp}${tabs}${cur}
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:16px">${box("status","לפי סטטוס")}${box("source","לפי מקור")}${box("owner","לפי נציג")}${box("objection","התנגדויות")}${monthBox}</div>
   <div class="card"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">רשימת לידים</h2><span class="spacer"></span><input type="text" id="crmQ" placeholder="חיפוש…" value="${esc(crmQuery)}" style="max-width:260px"></div>
    <div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>${cols.map(k=>`<th style="text-align:start;padding:8px;border-bottom:1px solid var(--line);color:var(--muted);font-weight:500">${FLABEL[k]}</th>`).join("")}</tr></thead>
    <tbody>${list.map(l=>`<tr>${cols.map(k=>`<td style="padding:8px;border-bottom:1px solid var(--line);white-space:nowrap">${esc(l[k]||"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-   <p class="sub">${list.length===200?"מוצגות 200 הראשונות. ":""}${filterLeads({query:crmQuery}).length} תוצאות</p></div>`;
+   <p class="sub">${list.length===200?"מוצגות 200 הראשונות. ":""}${filterLeads({query:crmQuery,project:crmProject}).length} תוצאות</p></div>`;
 }
 function bindCRM(){
-  const f=$("#crmFile");if(f)f.onchange=async()=>{const file=f.files[0];if(!file)return;try{crmPending=await importFile(file);if(!crmPending.leads.length){crmPending=null;toast("לא נמצאו רשומות בקובץ")}render()}catch(e){toast(e.message||"הקובץ לא נקרא")}};
-  const ok=$("#crmOk");if(ok)ok.onclick=()=>{S.leads=crmPending.leads;S.leadsMeta={t:now(),file:crmPending.file};crmPending=null;save("leads");log(null,`ייבא/ה ${S.leads.length} לידים מ-Nadlan2U`);toast("הלידים יובאו");render()};
+  const f=$("#crmFile");if(f)f.onchange=async()=>{const file=f.files[0];if(!file)return;try{crmPending=await importFile(file);crmPending.proj=crmProject!=="all"?crmProject:(projects().find(([n])=>n===crmPending.detected)?.[0]||crmPending.detected);if(!crmPending.leads.length){crmPending=null;toast("לא נמצאו רשומות בקובץ")}render()}catch(e){toast(e.message||"הקובץ לא נקרא")}};
+  const ok=$("#crmOk");if(ok)ok.onclick=()=>{const proj=$("#crmProj").value.trim();if(!proj)return toast("כתוב/י את שם הפרויקט");
+    const nl=crmPending.leads.map(l=>{if(l.project&&l.project!==proj){l.extra={...(l.extra||{}),"פרויקט בקובץ":l.project}}l.project=proj;return l});
+    S.leads=S.leads.filter(l=>l.project!==proj).concat(nl);
+    const pm={...(S.leadsMeta?.projects||{})};pm[proj]={file:crmPending.file,t:now(),count:nl.length};S.leadsMeta={...(S.leadsMeta||{}),t:now(),file:crmPending.file,projects:pm};
+    crmPending=null;crmProject=proj;save("leads");log(null,`ייבא/ה ${nl.length} לידים לפרויקט ${proj}`);toast(`${nl.length} לידים נשמרו תחת ${proj}`);render()};
+  document.querySelectorAll("[data-proj]").forEach(b=>b.onclick=()=>{crmProject=b.dataset.proj;render()});
+  const dp=$("#crmDelProj");if(dp)dp.onclick=()=>{if(!confirm(`למחוק את הלידים של ${crmProject} מהמשרד? המערכת Nadlan2U עצמה לא תושפע.`))return;S.leads=S.leads.filter(l=>l.project!==crmProject);const pm={...(S.leadsMeta?.projects||{})};delete pm[crmProject];S.leadsMeta={...(S.leadsMeta||{}),projects:pm};crmProject="all";save("leads");render()};
   const c=$("#crmCancel");if(c)c.onclick=()=>{crmPending=null;render()};
-  const cl=$("#crmClear");if(cl)cl.onclick=()=>{if(!confirm("למחוק את כל נתוני ה-CRM מהמשרד? המערכת Nadlan2U עצמה לא תושפע."))return;S.leads=[];S.leadsMeta={t:now(),file:"",chunks:0};save("leads");render()};
   const q=$("#crmQ");if(q)q.oninput=()=>{crmQuery=q.value;const pos=q.selectionStart;render();const n=$("#crmQ");n.focus();n.setSelectionRange(pos,pos)};
 }
 
@@ -493,7 +513,7 @@ function vDash(){
    <div class="card kpi"><div class="label">משימות פתוחות</div><div class="val">${open}</div><div class="hint">${doing} בביצוע · ${done} הושלמו</div></div>
    <div class="card kpi"><div class="label">הוראות קבע פעילות</div><div class="val">${activeDir}</div><div class="hint">חלות על הסוכנים בכל שיחה</div></div>
    <div class="card kpi"><div class="label">הודעות בשיחות</div><div class="val">${msgs}</div><div class="hint">${Object.keys(S.chats).filter(k=>S.chats[k].length).length} סוכנים בשיחה</div></div>
-   ${S.leads.length?`<div class="card kpi" style="cursor:pointer" data-go="crm"><div class="label">לידים ב-CRM (Nadlan2U)</div><div class="val">${S.leads.length}</div><div class="hint">${esc((countBy("status")[0]||[""])[0])} · עודכן ${fmtT(S.leadsMeta?.t)}</div></div>`:`<div class="card kpi" style="cursor:pointer" data-go="crm"><div class="label">CRM · Nadlan2U</div><div class="val" style="font-size:20px">לא מחובר</div><div class="hint">לחיצה לייבוא לידים</div></div>`}
+   ${S.leads.length?`<div class="card kpi" style="cursor:pointer" data-go="crm"><div class="label">לידים ב-CRM (Nadlan2U)</div><div class="val">${S.leads.length}</div><div class="hint">${projects().length} פרויקטים · עודכן ${fmtT(S.leadsMeta?.t)}</div></div>`:`<div class="card kpi" style="cursor:pointer" data-go="crm"><div class="label">CRM · Nadlan2U</div><div class="val" style="font-size:20px">לא מחובר</div><div class="hint">לחיצה לייבוא לידים</div></div>`}
    <div class="card kpi"><div class="label">סוכנים עובדים עכשיו</div><div class="val" id="busyCount">${busyAgents.size}</div><div class="hint">מתוך 50</div></div>
   </div>
   <div class="grid kpis" style="margin-bottom:16px">
