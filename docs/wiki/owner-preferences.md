@@ -6,5 +6,6 @@
 - 2026-11-15: Asked that the site not look or feel AI-built; eyebrow labels, two-tone headings and decorative numbering were removed (commit cfd4efc).
 - 2026-11-15: Wants every building fully visible in the desktop hero (commit badb087) and the flight-map globe on phones too (commit 1d7f56f).
 - 2026-11-16: Agreed to keep this wiki inside the website repo under docs/wiki.
+- 2026-12-10: Nothing the agents make goes live or out (site, ads, messages) until the owner has seen the result and approved it. (session transcript)
 
 Related: [open-items](open-items.md), [site-conventions](site-conventions.md).
