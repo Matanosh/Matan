@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "boi-exchange": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@skills-il/boi-exchange-mcp"
+      ]
+    }
+  }
+}
