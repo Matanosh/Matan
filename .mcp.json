@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "israel-statistics": {
+      "command": "npx",
+      "args": [
+        "@reuvenorg/israel-statistics-mcp"
+      ]
+    }
+  }
+}
