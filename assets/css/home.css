@@ -1,0 +1,103 @@
+/* Page CSS for the Hebrew-first pages built on assets/kit (taste-skill). Only what the kit lacks:
+   the MS Group logo, the language switcher, right-to-left mirroring, and the inside of a few visuals. */
+
+/* the client's logo in place of the dealt mark */
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand__logo { height: 34px; width: auto; display: block; }
+.brand__global { font: 500 13px/1 var(--font-text); letter-spacing: .32em; color: var(--ink); direction: ltr; }
+@media (max-width: 639px) { .brand__logo { height: 28px; } }
+
+/* language switcher beside the main button */
+.lang { display: flex; gap: 2px; align-items: center; }
+.lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px;
+  font: 500 13px/1 var(--font-text); color: var(--muted); text-decoration: none; border-radius: var(--r-sm); }
+.lang a[aria-current] { color: var(--ink); }
+.lang a:hover { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 1023px) { .nav__actions .lang { display: none; } }
+
+/* right to left: the kit draws its arrows pointing right; on a Hebrew page forward is left */
+[dir="rtl"] .m-arrow, [dir="rtl"] .link::after { transform: scaleX(-1); }
+[dir="rtl"] .rows__value { text-align: left; }
+
+/* work: six project cards, one 4:3 frame each */
+.work__card { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; }
+.work__card .frame { aspect-ratio: 4 / 3; margin-bottom: 8px; }
+.work__card h3 { font-size: var(--t-card); margin: 0; }
+.work__more, .dest__more, .about__more, .club__more { margin-top: var(--s-7); }
+
+/* rows with a second line */
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+
+/* the split's photograph as tall as the text beside it */
+.checks__photo, .dest__photo, .club__photo { height: min(640px, var(--ly-fit, 640px)); }
+.checks__photo .frame__img, .dest__photo .frame__img, .club__photo .frame__img { height: 100%; object-fit: cover; }
+@media (max-width: 1023px) {
+  .checks__photo, .dest__photo, .club__photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); }
+}
+
+/* people: six portraits in one row */
+.people .tile { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; }
+.people .frame { aspect-ratio: 4 / 5; margin-bottom: 8px; }
+.people h3 { font-size: var(--t-body); margin: 0; font-family: var(--font-text); font-weight: 500; }
+@media (max-width: 1023px) { .people .tile { grid-column: span 4; } }
+@media (max-width: 639px) { .people .tile { grid-column: span 6; } }
+
+/* the consultation form on the alternate ground */
+.form--card { background: var(--g-alt, var(--surface)); padding: var(--s-7); border-radius: var(--r-lg); display: grid; gap: var(--s-5); }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+@media (max-width: 639px) { .form--card { padding: var(--s-5); } .form__row { grid-template-columns: 1fr; } }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: var(--t-small); line-height: 1.5; }
+.check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--action); }
+.contact-rows .rows__value { font-weight: 400; }
+
+/* footer: phone and email beside the address; the nav's words in one row */
+.footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-6); margin-top: var(--s-8); }
+.footer__nav a:not(.brand) { color: var(--ink); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.footer__reach h3 { font: 500 var(--t-label)/1.4 var(--font-text); color: var(--muted); margin: 0; }
+.footer__legal span a { color: inherit; }
+
+/* the arrow look's glyph points forward, which is left on a Hebrew page */
+[dir="rtl"] .btn::after { transform: scaleX(-1); }
+@media (hover: hover) and (pointer: fine) { html[dir="rtl"][data-buttons="arrow"] .btn:hover::after { transform: scaleX(-1) translateX(3px); } }
+
+/* the form's rows fill the card: the card is one column, each row splits into two */
+.form.form--card { grid-template-columns: minmax(0, 1fr); }
+
+/* tablet: three project cards to a row, so each half of #projects is one screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #projects .grid > .work__card.tile { grid-column: auto / span 4; }
+  #projects .work__card h3 { font-size: var(--t-body); }
+}
+
+/* tablet: the split's photograph would stack under a long list and push the section past its screen; the list alone
+   carries #checks and #destinations, and the shorter club list keeps a wide photograph */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .checks__photo, .dest__photo { display: none; }
+  .club__photo { aspect-ratio: 21 / 9; }
+  .people .frame { aspect-ratio: 1 / 1; }
+}
+
+/* the journey at rest (below 1024 it is four stacked rows) is two screens, as its --h says */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > #journey[data-moment]:not(.is-live) { min-height: 200vh; min-height: 200svh; }
+}
+@media (max-width: 639px) {
+  main > #journey[data-moment]:not(.is-live) { min-height: 200vh; min-height: 200lvh; }
+}
+
+/* 1440: the seven checks and the three club rows sit a little closer so each section ends inside its screen */
+.checks > li { padding-block: 12px; }
+.club > li { padding-block: 10px; }
+/* a short landscape screen (1024x768): the seven checks and the seven countries take two screens rather than run over */
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 820px) {
+  #checks, #destinations { --h: 2; }
+}
+/* a narrow phone: the logo alone, so the logo, the button and the menu fit in 320px */
+@media (max-width: 399px) { .brand__global { display: none; } .brand__logo { height: 24px; } .nav__actions .btn { padding-inline: 12px; font-size: 14px; } }
+/* desktop: the form card gets room to breathe, so the last section before the footer is not half empty */
+@media (min-width: 1024px) { #consult .form--card { padding: var(--s-8); gap: var(--s-6); } #consult .contact-rows > li { padding-block: var(--s-5); } }
+/* long words (the email address) wrap instead of pushing the page wider on a phone */
+.rows__value, .footer__reach a { overflow-wrap: anywhere; }
+.dest > li { padding-block: 12px; }
+@media (max-width: 359px) { .nav__actions > .btn { display: none; } .footer__address, .closing__cta h2 { overflow-wrap: anywhere; } .closing__cta, .closing__cta > *, .closing__links { min-width: 0; } .closing__cta h2 { font-size: 34px; } }

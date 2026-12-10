@@ -1,1511 +1,371 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MS Group Global | הבית שלך להשקעות נדל״ן בחו״ל</title>
-  <meta name="description" content="MS Group Global, חברת בת של MS Group: ליווי מלא בהשקעות נדל״ן בקפריסין, פורטוגל, רומניה, גאורגיה, דובאי ומיאמי, מבחירת הדירה לפי התקציב ועד קבלת המפתח.">
-  <meta name="theme-color" content="#0c1d40">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="he_IL">
-  <meta property="og:title" content="MS Group Global | הבית שלך להשקעות נדל״ן בחו״ל">
-  <meta property="og:description" content="מבחירת הדירה לפי התקציב ועד קבלת המפתח. קפריסין, פורטוגל, רומניה, גאורגיה, דובאי, מיאמי ועוד.">
-  <!-- Share preview (WhatsApp, Facebook, LinkedIn). Switch the address to global.msgp.co.il once the domain is connected. -->
-  <meta property="og:image" content="https://ms-group-global.onrender.com/assets/img/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="MS Group Global">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="he" href="index.html">
-  <link rel="alternate" hreflang="en" href="en/index.html">
-  <link rel="alternate" hreflang="fr" href="fr/index.html">
-  <link rel="alternate" hreflang="x-default" href="index.html">
-  <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Frank+Ruhl+Libre:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MS Group Global: ליווי השקעות נדל״ן בחו״ל למשקיעים מישראל</title>
+<meta name="description" content="חברת הבת של MS Group מלווה משקיעים מישראל ב־24 פרויקטים בשבע מדינות, מבחירת הדירה לפי התקציב ועד קבלת המפתח.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="MS Group Global: ליווי השקעות נדל״ן בחו״ל למשקיעים מישראל">
+<meta property="og:description" content="24 פרויקטים בשבע מדינות, מבחירת הדירה לפי התקציב ועד קבלת המפתח.">
+<!-- Share preview (WhatsApp, Facebook, LinkedIn). Switch the address to global.msgp.co.il once the domain is connected. -->
+<meta property="og:image" content="https://ms-group-global.onrender.com/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MS Group Global">
+<meta name="twitter:card" content="summary_large_image">
+<!-- <link rel="canonical" href="https://global.msgp.co.il/"> once the domain is connected -->
+<link rel="alternate" hreflang="he" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="alternate" hreflang="fr" href="fr/index.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<meta name="theme-color" content="#fbf8f1">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kit/system.css">
+<link rel="stylesheet" href="assets/kit/ui/cards.css">
+<link rel="stylesheet" href="assets/kit/motion/motion.css">
+<link rel="stylesheet" href="assets/kit/layout/layout.css">
+<!-- MS Group's own colours (start.mjs brand). The type is the brand's Hebrew pair, Frank Ruhl Libre and Heebo:
+     the skill's dealt pairings carry no Hebrew letters. -->
+<style>
+:root {
+  --p-bg: #fbf8f1; --p-surface: #edece8; --p-ink: #0c1d40; --p-muted: #5c6a81;
+  --p-accent: #d2a249; --p-accent-ink: #111111; --p-action: #0c1d40; --p-action-ink: #fbf8f1;
+  --p-inv-bg: #0c1d40; --p-inv-surface: #1a2b4c; --p-inv-ink: #fbf8f1; --p-inv-muted: #979eab;
+  --p-inv-accent: #d2a249; --p-inv-accent-ink: #111111; --p-inv-action: #d2a249; --p-inv-action-ink: #111111;
+  --font-display: "Frank Ruhl Libre", "David Libre", Georgia, serif;
+  --font-text: "Heebo", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+}
+</style>
+<link rel="stylesheet" href="assets/css/home.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/kit/moments/moments.js"><link rel="modulepreload" href="assets/kit/moments/lib.js">
+<link rel="modulepreload" href="assets/kit/moments/word-highlight/moment.js"><link rel="modulepreload" href="assets/kit/moments/pinned-chapters/moment.js">
 </head>
 <body>
-  <a class="skip" href="#main">דילוג לתוכן</a>
-
-  <header class="nav" data-nav>
-    <div class="nav__inner">
-      <!-- MS Group logo from msgp.co.il; swap for a dedicated MS Group Global logo if one is made -->
-      <a class="brand" href="#top" aria-label="MS Group Global, לראש הדף">
-        <img class="brand__logo" src="assets/img/msgroup-logo.png" alt="" width="494" height="191">
-        <span class="brand__global">GLOBAL</span>
-      </a>
-      <nav class="nav__links" aria-label="ניווט ראשי">
-        <a href="#where">המפה</a>
-        <a href="#journey">המסע</a>
-        <a href="#destinations">היעדים</a>
-        <a href="#why">למה להשקיע</a>
-        <a href="#project">הפרויקטים</a>
-        <a href="#about">מי אנחנו</a>
-      <a href="#press">בתקשורת</a>
-        <a href="#club">מועדון VIP</a>
-        <a href="#contact">צור קשר</a>
-      </nav>
+<!-- type: service (an Israeli firm that sells and accompanies property investment abroad)
+     deal: hero film, nav-centre, close-type, footer-visit, rhythm space, buttons arrow, mark: the client's logo
+     palette: MS Group's own ivory, navy and gold (start.mjs brand); type: Frank Ruhl Libre / Heebo (brand, Hebrew)
+     moments: word-highlight in #statement, pinned-chapters in #journey -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">דילוג לתוכן</a>
+    <!-- MS Group logo from msgp.co.il; swap for a dedicated MS Group Global logo if one is made -->
+    <a class="nav__logo brand" href="#top" aria-label="MS Group Global, לראש הדף"><img class="brand__logo" src="assets/img/msgroup-logo-ink.png" alt="" width="494" height="191"><span class="brand__global">GLOBAL</span></a>
+    <nav class="nav__links" aria-label="ניווט ראשי">
+      <div class="nav__item"><a class="nav__link" href="projects.html">פרויקטים</a></div>
+      <div class="nav__item"><a class="nav__link" href="#journey">הליווי</a></div>
+      <div class="nav__item"><a class="nav__link" href="#destinations">יעדים</a></div>
+      <div class="nav__item"><a class="nav__link" href="about.html">מי אנחנו</a></div>
+      <div class="nav__item"><a class="nav__link" href="club.html">מועדון VIP</a></div>
+    </nav>
+    <div class="nav__actions">
       <nav class="lang" aria-label="שפה"><a href="index.html" hreflang="he" lang="he" aria-current="true"><span aria-hidden="true">עב</span><span class="sr">עברית</span></a><a href="en/index.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="sr">English</span></a><a href="fr/index.html" hreflang="fr" lang="fr"><span aria-hidden="true">FR</span><span class="sr">Français</span></a></nav>
-      <a class="btn btn--small" href="#contact">לשיחת ייעוץ</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <span class="sr">תפריט</span><span class="nav__bars" aria-hidden="true"></span>
-      </button>
+      
+      
+      
+      
+      
+      
+      
+      <a class="btn btn--primary" href="#consult">לתיאום שיחת ייעוץ</a>
     </div>
-    <div class="mobile-menu" id="mobile-menu" hidden data-menu>
-      <a href="#where">המפה</a>
-      <a href="#journey">המסע</a>
-      <a href="#destinations">היעדים</a>
-      <a href="#why">למה להשקיע</a>
-      <a href="#project">הפרויקטים</a>
-      <a href="#about">מי אנחנו</a>
-      <a href="#press">בתקשורת</a>
-        <a href="#club">מועדון VIP</a>
-      <a href="#contact">צור קשר</a>
-      <a class="btn" href="#contact">לתיאום שיחת ייעוץ</a>
-      <div class="lang" role="group" aria-label="שפה"><a href="index.html" hreflang="he" lang="he" aria-current="true">עברית</a><a href="en/index.html" hreflang="en" lang="en">English</a><a href="fr/index.html" hreflang="fr" lang="fr">Français</a></div>
-    </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="תפריט"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__media" aria-hidden="true">
-        <img src="assets/img/projects/sora/sora-4-1600.webp" alt="" width="1600" height="1142" fetchpriority="high">
-        <img style="--pos: 50% 20%" src="assets/img/projects/unity/unity-hero-1280.webp" srcset="assets/img/projects/unity/unity-hero-1280.webp 1280w, assets/img/projects/unity/unity-hero-2560.webp 2560w" sizes="100vw" alt="" width="2560" height="2560" loading="lazy">
-        <img src="assets/img/projects/waves/waves-2-full.webp" alt="" width="1876" height="1052" loading="lazy">
-        <img style="--pos: 50% 26%" src="assets/img/projects/metropolitan/metropolitan-1-full.webp" alt="" width="1876" height="1062" loading="lazy">
-      </div>
-      <div class="hero__globe" aria-hidden="true">
-        <canvas data-globe></canvas>
-      </div>
-      <div class="hero__copy">
-        <h1 id="hero-title" class="hero__title" data-enter>
-          <span class="line"><span>הבית שלך</span></span>
-          <span class="line"><span>להשקעות נדל״ן</span></span>
-          <span class="line"><span class="gold">בחו״ל</span></span>
-        </h1>
-        <p class="hero__lead" data-enter>
-          קפריסין, פורטוגל, רומניה, גאורגיה, דובאי, מיאמי ועוד. מליווי בבחירת הדירה לפי התקציב שלך
-          ועד קבלת המפתח: הכל כולל הכל, תחת קורת גג אחת.
-        </p>
-        <div class="hero__actions" data-enter>
-          <a class="btn" href="#contact">לתיאום שיחת ייעוץ</a>
-          <a class="link" href="#journey">איך זה עובד <svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H1.5M6.5 1 1.5 6l5 5"/></svg></a>
+<main id="top">
+  <!-- HERO (film): the Azure by Lapis render as the poster; the project film (owner's file, 2:08) plays in the frame on a click -->
+  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__media hero__fill">
+        <img src="assets/img/projects/azure/azure-1-1600.webp" alt="מגדל Azure by Lapis בראס אל חיימה, בין עצי דקל" style="--ly-pos: 50% 40%; --ly-pos-phone: 50% 30%" width="1600" height="900" fetchpriority="high">
+        <div class="hero__over">
+          <div>
+            <h1 id="hero-h">ליווי השקעות נדל״ן בחו״ל למשקיעים מישראל</h1>
+            <p class="hero__lead">24 פרויקטים בקפריסין, פורטוגל, רומניה, גאורגיה, האמירויות, אוקראינה ומיאמי. בוחרים איתך דירה לפי התקציב, ומלווים אותך עד שהמפתח בידיים שלך.</p>
+            <div class="btn-row"><a class="btn btn--primary" href="#consult">לתיאום שיחת ייעוץ</a><a class="btn btn--secondary" href="projects.html">לצפייה בפרויקטים</a></div>
+          </div>
+          <button class="ly-play" type="button" data-film="assets/video/azure.mp4">
+            <span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
+            <span class="ly-play__label">לצפייה בסרטון הפרויקט<small><bdi>Azure by Lapis</bdi>, 2:08</small></span>
+          </button>
         </div>
       </div>
-      <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>
-        <span data-motion-label>עצירת אנימציה</span>
-      </button>
-      <a class="scroll-cue" href="#statement" aria-label="גלילה להמשך"><span></span></a>
-    </section>
+    </div></div>
+  </section>
 
-    <!-- STATEMENT -->
-    <section class="statement" id="statement" aria-label="מי אנחנו">
-      <p class="statement__text" data-words>
-        השקעה בחו״ל לא צריכה להרגיש כמו קפיצה למים. אצלנו יש לך בית: צוות אחד, שפה אחת ואחריות אחת,
-        מהשיחה הראשונה ועד שהמפתח בידיים שלך.
-      </p>
-    </section>
+  <!-- word-highlight: the owner's statement in its own section, one strong word -->
+  <section class="section statement" id="statement" data-moment="word-highlight" aria-label="מי אנחנו">
+    <div class="wrap">
+      <p class="t-label">חברת הבת של <bdi>MS Group</bdi></p>
+      <p class="mo-wh__text">השקעה בחו״ל לא צריכה להרגיש כמו קפיצה למים. אצלנו יש לך <strong>בית</strong>: צוות אחד, שפה אחת ואחריות אחת, מהשיחה הראשונה ועד שהמפתח בידיים שלך.</p>
+    </div>
+  </section>
 
-    <!-- REVEAL: one render opens to full screen with the scroll -->
-    <section class="reveal" aria-label="הבית הבא שלך" data-reveal>
-      <div class="reveal__sticky">
-        <figure class="reveal__frame">
-          <img src="assets/img/projects/sora/sora-1-1600.webp" srcset="assets/img/projects/sora/sora-1-900.webp 900w, assets/img/projects/sora/sora-1-1600.webp 1600w" sizes="100vw" alt="SORA Beach Residence בראס אל חיימה, מבט מהים ומתחת למים" loading="lazy" width="1600" height="1280">
-        </figure>
-        <p class="reveal__text">הבית הבא שלך<br><span class="gold">כבר מחכה מעבר לים.</span></p>
-      </div>
-    </section>
-
-    <!-- WHY ABROAD -->
-    <section class="abroad" id="why-abroad" aria-labelledby="abroad-title">
-      <div class="wrap abroad__grid">
-        <h2 id="abroad-title" class="h2">כשדירה בישראל כבר לא בהישג יד, <span class="gold">ההזדמנות נמצאת מעבר לים</span></h2>
-        <div class="abroad__copy">
-          <p>מחירי הדיור בישראל הוציאו משקיעים רבים מהמשחק. אבל מעבר לים יש אלטרנטיבות מצוינות: שווקים יציבים, פרויקטים איכותיים ונקודת כניסה שמתאימה גם להון עצמי צנוע יותר.</p>
-          <p>כדי שהשקעה כזו תהיה טובה באמת, צריך לדעת את מי לבחור. בשביל זה הקמנו את <bdi>MS Group Global</bdi>.</p>
+  <!-- WORK: six of the 24 projects, one per country, each a linked card to its place on projects.html -->
+  <section class="section g2" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="projects-h">24 פרויקטים בשבע מדינות. <span class="muted">חלקם כבר אוכלסו, חלקם בבנייה.</span></h2>
+        </div>
+        <div class="grid work">
+          <a class="tile work__card span-4" href="projects.html#sora">
+            <div class="frame frame--photo"><img class="frame__img" src="assets/img/projects/sora/sora-3-900.webp" srcset="assets/img/projects/sora/sora-3-900.webp 900w, assets/img/projects/sora/sora-3-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 410px" alt="SORA Beach Residence על החוף, עם בריכות בין הבניין לים" width="900" height="506" loading="lazy"></div>
+            <h3><bdi>SORA Beach Residence</bdi></h3>
+            <p class="t-small muted">ראס אל חיימה, איחוד האמירויות · בבנייה</p>
+          </a>
+          <a class="tile work__card span-4" href="projects.html#bluesky">
+            <div class="frame frame--photo"><img class="frame__img" src="assets/img/projects/blue-sky/blue-sky-3-900.webp" srcset="assets/img/projects/blue-sky/blue-sky-3-900.webp 900w, assets/img/projects/blue-sky/blue-sky-3-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 410px" alt="חזית המגדל והפארק שלפניו בשעת ערב" width="900" height="624" loading="lazy"></div>
+            <h3><bdi>Blue Sky Tower</bdi></h3>
+            <p class="t-small muted">באטומי, גאורגיה · אוכלס</p>
+          </a>
+          <a class="tile work__card span-4" href="projects.html#metropolitan">
+            <div class="frame frame--photo"><img class="frame__img" src="assets/img/projects/metropolitan/metropolitan-1-900.webp" srcset="assets/img/projects/metropolitan/metropolitan-1-900.webp 900w, assets/img/projects/metropolitan/metropolitan-1-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 410px" alt="בניין Metropolitan Royal Club בלימסול, עם בריכה בחצר" width="900" height="509" loading="lazy"></div>
+            <h3><bdi>Metropolitan Royal Club</bdi></h3>
+            <p class="t-small muted">לימסול, קפריסין · בבנייה</p>
+          </a>
         </div>
       </div>
-    </section>
+      <div class="group">
+        <div class="grid work">
+          <a class="tile work__card span-4" href="projects.html#almeda">
+            <div class="frame frame--photo"><img class="frame__img" src="assets/img/projects/almeda/almeda-1-900.webp" srcset="assets/img/projects/almeda/almeda-1-900.webp 900w, assets/img/projects/almeda/almeda-1-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 410px" alt="בניין Almeda בליסבון, מבט מהרחוב" width="900" height="600" loading="lazy"></div>
+            <h3><bdi>Almeda</bdi></h3>
+            <p class="t-small muted">ליסבון, פורטוגל · אוכלס</p>
+          </a>
+          <a class="tile work__card span-4" href="projects.html#best">
+            <div class="frame frame--photo"><img class="frame__img" src="assets/img/projects/best-residence/best-residence-1-900.webp" srcset="assets/img/projects/best-residence/best-residence-1-900.webp 900w, assets/img/projects/best-residence/best-residence-1-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 410px" alt="מגדל Best Residence בבוקרשט, בין עצים" width="900" height="678" loading="lazy"></div>
+            <h3><bdi>Best Residence</bdi></h3>
+            <p class="t-small muted">בוקרשט, רומניה · אוכלס</p>
+          </a>
+          <a class="tile work__card span-4" href="projects.html#gale">
+            <div class="frame frame--photo"><img class="frame__img" src="assets/img/projects/gale/gale-7-900.webp" srcset="assets/img/projects/gale/gale-7-900.webp 900w, assets/img/projects/gale/gale-7-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 410px" alt="מגדלי GALE Miami בין גורדי השחקים של מיאמי" width="900" height="676" loading="lazy"></div>
+            <h3><bdi>GALE Miami</bdi></h3>
+            <p class="t-small muted">מיאמי, ארה״ב · אוכלס</p>
+          </a>
+        </div>
+        <p class="work__more"><a class="link" href="projects.html">לצפייה בכל 24 הפרויקטים</a></p>
+      </div>
+    </div>
+  </section>
 
-    <!-- DUE DILIGENCE -->
-    <section class="checks" id="checks" aria-labelledby="checks-title" data-checks>
-      <div class="wrap">
-        <div class="checks__head">
-          <h2 id="checks-title" class="h2">לפני שאתם משקיעים,<br>אנחנו בודקים</h2>
+  <!-- pinned-chapters: the six steps of the journey told as four, a picture each -->
+  <section class="section" id="journey" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="journey-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="journey-h">מהתקציב ועד המפתח, בארבעה שלבים</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>היכרות, תקציב ובחירת היעד</h3>
+            <p>שיחה ראשונה בלי התחייבות: כמה רוצים להשקיע, לאיזו מטרה ובאיזה טווח זמן. לפי זה מתאימים לך את המדינה הנכונה.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/projects/linea/linea-1-1600.webp" alt="קו הרקיע של דובאי בשקיעה, מעל גג הפרויקט LINEA" width="1600" height="1002"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>בחירת הדירה</h3>
+            <p>מציגים לך פרויקטים ודירות שמתאימים לתוכנית, ועוזרים לבחור את הדירה הנכונה.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/projects/nami/nami-4-1600.webp" alt="סלון מואר בדירה בפרויקט Nami Residences בלימסול" width="1492" height="1116"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>העסקה, המימון והבנייה</h3>
+            <p>מלווים אותך בחוזים ובתשלומים, בונים איתך מימון מבנקים בישראל ובמדינת היעד, ומעדכנים על התקדמות הבנייה.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/projects/unity/unity-4-1600.webp" alt="מגדלי Unity Tower באודסה, מבט מהרחוב בערב" width="1280" height="960"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>קבלת המפתח</h3>
+            <p>הרגע שלשמו התחלנו: הדירה מוכנה והמפתח עובר לידיים שלך.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/projects/navarre/navarre-2-1600.webp" alt="סלון ומטבח מרוהטים בדירה בפרויקט Navarre בלימסול" width="1600" height="1071"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES-LIST: the seven checks every developer goes through, beside a photograph of a finished lobby -->
+  <section class="section" id="checks" style="--hm: 2" aria-labelledby="checks-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="checks-h">לפני שאתם משקיעים, אנחנו בודקים את היזם</h2>
           <p>כל חברה שאנחנו עובדים איתה עוברת אצלנו בדיקה. כך אתם נכנסים לבית טוב, ולא להימור.</p>
         </div>
-        <ol class="checks__list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5 9.5 18 20 6.5"/></svg><div><h3>איתנות פיננסית</h3><p>האם לחברה יש את הגב הכלכלי להשלים את הפרויקט.</p></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5 9.5 18 20 6.5"/></svg><div><h3>מה היא עשתה בעבר</h3><p>פרויקטים שהושלמו, דיירים שקיבלו מפתח, מוניטין בשטח.</p></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5 9.5 18 20 6.5"/></svg><div><h3>תחום ההתמחות</h3><p>באיזה סוג פרויקטים החברה באמת חזקה.</p></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5 9.5 18 20 6.5"/></svg><div><h3>אזורי הפעילות</h3><p>היכן היא מכירה את השוק, ואיפה היא רק מנסה את מזלה.</p></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5 9.5 18 20 6.5"/></svg><div><h3>עמידה בזמני מסירה</h3><p>האם החברה מוסרת בזמן, או נוטה לאחר.</p></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5 9.5 18 20 6.5"/></svg><div><h3>איכות הבנייה</h3><p>החומרים, הגימור והסטנדרט שהדירה תגיע איתו.</p></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5 9.5 18 20 6.5"/></svg><div><h3>מחיר מול המתחרים</h3><p>האם המחיר הוגן ביחס לשוק ולפרויקטים דומים.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- FINANCING (owner's statement, 2026-11-14) -->
-    <section class="finance" id="finance" aria-labelledby="finance-title">
-      <div class="wrap">
-        <div class="finance__head">
-          <h2 id="finance-title" class="h2">פתרונות מימון<br><span class="gold">שממנפים את ההשקעה נכון</span></h2>
-          <p>אנחנו עובדים עם הבנקים המובילים, הן בישראל והן במדינת היעד, כדי למנף את הכסף שלכם בצורה הטובה והנכונה ביותר עבורכם.</p>
-        </div>
-        <div class="finance__grid">
-          <article class="finance__card">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20 24 8l18 12M10 20v18M18 20v18M30 20v18M38 20v18M6 40h36"/></svg>
-            <h3>בנקים בישראל</h3>
-            <p>מימון מכאן, מהבנקים שאתם מכירים, כדי להשלים את ההון העצמי להשקעה.</p>
-          </article>
-          <article class="finance__card">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c-6 5-6 27 0 32M24 8c6 5 6 27 0 32"/></svg>
-            <h3>בנקים במדינת היעד</h3>
-            <p>מימון מקומי בארץ שבה נמצא הנכס, כשזה מתאים לפרויקט ולמצב שלכם.</p>
-          </article>
-          <article class="finance__card">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38h32M12 38V26M20 38V18M28 38V22M36 38V12"/></svg>
-            <h3>מבנה שמתאים לכם</h3>
-            <p>בונים איתכם את תמהיל המימון לפי התקציב, התשואה והסיכון שנכונים עבורכם.</p>
-          </article>
-        </div>
-        <p class="finance__note">המימון כפוף לאישור הבנקים ולתנאיהם. הפרטים נבחנים אישית בשיחת הייעוץ.</p>
-      </div>
-    </section>
-
-    <!-- JOURNEY -->
-    <section class="journey" id="journey" aria-labelledby="journey-title" data-journey>
-      <div class="journey__sticky">
-        <div class="journey__head">
-          <h2 id="journey-title" class="h2">מהתקציב ועד המפתח</h2>
-          <p class="journey__sub">שישה שלבים, ליווי אחד רציף. אנחנו לצידך בכל אחד מהם.</p>
-        </div>
-        <div class="journey__stage">
-          <svg class="journey__path" viewBox="0 0 520 520" aria-hidden="true" data-journey-svg>
-            <path class="track" d="M60 470 C 160 470, 160 380, 260 380 S 360 290, 460 290 S 470 200, 360 170 S 160 160, 140 90 S 260 30, 400 50"/>
-            <path class="draw" pathLength="1" d="M60 470 C 160 470, 160 380, 260 380 S 360 290, 460 290 S 470 200, 360 170 S 160 160, 140 90 S 260 30, 400 50" data-journey-draw/>
-            <g class="nodes" data-journey-nodes>
-              <circle cx="60" cy="470" r="7"/>
-              <circle cx="260" cy="380" r="7"/>
-              <circle cx="460" cy="290" r="7"/>
-              <circle cx="360" cy="170" r="7"/>
-              <circle cx="140" cy="90" r="7"/>
-            </g>
-            <g class="key" transform="translate(400 50)" data-journey-key>
-              <circle class="key__ring" r="22" />
-              <circle r="22" />
-              <circle r="8" />
-              <path d="M-22 0 H-78 M-50 0 V14 M-64 0 V10"/>
-            </g>
-          </svg>
-          <ol class="journey__steps" data-journey-steps>
-            <li class="is-active">
-              <span class="step__n">1</span>
-              <h3>היכרות ותקציב</h3>
-              <p>שיחה ראשונה בלי התחייבות: כמה רוצים להשקיע, לאיזו מטרה ובאיזה טווח זמן. מכאן מתחילים לבנות את התוכנית שלך.</p>
-            </li>
-            <li>
-              <span class="step__n">2</span>
-              <h3>בחירת היעד</h3>
-              <p>מתאימים לך את המדינה הנכונה מבין היעדים שלנו, לפי התקציב, המטרה ומה שנכון עבורך.</p>
-            </li>
-            <li>
-              <span class="step__n">3</span>
-              <h3>בחירת הדירה</h3>
-              <p>מציגים לך פרויקטים ודירות שמתאימים לתוכנית, ועוזרים לבחור את הדירה הנכונה.</p>
-            </li>
-            <li>
-              <span class="step__n">4</span>
-              <h3>העסקה</h3>
-              <p>מלווים אותך בחוזים, בתשלומים ובכל מה שבדרך, בעברית ובשקיפות מלאה.</p>
-            </li>
-            <li>
-              <span class="step__n">5</span>
-              <h3>הבנייה</h3>
-              <p>ממשיכים איתך לאורך כל הדרך, עם עדכונים על התקדמות הפרויקט.</p>
-            </li>
-            <li>
-              <span class="step__n">6</span>
-              <h3>קבלת המפתח</h3>
-              <p>הרגע שלשמו התחלנו: הדירה מוכנה והמפתח עובר לידיים שלך.</p>
-            </li>
-          </ol>
-          <div class="journey__endkey" aria-hidden="true" data-endkey>
-            <svg viewBox="-90 -30 120 60"><circle class="key__ring" r="22"/><circle r="22"/><circle r="8"/><path d="M-22 0 H-78 M-50 0 V14 M-64 0 V10"/></svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHERE WE WORK: interactive globe (land outline only, no political borders; pins at project cities) -->
-    <section class="where" id="where" aria-labelledby="where-title" data-where-section>
-      <div class="wrap">
-        <div class="where__head">
-          <h2 id="where-title" class="h2">איפה אנחנו<br><span class="gold">עובדים בעולם</span></h2>
-          <p>שבע מדינות בשלוש יבשות. גררו את הגלובוס או בחרו מדינה.</p>
-        </div>
-        <div class="where__grid">
-          <div class="where__globe">
-            <canvas data-where-globe role="img" aria-label="גלובוס עם המדינות שבהן MS Group Global פועלת: האמירויות, גאורגיה, קפריסין, פורטוגל, רומניה, אוקראינה וארצות הברית, וקווי טיסה מתל אביב"></canvas>
-            <p class="where__hint" aria-hidden="true">גררו לסיבוב</p>
-          </div>
-          <div class="where__side">
-            <ul class="where__list">
-            <li><button type="button" class="where__item" data-where="uae" aria-pressed="true">
-              <span class="where__name">האמירויות</span><span class="where__city">דובאי · ראס אל חיימה</span>
-              <span class="where__meta"><span>7 פרויקטים</span><span>טיסה כשלוש שעות</span></span>
-            </button></li>
-            <li><button type="button" class="where__item" data-where="georgia" aria-pressed="false">
-              <span class="where__name">גאורגיה</span><span class="where__city">באטומי · גוניו</span>
-              <span class="where__meta"><span>5 פרויקטים</span><span>טיסה כשעתיים וחצי</span></span>
-            </button></li>
-            <li><button type="button" class="where__item" data-where="cyprus" aria-pressed="false">
-              <span class="where__name">קפריסין</span><span class="where__city">לימסול · לרנקה</span>
-              <span class="where__meta"><span>7 פרויקטים</span><span>טיסה כ־40 דקות</span></span>
-            </button></li>
-            <li><button type="button" class="where__item" data-where="portugal" aria-pressed="false">
-              <span class="where__name">פורטוגל</span><span class="where__city">ליסבון</span>
-              <span class="where__meta"><span>פרויקט אחד</span><span>טיסה כחמש שעות</span></span>
-            </button></li>
-            <li><button type="button" class="where__item" data-where="romania" aria-pressed="false">
-              <span class="where__name">רומניה</span><span class="where__city">בוקרשט</span>
-              <span class="where__meta"><span>פרויקט אחד</span><span>טיסה כשעתיים וחצי</span></span>
-            </button></li>
-            <li><button type="button" class="where__item" data-where="ukraine" aria-pressed="false">
-              <span class="where__name">אוקראינה</span><span class="where__city">אודסה</span>
-              <span class="where__meta"><span>פרויקט אחד</span><span>טיסה כשעתיים וחצי, דרך קישינב</span></span>
-            </button></li>
-            <li><button type="button" class="where__item" data-where="usa" aria-pressed="false">
-              <span class="where__name">ארה״ב</span><span class="where__city">מיאמי · פלורידה</span>
-              <span class="where__meta"><span>2 פרויקטים</span><span>טיסה ישירה של כ־13 שעות</span></span>
-            </button></li>
-            </ul>
-            <a class="btn" href="#project" data-where-cta>לפרויקטים באמירויות</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DESTINATIONS -->
-    <section class="dest" id="destinations" aria-labelledby="dest-title" data-dest>
-      <div class="dest__sticky">
-        <div class="dest__head">
-          <h2 id="dest-title" class="h2">היעדים שלנו</h2>
-          <p class="dest__sub">שבע מדינות, אותו ליווי בדיוק. <span class="only-desk">גללו כדי לעבור בין היעדים.</span><span class="only-touch">החליקו כדי לעבור בין היעדים.</span></p>
-        </div>
-        <div class="dest__viewport">
-          <ul class="dest__track" data-dest-track>
-            <li class="country country--photo">
-              <figure class="country__photo">
-                <img src="assets/img/projects/azura/azura-1-900.webp" srcset="assets/img/projects/azura/azura-1-900.webp 900w, assets/img/projects/azura/azura-1-1600.webp 1600w" sizes="(max-width: 900px) 84vw, 440px" alt="Azura Residences בלימסול, קפריסין, בשקיעה" loading="lazy" width="1600" height="869">
-              </figure>
-              <div class="country__body">
-                <h3 class="country__name">קפריסין</h3>
-                <p class="country__latin">CYPRUS</p>
-                <dl class="facts">
-                  <div><dt>מטבע</dt><dd>אירו</dd></div>
-                  <div><dt>האיחוד האירופי</dt><dd>מדינה חברה</dd></div>
-                  <div><dt>טיסה מתל אביב</dt><dd>כ־40 דקות</dd></div>
-                </dl>
-                <a class="link" href="#project" data-show-country="cyprus">לפרויקטים בקפריסין <svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H1.5M6.5 1 1.5 6l5 5"/></svg></a>
-              </div>
-            </li>
-            <li class="country country--photo">
-              <figure class="country__photo">
-                <img src="assets/img/projects/almeda/almeda-1-900.webp" srcset="assets/img/projects/almeda/almeda-1-900.webp 900w, assets/img/projects/almeda/almeda-1-1600.webp 1600w" sizes="(max-width: 900px) 84vw, 440px" alt="בניין Almeda בליסבון, פורטוגל" loading="lazy" width="1600" height="1068">
-              </figure>
-              <div class="country__body">
-                <!-- SLOT: photo of portugal; add <img> and remove hidden --><figure class="country__photo" data-slot="photo-portugal" hidden></figure>
-                <h3 class="country__name">פורטוגל</h3>
-                <p class="country__latin">PORTUGAL</p>
-                <dl class="facts">
-                  <div><dt>מטבע</dt><dd>אירו</dd></div>
-                  <div><dt>האיחוד האירופי</dt><dd>מדינה חברה</dd></div>
-                  <div><dt>טיסה מתל אביב</dt><dd>כחמש שעות</dd></div>
-                </dl>
-                <a class="link" href="#project" data-show-country="portugal">לפרויקט בפורטוגל <svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H1.5M6.5 1 1.5 6l5 5"/></svg></a>
-              </div>
-            </li>
-            <li class="country country--photo">
-              <figure class="country__photo">
-                <img src="assets/img/projects/best-residence/best-residence-1-900.webp" srcset="assets/img/projects/best-residence/best-residence-1-900.webp 900w, assets/img/projects/best-residence/best-residence-1-1600.webp 1600w" sizes="(max-width: 900px) 84vw, 440px" alt="הדמיית Best Residence בבוקרשט, רומניה" loading="lazy" width="1600" height="1204">
-              </figure>
-              <div class="country__body">
-                <!-- SLOT: photo of romania; add <img> and remove hidden --><figure class="country__photo" data-slot="photo-romania" hidden></figure>
-                <h3 class="country__name">רומניה</h3>
-                <p class="country__latin">ROMANIA</p>
-                <dl class="facts">
-                  <div><dt>מטבע</dt><dd>ליי רומני</dd></div>
-                  <div><dt>האיחוד האירופי</dt><dd>מדינה חברה</dd></div>
-                  <div><dt>טיסה מתל אביב</dt><dd>כשעתיים וחצי</dd></div>
-                </dl>
-                <a class="link" href="#project" data-show-country="romania">לפרויקט ברומניה <svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H1.5M6.5 1 1.5 6l5 5"/></svg></a>
-              </div>
-            </li>
-            <li class="country country--photo">
-              <figure class="country__photo">
-                <img src="assets/img/projects/blue-sky/blue-sky-2-900.webp" srcset="assets/img/projects/blue-sky/blue-sky-2-900.webp 900w, assets/img/projects/blue-sky/blue-sky-2-1600.webp 1600w" sizes="(max-width: 900px) 84vw, 440px" alt="הדמיית Blue Sky Tower בבאטומי, גאורגיה, עם הים והעיר ברקע" loading="lazy" width="1600" height="1032">
-              </figure>
-              <div class="country__body">
-                <!-- SLOT: photo of georgia; add <img> and remove hidden --><figure class="country__photo" data-slot="photo-georgia" hidden></figure>
-                <h3 class="country__name">גאורגיה</h3>
-                <p class="country__latin">GEORGIA</p>
-                <dl class="facts">
-                  <div><dt>מטבע</dt><dd>לארי גאורגי</dd></div>
-                  <div><dt>האיחוד האירופי</dt><dd>לא חברה</dd></div>
-                  <div><dt>טיסה מתל אביב</dt><dd>כשעתיים וחצי</dd></div>
-                </dl>
-                <a class="link" href="#project" data-show-country="georgia">לפרויקטים בגאורגיה <svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H1.5M6.5 1 1.5 6l5 5"/></svg></a>
-              </div>
-            </li>
-            <li class="country country--photo">
-              <figure class="country__photo">
-                <img src="assets/img/projects/sora/sora-4-900.webp" srcset="assets/img/projects/sora/sora-4-900.webp 900w, assets/img/projects/sora/sora-4-1600.webp 1600w" sizes="(max-width: 900px) 84vw, 440px" alt="SORA Beach Residence בראס אל חיימה בשקיעה" loading="lazy" width="1600" height="1142">
-              </figure>
-              <div class="country__body">
-                <h3 class="country__name">האמירויות</h3>
-                <p class="country__latin">DUBAI · RAS AL KHAIMAH</p>
-                <dl class="facts">
-                  <div><dt>מטבע</dt><dd>דירהם</dd></div>
-                  <div><dt>האיחוד האירופי</dt><dd>לא חברה</dd></div>
-                  <div><dt>טיסה מתל אביב</dt><dd>כשלוש שעות</dd></div>
-                </dl>
-                <a class="link" href="#project" data-show-country="uae">לפרויקטים באמירויות <svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H1.5M6.5 1 1.5 6l5 5"/></svg></a>
-              </div>
-            </li>
-            <li class="country country--photo">
-              <figure class="country__photo">
-                <img src="assets/img/projects/unity/unity-3-900.webp" srcset="assets/img/projects/unity/unity-3-900.webp 900w, assets/img/projects/unity/unity-3-1600.webp 1600w" sizes="(max-width: 900px) 84vw, 440px" alt="מגדלי Unity Tower באודסה מהפארק" loading="lazy" width="1600" height="1600">
-              </figure>
-              <div class="country__body">
-                <h3 class="country__name">אוקראינה</h3>
-                <p class="country__latin">UKRAINE</p>
-                <dl class="facts">
-                  <div><dt>מטבע</dt><dd>הריבנה</dd></div>
-                  <div><dt>האיחוד האירופי</dt><dd>לא חברה</dd></div>
-                  <div><dt>טיסה מתל אביב</dt><dd>כשעתיים וחצי, דרך קישינב</dd></div>
-                </dl>
-                <a class="link" href="#project" data-show-country="ukraine">לפרויקט באוקראינה <svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H1.5M6.5 1 1.5 6l5 5"/></svg></a>
-              </div>
-            </li>
-            <li class="country country--photo">
-              <figure class="country__photo">
-                <img src="assets/img/projects/gale/gale-6-900.webp" srcset="assets/img/projects/gale/gale-6-900.webp 900w, assets/img/projects/gale/gale-6-1600.webp 1000w" sizes="(max-width: 900px) 84vw, 440px" alt="מבט מלמעלה על מגדל GALE Miami ובריכת הגג שלו, בין מגדלי מרכז העיר" loading="lazy" width="1000" height="600">
-              </figure>
-              <div class="country__body">
-                <h3 class="country__name">ארה״ב</h3>
-                <p class="country__latin">MIAMI · FLORIDA</p>
-                <dl class="facts">
-                  <div><dt>מטבע</dt><dd>דולר אמריקאי</dd></div>
-                  <div><dt>טיסה מתל אביב</dt><dd>כ־13 שעות, טיסה ישירה</dd></div>
-                </dl>
-                <a class="link" href="#project" data-show-country="usa">לפרויקטים במיאמי <svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H1.5M6.5 1 1.5 6l5 5"/></svg></a>
-              </div>
-            </li>
-            <li class="country country--more">
-              <svg class="skyline" viewBox="0 0 600 200" aria-hidden="true">
-                <path pathLength="1" d="M300 20 A 80 80 0 1 0 300.1 20"/>
-                <path pathLength="1" d="M300 20 C 250 60 250 140 300 180 C 350 140 350 60 300 20"/>
-                <path pathLength="1" d="M222 80 H378 M222 120 H378"/>
-              </svg>
-              <div class="country__body">
-                <h3 class="country__name">ועוד</h3>
-                <p class="country__latin">MORE DESTINATIONS</p>
-                <p class="country__note">יעדים נוספים נבחנים ונפתחים כל הזמן. ספרו לנו מה מעניין אתכם, ונבדוק יחד.</p>
-                <a class="link" href="#contact" data-pick="אחר">ספרו לנו <svg class="arr" viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H1.5M6.5 1 1.5 6l5 5"/></svg></a>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="dest__progress" aria-hidden="true"><span data-dest-bar></span></div>
-      </div>
-    </section>
-
-    <!-- WHY EACH DESTINATION (market research, sources listed; 2026 data) -->
-    <section class="why" id="why" aria-labelledby="why-title">
-      <div class="wrap">
-        <div class="why__head">
-          <h2 id="why-title" class="h2">למה להשקיע<br><span class="gold">בכל אחד מהיעדים</span></h2>
-          <p>כל שוק נבחר מסיבה. הנה המספרים שמאחורי כל יעד, ומה חשוב לדעת לפני שנכנסים אליו.</p>
-        </div>
-          <article class="why__row">
-            <div class="why__place">
-              <h3>האמירויות</h3>
-              <p class="why__latin">DUBAI · RAS AL KHAIMAH</p>
-              <p class="why__thesis">שוק עם תשואה גבוהה ומנוע צמיחה חדש בראס אל חיימה.</p>
-            </div>
-            <ul class="why__facts"><li>בדובאי: בהשכרה לטווח קצר עם ניהול מקצועי, התשואה בפרויקטים נבחרים יכולה להגיע ל־9%-15% ברוטו. בהשכרה רגילה לטווח ארוך הממוצע הוא כ־6.3% (<bdi>Property Monitor</bdi>, אוגוסט 2026).</li><li>בראס אל חיימה: ערכי הדירות עלו בכ־18% בשנה, ובאי אל מרג׳אן בכ־23% (<bdi>CBRE</bdi>, מחצית ראשונה של 2026).</li><li>אתר הנופש <bdi>Wynn Al Marjan</bdi> צפוי להיפתח ב־2027, והוא מושך ביקושים לאזור.</li></ul>
-            <p class="why__note"><span>שווה לדעת</span>בדובאי קצב העליות מתמתן, ובחלק מהשכונות יש היצע גדול. מיקום הפרויקט קובע.</p>
-          </article>
-          <article class="why__row">
-            <div class="why__place">
-              <h3>גאורגיה</h3>
-              <p class="why__latin">BATUMI</p>
-              <p class="why__thesis">מהתשואות הגבוהות בערי הנופש, ושוק שישראלים כבר מכירים.</p>
-            </div>
-            <ul class="why__facts"><li>בבאטומי, בהשכרה לטווח קצר עם ניהול מקצועי, התשואה בפרויקטים נבחרים יכולה להגיע ל־8%-12% ברוטו. הממוצע בעיר הוא כ־7.1%-7.4%, מהגבוהים בערי הנופש (<bdi>Galt &amp; Taggart</bdi>).</li><li>ישראלים היו ב־2025 קבוצת הקונים הזרים שגדלה הכי מהר, כ־13% מהעסקאות (<bdi>Galt & Taggart</bdi>).</li><li>כמחצית מהקונים בעיר הם זרים, ושוק הנופש פעיל כל הקיץ.</li></ul>
-            <p class="why__note"><span>שווה לדעת</span>בסוף 2025 היו כ־12,400 דירות לא מכורות בפרויקטים, והתשואות יורדות. בחירת היזם והפרויקט קריטית.</p>
-          </article>
-          <article class="why__row">
-            <div class="why__place">
-              <h3>קפריסין</h3>
-              <p class="why__latin">LIMASSOL · LARNACA</p>
-              <p class="why__thesis">מדינה באיחוד האירופי, ביורו, 40 דקות טיסה מהבית.</p>
-            </div>
-            <ul class="why__facts"><li>מחירי הדיור עלו בכ־8.5% בשנה, ובלרנקה בכ־9.8% (נתוני הבנק המרכזי, רבעון שני 2026).</li><li>תשואה ממוצעת של כ־5.5% ברוטו בדירות (מדד <bdi>RICS</bdi> ו־<bdi>KPMG</bdi>, רבעון שני 2026).</li><li>שוק אירופי יציב, עם חוק ובנקאות של האיחוד.</li></ul>
-            <p class="why__note"><span>שווה לדעת</span>לימסול יקרה במיוחד, והתשואה נטו נמוכה מהברוטו אחרי הוצאות.</p>
-          </article>
-          <article class="why__row">
-            <div class="why__place">
-              <h3>פורטוגל</h3>
-              <p class="why__latin">LISBON</p>
-              <p class="why__thesis">בירה אירופית מבוקשת, עם עליית ערך חזקה.</p>
-            </div>
-            <ul class="why__facts"><li>המחיר החציוני של דירה שנמכרה בפורטוגל עלה בכ־18.4% בשנה (<bdi>INE</bdi>, רבעון שני 2026).</li><li>בליסבון המחיר החציוני הוא כ־5,200 אירו למ״ר, הגבוה במדינה (<bdi>INE</bdi>).</li><li>מדינה באיחוד האירופי, ביורו, עם ביקוש עקבי מקונים מקומיים וזרים.</li></ul>
-            <p class="why__note"><span>שווה לדעת</span>מספר העסקאות ירד בכ־9%, וקונים תושבי חוץ משלמים בממוצע יותר. כדאי לבדוק את המיסוי לפני קנייה.</p>
-          </article>
-          <article class="why__row">
-            <div class="why__place">
-              <h3>רומניה</h3>
-              <p class="why__latin">BUCHAREST</p>
-              <p class="why__thesis">מחיר כניסה נמוך באיחוד האירופי, ועליות חדות.</p>
-            </div>
-            <ul class="why__facts"><li>מחירי הדירות החדשות בבוקרשט עלו בכ־21% בשנה, לכ־2,600 אירו למ״ר (מדד <bdi>Imobiliare.ro</bdi>, יוני 2026).</li><li>תשואה ממוצעת של כ־6.9% ברוטו (<bdi>Global Property Guide</bdi>).</li><li>בערך חצי ממחיר המטר בליסבון, במדינה חברה באיחוד.</li></ul>
-            <p class="why__note"><span>שווה לדעת</span>שכר הדירה עולה לאט יותר מהמחירים, ולכן התשואה על דירה שנקנית היום יקרה יותר נמוכה.</p>
-          </article>
-          <article class="why__row">
-            <div class="why__place">
-              <h3>אוקראינה</h3>
-              <p class="why__latin">ODESA</p>
-              <p class="why__thesis">השקעה בעלת סיכון גבוה, למשקיעים שמבינים אותו.</p>
-            </div>
-            <ul class="why__facts"><li>ב־2025 נמסרו באודסה בערך פי חמישה דירות חדשות מאשר ב־2024, והביקוש עדיין גבוה מההיצע (<bdi>LIGA.net</bdi>).</li><li>מחירי דירות יוקרה חדשות עלו בכ־27% בשנה (<bdi>LUN</bdi>, יוני 2026).</li><li>הקונים העיקריים הם תושבים מקומיים, לא משקיעים זרים.</li></ul>
-            <p class="why__note"><span>שווה לדעת</span>המדינה במלחמה. זו השקעה בסיכון גבוה מאוד, ומתאימה רק למי שמוכן לסיכון כזה.</p>
-          </article>
-          <article class="why__row">
-            <div class="why__place">
-              <h3>ארה״ב</h3>
-              <p class="why__latin">MIAMI</p>
-              <p class="why__thesis">שוק דולרי גדול ונזיל, במדינה שאין בה מס הכנסה מדינתי.</p>
-            </div>
-            <ul class="why__facts"><li>במיאמי־דייד מספר העסקאות עלה 11 חודשים ברציפות, ומכירות הנכסים שמעל 10 מיליון דולר בדרך לשיא שנתי (<bdi>MIAMI REALTORS</bdi>, 2026).</li><li>תשואה ממוצעת של כ־6.8% ברוטו בדירות במיאמי (<bdi>Global Property Guide</bdi>).</li><li>בפלורידה אין מס הכנסה מדינתי על יחידים.</li></ul>
-            <p class="why__note"><span>שווה לדעת</span>המחיר החציוני של דירה במיאמי־דייד ירד מעט בשנה האחרונה, לכ־408 אלף דולר (אוגוסט 2026), ויש היצע גדול. הוצאות ועד הבית והביטוח בפלורידה עלו, וצריך לחשב אותן בתשואה נטו.</p>
-          </article>
-        <details class="why__sources">
-          <summary>מקורות הנתונים</summary>
-          <ul><li><a href="https://www.engelvoelkers.com/ae/en/resources/rental-yield-dubai" target="_blank" rel="noopener">Engel & Völkers, Dubai rental yields</a></li><li><a href="https://internationalinvestment.biz/en/uae/8898-wynn-reshapes-ras-al-khaimah-property-market.html" target="_blank" rel="noopener">Ras Al Khaimah 2026: Wynn and Al Marjan (CBRE)</a></li><li><a href="https://galtandtaggart.com/en/reports/details/69c3a91d46cac30e9b28a518" target="_blank" rel="noopener">Galt & Taggart, Batumi residential</a></li><li><a href="https://gk-lawfirm.com/publications/real-estate-in-cyprus/" target="_blank" rel="noopener">Cyprus real estate market 2026</a></li><li><a href="https://investropa.com/blogs/news/cyprus-rental-yields" target="_blank" rel="noopener">Cyprus rental yields (RICS/KPMG)</a></li><li><a href="https://www.theportugalnews.com/news/2026-10-24/house-prices-rise-by-18-in-portugal/1104940" target="_blank" rel="noopener">The Portugal News, INE Q2 2026</a></li><li><a href="https://www.globalpropertyguide.com/europe/romania/price-history" target="_blank" rel="noopener">Global Property Guide, Romania</a></li><li><a href="https://investropa.com/blogs/news/bucharest-rental-yields" target="_blank" rel="noopener">Bucharest rental yields</a></li><li><a href="https://biz.liga.net/en/nedvizhimost/article/the-southern-phenomenon-how-odesa-is-reclaiming-its-status-as-the-southern-capital-of-real-estate" target="_blank" rel="noopener">LIGA.net, Odesa market</a></li><li><a href="https://averin.com/en/journal/ruslan-averin-ukraine-new-build-prices-autumn-2026-eoselya-12-billion" target="_blank" rel="noopener">Averin, Ukraine new-build prices</a></li><li><a href="https://www.miamirealtors.com/2026/08/17/miami-dade-total-home-sales-rise-for-11th-consecutive-month/" target="_blank" rel="noopener">MIAMI REALTORS, Miami-Dade home sales</a></li><li><a href="https://www.globalpropertyguide.com/north-america/united-states/rental-yields" target="_blank" rel="noopener">Global Property Guide, US rental yields</a></li></ul>
-        </details>
-        <p class="why__disclaimer">הנתונים נאספו ממקורות שוק פומביים ונכונים ל־2026. התשואות הן ברוטו, לפני הוצאות ומיסים. המידע כללי ואינו ייעוץ השקעות; בשיחת הייעוץ נבחן איתכם את המספרים לפרויקט ולמצב שלכם.</p>
-      </div>
-    </section>
-
-    <!-- SELECTED PROJECTS (names and renders supplied by the owner, 2026-11-14) -->
-    <section class="project" id="project" aria-labelledby="project-title" data-projects>
-      <div class="wrap">
-        <div class="project__top">
-          <h2 id="project-title" class="h2">פרויקטים נבחרים<br><span class="gold">בשבע מדינות, 24 פרויקטים</span></h2>
-          <div class="project__countries" role="group" aria-label="סינון לפי מדינה">
-            <button type="button" class="project__country" data-country="uae" aria-pressed="true">האמירויות <span class="project__count">7</span></button>
-            <button type="button" class="project__country" data-country="georgia" aria-pressed="false">גאורגיה <span class="project__count">5</span></button>
-            <button type="button" class="project__country" data-country="romania" aria-pressed="false">רומניה <span class="project__count">1</span></button>
-            <button type="button" class="project__country" data-country="portugal" aria-pressed="false">פורטוגל <span class="project__count">1</span></button>
-            <button type="button" class="project__country" data-country="ukraine" aria-pressed="false">אוקראינה <span class="project__count">1</span></button>
-            <button type="button" class="project__country" data-country="usa" aria-pressed="false">ארה״ב <span class="project__count">2</span></button>
-            <button type="button" class="project__country" data-country="cyprus" aria-pressed="false">קפריסין <span class="project__count">7</span></button>
-          </div>
-          <div class="project__tabs" role="tablist" aria-label="בחירת פרויקט">
-            <button role="tab" id="tab-sora" aria-controls="panel-sora" aria-selected="true" data-country="uae">SORA Beach Residence</button>
-            <button role="tab" id="tab-bay" aria-controls="panel-bay" aria-selected="false" tabindex="-1" data-country="uae">Bay Residence</button>
-            <button role="tab" id="tab-onecentral" aria-controls="panel-onecentral" aria-selected="false" tabindex="-1" data-country="uae">One Central</button>
-            <button role="tab" id="tab-azure" aria-controls="panel-azure" aria-selected="false" tabindex="-1" data-country="uae">Azure by Lapis</button>
-            <button role="tab" id="tab-omya" aria-controls="panel-omya" aria-selected="false" tabindex="-1" data-country="uae">OMYA Residence</button>
-            <button role="tab" id="tab-voxa" aria-controls="panel-voxa" aria-selected="false" tabindex="-1" data-country="uae">VOXA Residence</button>
-            <button role="tab" id="tab-linea" aria-controls="panel-linea" aria-selected="false" tabindex="-1" data-country="uae">LINEA by HOLM</button>
-            <button hidden role="tab" id="tab-bluesky" aria-controls="panel-bluesky" aria-selected="false" tabindex="-1" data-country="georgia">Blue Sky Tower</button>
-            <button hidden role="tab" id="tab-laquinta" aria-controls="panel-laquinta" aria-selected="false" tabindex="-1" data-country="georgia">La Quinta by Wyndham</button>
-            <button hidden role="tab" id="tab-salami" aria-controls="panel-salami" aria-selected="false" tabindex="-1" data-country="georgia">Salami Residence</button>
-            <button hidden role="tab" id="tab-gonio" aria-controls="panel-gonio" aria-selected="false" tabindex="-1" data-country="georgia">Wyndham Garden Gonio</button>
-            <button hidden role="tab" id="tab-pontus" aria-controls="panel-pontus" aria-selected="false" tabindex="-1" data-country="georgia">PONTUS Gonio</button>
-            <button hidden role="tab" id="tab-best" aria-controls="panel-best" aria-selected="false" tabindex="-1" data-country="romania">Best Residence</button>
-            <button hidden role="tab" id="tab-almeda" aria-controls="panel-almeda" aria-selected="false" tabindex="-1" data-country="portugal">Almeda</button>
-            <button hidden role="tab" id="tab-unity" aria-controls="panel-unity" aria-selected="false" tabindex="-1" data-country="ukraine">Unity Tower</button>
-            <button hidden role="tab" id="tab-gale" aria-controls="panel-gale" aria-selected="false" tabindex="-1" data-country="usa">GALE Miami</button>
-            <button hidden role="tab" id="tab-e11even" aria-controls="panel-e11even" aria-selected="false" tabindex="-1" data-country="usa">E11EVEN Residences Beyond</button>
-            <button hidden role="tab" id="tab-azura" aria-controls="panel-azura" aria-selected="false" tabindex="-1" data-country="cyprus">Azura Residences</button>
-            <button hidden role="tab" id="tab-hills" aria-controls="panel-hills" aria-selected="false" tabindex="-1" data-country="cyprus">The Hills</button>
-            <button hidden role="tab" id="tab-nami" aria-controls="panel-nami" aria-selected="false" tabindex="-1" data-country="cyprus">Nami Residences</button>
-            <button hidden role="tab" id="tab-silicon" aria-controls="panel-silicon" aria-selected="false" tabindex="-1" data-country="cyprus">Silicon Park</button>
-            <button hidden role="tab" id="tab-waves" aria-controls="panel-waves" aria-selected="false" tabindex="-1" data-country="cyprus">The Waves Residences</button>
-            <button hidden role="tab" id="tab-navarre" aria-controls="panel-navarre" aria-selected="false" tabindex="-1" data-country="cyprus">Navarre</button>
-            <button hidden role="tab" id="tab-metropolitan" aria-controls="panel-metropolitan" aria-selected="false" tabindex="-1" data-country="cyprus">Metropolitan Royal Club</button>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-bluesky" role="tabpanel" aria-labelledby="tab-bluesky" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Blue Sky Tower</bdi><br><span class="gold">באטומי</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--done"><span class="project__status-k">סטטוס הפרויקט:</span> אוכלס</p>
-              <p>מגדל מגורים ומסחר בבאטומי, עיר החוף של גאורגיה, בין הים להרים.</p>
-              <a class="btn" href="#contact" data-pick="גאורגיה">לפרטים על <bdi>Blue Sky Tower</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery">
-          <figure class="project__main">
-            <img src="assets/img/projects/blue-sky/blue-sky-1-1600.webp" srcset="assets/img/projects/blue-sky/blue-sky-1-900.webp 900w, assets/img/projects/blue-sky/blue-sky-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="הדמיית Blue Sky Tower מהרחוב, עם מגדלי באטומי ברקע" loading="lazy" width="1600" height="1544">
-          </figure>
-          <figure>
-            <img src="assets/img/projects/blue-sky/blue-sky-2-900.webp" srcset="assets/img/projects/blue-sky/blue-sky-2-900.webp 900w, assets/img/projects/blue-sky/blue-sky-2-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="מבט על המגדל, קו החוף והשקיעה מעל הים" loading="lazy" width="1600" height="1032">
-          </figure>
-          <figure>
-            <img src="assets/img/projects/blue-sky/blue-sky-3-900.webp" srcset="assets/img/projects/blue-sky/blue-sky-3-900.webp 900w, assets/img/projects/blue-sky/blue-sky-3-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="חזית המגדל והפארק שלפניו בשעת ערב" loading="lazy" width="1600" height="1110">
-          </figure>
-          <figure>
-            <img src="assets/img/projects/blue-sky/blue-sky-4-900.webp" srcset="assets/img/projects/blue-sky/blue-sky-4-900.webp 900w, assets/img/projects/blue-sky/blue-sky-4-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="המגדל מצד שני, עם ההרים והאצטדיון ברקע" loading="lazy" width="1600" height="1044">
-          </figure>
-        </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=808YtwIY92A" target="_blank" rel="noopener" data-yt="808YtwIY92A" data-yt-title="סרטון הפרויקט Blue Sky Tower">
-              <img src="assets/img/projects/blue-sky/blue-sky-film.webp" alt="" loading="lazy" width="1024" height="576">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> קו החוף של באטומי מהים בשקיעה, עם כיתוב באנגלית שמשמעו "מעוצבת בידי התיירות והזדמנויות צומחות"; זוג בדלפק הקבלה של <bdi>Blue Sky Apart-Hotel</bdi>; זוג במרפסת גבוהה עם נוף לים ולמגדלים; ואדם בארוחת בוקר בגינה, שמסתכל בטלפון.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-laquinta" role="tabpanel" aria-labelledby="tab-laquinta" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>La Quinta by Wyndham</bdi><br><span class="gold">באטומי</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--done"><span class="project__status-k">סטטוס הפרויקט:</span> אוכלס</p>
-              <p>מגדלי מלון ודירות בבאטומי תחת המותג <bdi>La Quinta by Wyndham</bdi>, של <bdi>ELT Building Development</bdi>, עם לובי מלון, מרפסות לכל דירה וחזית מסחרית.</p>
-              <a class="btn" href="#contact" data-pick="גאורגיה">לפרטים על <bdi>La Quinta by Wyndham</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery">
-            <figure class="project__main"><img src="assets/img/projects/laquinta/laquinta-1-1600.webp" srcset="assets/img/projects/laquinta/laquinta-1-900.webp 900w, assets/img/projects/laquinta/laquinta-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="מלון ודירות La Quinta by Wyndham בבאטומי, מבט מהצומת" loading="lazy" width="1600" height="1572"></figure>
-            <figure><img src="assets/img/projects/laquinta/laquinta-2-1600.webp" srcset="assets/img/projects/laquinta/laquinta-2-900.webp 900w, assets/img/projects/laquinta/laquinta-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="המגדלים עם שלטי La Quinta ו־ELT Building" loading="lazy" width="1600" height="1476"></figure>
-            <figure><img src="assets/img/projects/laquinta/laquinta-3-1600.webp" srcset="assets/img/projects/laquinta/laquinta-3-900.webp 900w, assets/img/projects/laquinta/laquinta-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="לובי המלון בשיש ובברונזה" loading="lazy" width="1600" height="1626"></figure>
-            <figure><img src="assets/img/projects/laquinta/laquinta-4-1600.webp" srcset="assets/img/projects/laquinta/laquinta-4-900.webp 900w, assets/img/projects/laquinta/laquinta-4-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="פינת הישיבה בלובי עם לוגו La Quinta" loading="lazy" width="1600" height="1680"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=Sl0VGWPEF5I" target="_blank" rel="noopener" data-yt="Sl0VGWPEF5I" data-yt-title="סרטון הפרויקט La Quinta by Wyndham">
-              <img src="assets/img/projects/laquinta/laquinta-film.webp" alt="" loading="lazy" width="1280" height="720">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> מגדלי הפרויקט על קו החוף, עם עצי דקל ושמשיות; מבט מלמעלה על גג הבניין עם בריכה, ומצנחי רחיפה מעל הים; וחדר שינה עם מרפסת ונוף לשקיעה, שבה עומדת אישה.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-salami" role="tabpanel" aria-labelledby="tab-salami" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Salami Residence</bdi><br><span class="gold">באטומי</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--done"><span class="project__status-k">סטטוס הפרויקט:</span> אוכלס</p>
-              <p>מגדל מגורים בבאטומי עם בריכה ומרפסת נוף לים, חזית מסחרית בקומת הרחוב, חניה תת־קרקעית ודירות מעוצבות. צפו בסרטון הפרויקט מתחת לגלריה.</p>
-              <a class="btn" href="#contact" data-pick="גאורגיה">לפרטים על <bdi>Salami Residence</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide">
-            <figure class="project__main"><img src="assets/img/projects/salami/salami-1-1600.webp" srcset="assets/img/projects/salami/salami-1-900.webp 900w, assets/img/projects/salami/salami-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="מגדל Salami Residence בבאטומי בשקיעה, בין עצי הדקל" loading="lazy" width="1600" height="934"></figure>
-            <figure><img src="assets/img/projects/salami/salami-2-1600.webp" srcset="assets/img/projects/salami/salami-2-900.webp 900w, assets/img/projects/salami/salami-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="הבריכה והמרפסת עם נוף לים בשקיעה" loading="lazy" width="1600" height="964"></figure>
-            <figure><img src="assets/img/projects/salami/salami-3-1600.webp" srcset="assets/img/projects/salami/salami-3-900.webp 900w, assets/img/projects/salami/salami-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="חזית הרחוב, החנויות והכניסה לחניה" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/salami/salami-4-1600.webp" srcset="assets/img/projects/salami/salami-4-900.webp 900w, assets/img/projects/salami/salami-4-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="מטבח ופינת אוכל בדירה" loading="lazy" width="1600" height="800"></figure>
-          </div>
-          <!-- Video supplied by the owner (project film, 37 s) -->
-          <figure class="project__video">
-            <video controls playsinline preload="none" poster="assets/img/projects/salami/salami-film.webp" width="1280" height="720" aria-label="סרטון הפרויקט Salami Residence: מהים, דרך השדרה ועד הדירה">
-              <source src="assets/video/salami.mp4" type="video/mp4">
-            </video>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p>סרטון הדמיה של 37 שניות, עם מוזיקה וללא קריינות. הוא נפתח בסירה שחוצה ים טורקיז, עובר אל החוף ואל מגדלי הפרויקט מול ההרים, ומציג את הלוגו <bdi>Alpha Investment</bdi>. המצלמה עוברת בין המגדלים, אל מרפסת גבוהה עם נוף לשקיעה ואל מבט מלמעלה על הבניין, ומשם לשדרה עם עצי הדקל, לבריכה בקומה גבוהה בשעת ערב, לחזית המסחר ולכניסה לחניון, לחניון התת־קרקעי, ולבסוף לסלון ולפינת האוכל בדירה.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-gonio" role="tabpanel" aria-labelledby="tab-gonio" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Wyndham Garden Gonio</bdi><br><span class="gold">גוניו, באטומי</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--done"><span class="project__status-k">סטטוס הפרויקט:</span> אוכלס</p>
-              <p>מגדל מגורים ממותג <bdi>Wyndham</bdi> בגוניו, דרומית לבאטומי, צמוד לטיילת ולחוף, בין ההרים לים. בבסיס המגדל בריכה, ולובי בסגנון מלון. צפו בסרטון הפרויקט מתחת לגלריה.</p>
-              <a class="btn" href="#contact" data-pick="גאורגיה">לפרטים על <bdi>Wyndham Garden Gonio</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide">
-            <figure class="project__main"><img src="assets/img/projects/gonio/gonio-1-1600.webp" srcset="assets/img/projects/gonio/gonio-1-900.webp 900w, assets/img/projects/gonio/gonio-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="מגדל Wyndham בגוניו מול החוף, עם ההרים ברקע" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/gonio/gonio-2-1600.webp" srcset="assets/img/projects/gonio/gonio-2-900.webp 900w, assets/img/projects/gonio/gonio-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="מבט מלמעלה על המגדל, הבריכה, הטיילת והחוף" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/gonio/gonio-3-1600.webp" srcset="assets/img/projects/gonio/gonio-3-900.webp 900w, assets/img/projects/gonio/gonio-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="המגדל המואר בלילה מול הים" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/gonio/gonio-4-1600.webp" srcset="assets/img/projects/gonio/gonio-4-900.webp 900w, assets/img/projects/gonio/gonio-4-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="לובי המגדל עם עמדת הקבלה" loading="lazy" width="1600" height="900"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=tDwg_Py_HYY" target="_blank" rel="noopener" data-yt="tDwg_Py_HYY" data-yt-title="סרטון הפרויקט Wyndham Garden Gonio">
-              <img src="assets/img/projects/gonio/gonio-film.webp" alt="" loading="lazy" width="1280" height="720">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> סירות מפרש על ים טורקיז, עם הלוגו <bdi>NEXT</bdi>; מסדרון מלון עם חלון לים בקצהו; ואישה בחלוק במרפסת, ליד כורסה תלויה.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-pontus" role="tabpanel" aria-labelledby="tab-pontus" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>PONTUS Gonio</bdi><br><span class="gold">גוניו, באטומי</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>165,000 דולר</strong></p>
-              <p>מגדל מלון ודירות בגוניו, דרומית לבאטומי, בין הפארק לחוף הים ומול ההרים. בבסיס המגדל בריכה מעל קו החוף, לובי מלון מעוצב בשיש ובעץ, וגינות מוארות סביב.</p>
-              <a class="btn" href="#contact" data-pick="גאורגיה">לפרטים על <bdi>PONTUS Gonio</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--5">
-            <figure class="project__main"><img src="assets/img/projects/pontus/pontus-1-1600.webp" srcset="assets/img/projects/pontus/pontus-1-900.webp 900w, assets/img/projects/pontus/pontus-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="מגדל PONTUS Gonio מול הים, עם ההרים וקו החוף ברקע" loading="lazy" width="1600" height="958"></figure>
-            <figure><img src="assets/img/projects/pontus/pontus-2-1600.webp" srcset="assets/img/projects/pontus/pontus-2-900.webp 900w, assets/img/projects/pontus/pontus-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="המגדל, החוף והים בשקיעה" loading="lazy" width="1600" height="1067"></figure>
-            <figure><img src="assets/img/projects/pontus/pontus-3-1600.webp" srcset="assets/img/projects/pontus/pontus-3-900.webp 900w, assets/img/projects/pontus/pontus-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="כניסת המלון והמגדל המואר בשעת ערב" loading="lazy" width="1600" height="878"></figure>
-            <figure><img src="assets/img/projects/pontus/pontus-4-1600.webp" srcset="assets/img/projects/pontus/pontus-4-900.webp 900w, assets/img/projects/pontus/pontus-4-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="לובי המלון עם עץ זית תלוי ובריכת מים" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/pontus/pontus-5-1600.webp" srcset="assets/img/projects/pontus/pontus-5-900.webp 900w, assets/img/projects/pontus/pontus-5-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="פינת הישיבה בלובי, עם פסל ציפורים ונוף לגן" loading="lazy" width="1600" height="900"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=PByu7dX7GbU" target="_blank" rel="noopener" data-yt="PByu7dX7GbU" data-yt-title="סרטון הפרויקט PONTUS Gonio">
-              <img src="assets/img/projects/pontus/pontus-film.webp" alt="" loading="lazy" width="1280" height="720">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> מגדל הפרויקט על קו החוף מול הרים ירוקים, עם הלוגו <bdi>Pontus Rotana</bdi> וכיתוב באנגלית שמשמעו "מתחם המלונאות הגדול ביותר בחוף הים השחור"; מסדרון מלון; ולוגו המלון והספא של <bdi>Pontus Rotana</bdi>.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-best" role="tabpanel" aria-labelledby="tab-best" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Best Residence</bdi><br><span class="gold">בוקרשט, רומניה</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--done"><span class="project__status-k">סטטוס הפרויקט:</span> אוכלס</p>
-              <p>מגדל מגורים בבוקרשט עם מרפסות לכל דירה, מסחר בקומת הקרקע ולובי בעיצוב יוקרתי.</p>
-              <a class="btn" href="#contact" data-pick="רומניה">לפרטים על <bdi>Best Residence</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--3">
-            <figure class="project__main"><img src="assets/img/projects/best-residence/best-residence-1-1600.webp" srcset="assets/img/projects/best-residence/best-residence-1-900.webp 900w, assets/img/projects/best-residence/best-residence-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="הדמיית Best Residence בבוקרשט מהרחוב" loading="lazy" width="1600" height="1204"></figure>
-            <figure><img src="assets/img/projects/best-residence/best-residence-2-1600.webp" srcset="assets/img/projects/best-residence/best-residence-2-900.webp 900w, assets/img/projects/best-residence/best-residence-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="המגדל מזווית נוספת, עם העצים לאורך הרחוב" loading="lazy" width="1600" height="1208"></figure>
-            <figure><img src="assets/img/projects/best-residence/best-residence-3-1600.webp" srcset="assets/img/projects/best-residence/best-residence-3-900.webp 900w, assets/img/projects/best-residence/best-residence-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="לובי הבניין בשיש, עץ וברונזה" loading="lazy" width="1600" height="1222"></figure>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-unity" role="tabpanel" aria-labelledby="tab-unity" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Unity Tower</bdi><br><span class="gold">אודסה, אוקראינה</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>69,000 דולר</strong></p>
-              <p>שני מגדלי מגורים באודסה, עם נוף לים השחור ומרפסות לכל אורך החזית.</p>
-              <a class="btn" href="#contact" data-pick="אוקראינה">לפרטים על <bdi>Unity Tower</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery">
-            <figure class="project__main"><img src="assets/img/projects/unity/unity-1-1600.webp" srcset="assets/img/projects/unity/unity-1-900.webp 900w, assets/img/projects/unity/unity-1-1600.webp 1280w" sizes="(max-width: 900px) 100vw, 58vw" alt="הדמיית Unity Tower באודסה בשעת ערב, עם הים ברקע" loading="lazy" width="1280" height="1280"></figure>
-            <figure><img src="assets/img/projects/unity/unity-2-1600.webp" srcset="assets/img/projects/unity/unity-2-900.webp 900w, assets/img/projects/unity/unity-2-1600.webp 1280w" sizes="(max-width: 900px) 50vw, 38vw" alt="מבט על שני המגדלים וקו החוף של אודסה" loading="lazy" width="1280" height="1280"></figure>
-            <figure><img src="assets/img/projects/unity/unity-3-1600.webp" srcset="assets/img/projects/unity/unity-3-900.webp 900w, assets/img/projects/unity/unity-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="המגדלים מהפארק שלמרגלותיהם" loading="lazy" width="1600" height="1600"></figure>
-            <figure><img src="assets/img/projects/unity/unity-4-1600.webp" srcset="assets/img/projects/unity/unity-4-900.webp 900w, assets/img/projects/unity/unity-4-1600.webp 1280w" sizes="(max-width: 900px) 100vw, 38vw" alt="החזית והמסחר בקומת הרחוב בשעות הערב" loading="lazy" width="1280" height="960"></figure>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-gale" role="tabpanel" aria-labelledby="tab-gale" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>GALE Miami</bdi><br><span class="gold">מלון ודירות, מיאמי</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--done"><span class="project__status-k">סטטוס הפרויקט:</span> אוכלס</p>
-              <p>מגדל מלון ודירות של 51 קומות במרכז העיר מיאמי, ליד מגדל החירות ומפרץ ביסקיין: דירות מרוהטות עם מרפסות ונוף לעיר ולמפרץ, חדר כושר עם נוף פתוח וחללי עבודה משותפים.</p>
-              <a class="btn" href="#contact" data-pick="ארה״ב">לפרטים על <bdi>GALE Miami</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--tower">
-            <figure class="project__main"><img src="assets/img/projects/gale/gale-1-800.webp" sizes="(max-width: 900px) 100vw, 340px" alt="מגדל GALE Miami בערב, ליד מגדל החירות ומפרץ ביסקיין" loading="lazy" width="350" height="480"></figure>
-            <figure><img src="assets/img/projects/gale/gale-2-800.webp" sizes="(max-width: 900px) 50vw, 440px" alt="סלון בדירה עם מרפסת ונוף למגדל החירות" loading="lazy" width="800" height="480"></figure>
-            <figure><img src="assets/img/projects/gale/gale-3-800.webp" sizes="(max-width: 900px) 50vw, 440px" alt="סטודיו מרוהט עם נוף לעיר בשקיעה" loading="lazy" width="800" height="480"></figure>
-            <figure><img src="assets/img/projects/gale/gale-4-800.webp" sizes="(max-width: 900px) 50vw, 440px" alt="חדר הכושר עם חלונות לכל אורך הקיר ונוף לעיר" loading="lazy" width="800" height="480"></figure>
-            <figure><img src="assets/img/projects/gale/gale-5-800.webp" sizes="(max-width: 900px) 50vw, 440px" alt="חדר ישיבות מול מגדל החירות והמפרץ" loading="lazy" width="800" height="480"></figure>
-            <div class="project__pair">
-              <figure><img src="assets/img/projects/gale/gale-7-1600.webp" srcset="assets/img/projects/gale/gale-7-900.webp 900w, assets/img/projects/gale/gale-7-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="מגדל GALE Miami ובריכת הגג מעל בסיס הלבנים האדומות, במרכז מיאמי" loading="lazy" width="1600" height="1201"></figure>
-              <figure><img src="assets/img/projects/gale/gale-6-1600.webp" srcset="assets/img/projects/gale/gale-6-900.webp 900w, assets/img/projects/gale/gale-6-1600.webp 1000w" sizes="(max-width: 900px) 50vw, 620px" alt="מבט מלמעלה על מגדל GALE Miami ובריכת הגג שלו, בין מגדלי מרכז העיר" loading="lazy" width="1000" height="600"></figure>
-            </div>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=bcUZp69_nAs" target="_blank" rel="noopener" data-yt="bcUZp69_nAs" data-yt-title="סרטון הפרויקט GALE Miami">
-              <img src="assets/img/projects/gale/gale-film.webp" alt="" loading="lazy" width="1280" height="720">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> מגדלי מרכז מיאמי מצולמים מלמטה; חדר שינה עם מרפסת ונוף לעיר; ומבט מהאוויר על המגדל ועל קו הרקיע, ביום ובשקיעה.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-e11even" role="tabpanel" aria-labelledby="tab-e11even" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>E11EVEN Residences Beyond</bdi><br><span class="gold">מיאמי, ארה״ב</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>390,000 דולר</strong></p>
-              <p>מגדל מגורים של 65 קומות של המותג <bdi>E11EVEN</bdi> במרכז מיאמי, עם דירות בקומות גבוהות ונוף למפרץ ביסקיין ולקו הרקיע של העיר, מרפסת גג עם בריכה ובר ספורט.</p>
-              <a class="btn" href="#contact" data-pick="ארה״ב">לפרטים על <bdi>E11EVEN Residences Beyond</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--grid">
-            <figure class="project__main"><img src="assets/img/projects/e11even/e11even-1-800.webp" sizes="(max-width: 900px) 50vw, 620px" alt="מרפסת הגג עם הבריכה ופינות הישיבה, מול קו הרקיע של מיאמי בערב" loading="lazy" width="800" height="480"></figure>
-            <figure><img src="assets/img/projects/e11even/e11even-2-800.webp" sizes="(max-width: 900px) 50vw, 620px" alt="חדר שינה עם חלונות מהרצפה לתקרה ונוף לעיר ולמפרץ בלילה" loading="lazy" width="800" height="480"></figure>
-            <figure><img src="assets/img/projects/e11even/e11even-3-800.webp" sizes="(max-width: 900px) 50vw, 620px" alt="סלון בקומה גבוהה עם נוף לגלגל הענק ולמפרץ" loading="lazy" width="800" height="480"></figure>
-            <figure><img src="assets/img/projects/e11even/e11even-4-800.webp" sizes="(max-width: 900px) 50vw, 620px" alt="בר הספורט עם מסכי ענק ופינות ישיבה" loading="lazy" width="800" height="480"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=gmsAQ0ccuaU" target="_blank" rel="noopener" data-yt="gmsAQ0ccuaU" data-yt-title="סרטון הפרויקט E11EVEN Residences Beyond">
-              <img src="assets/img/projects/e11even/e11even-film.webp" alt="" loading="lazy" width="1280" height="720">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> הלוגו <bdi>E11EVEN Residences Beyond Miami</bdi> באותיות זהב על רקע כהה, וגרם מדרגות לולייני מצולם מלמעלה.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-azura" role="tabpanel" aria-labelledby="tab-azura" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Azura Residences</bdi><br><span class="gold">לימסול, קפריסין</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>220,000 אירו</strong></p>
-              <p>בניין מגורים בוטיק בלימסול של <bdi>HUBOX</bdi>, עם בריכה וגינה, חניה מקורה, מרפסות רחבות עם נוף לעיר ולים, ומרפסות גג פרטיות עם ג׳קוזי ופרגולה.</p>
-              <a class="btn" href="#contact" data-pick="קפריסין">לפרטים על <bdi>Azura Residences</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--six">
-            <figure class="project__main"><img src="assets/img/projects/azura/azura-1-1600.webp" srcset="assets/img/projects/azura/azura-1-900.webp 900w, assets/img/projects/azura/azura-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="Azura Residences בלימסול בשקיעה, מבט מלמעלה על הבניין, הבריכה והגג" loading="lazy" width="1600" height="869"></figure>
-            <figure><img src="assets/img/projects/azura/azura-2-1600.webp" srcset="assets/img/projects/azura/azura-2-900.webp 900w, assets/img/projects/azura/azura-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="חזית הבניין מהרחוב והכניסה ל־Azura Residences" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/azura/azura-3-1600.webp" srcset="assets/img/projects/azura/azura-3-900.webp 900w, assets/img/projects/azura/azura-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="הבריכה וכסאות השיזוף מול הבניין בשקיעה" loading="lazy" width="1600" height="1200"></figure>
-            <figure><img src="assets/img/projects/azura/azura-4-1600.webp" srcset="assets/img/projects/azura/azura-4-900.webp 900w, assets/img/projects/azura/azura-4-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="מטבח עם אי שיש וסלון עם נוף לעיר ולים" loading="lazy" width="1600" height="1133"></figure>
-            <figure><img src="assets/img/projects/azura/azura-6-1600.webp" srcset="assets/img/projects/azura/azura-6-900.webp 900w, assets/img/projects/azura/azura-6-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="מרפסת גג פרטית עם ג׳קוזי, פרגולה ומטבח חוץ" loading="lazy" width="1600" height="1200"></figure>
-            <figure><img src="assets/img/projects/azura/azura-5-1600.webp" srcset="assets/img/projects/azura/azura-5-900.webp 900w, assets/img/projects/azura/azura-5-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="מרפסת רחבה עם פינת ישיבה ונוף ללימסול ולים" loading="lazy" width="1600" height="1200"></figure>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-hills" role="tabpanel" aria-labelledby="tab-hills" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>The Hills Premier Residences</bdi><br><span class="gold">לימסול, קפריסין</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>190,000 אירו</strong></p>
-              <p>בניין מגורים על גבעה ירוקה בלימסול, עם נוף פתוח לעיר ולים: שתי בריכות אינסוף, חדר כושר עם חלונות לנוף, מרפסות רחבות מוקפות צמחייה ופנטהאוז עם בריכה פרטית על הגג.</p>
-              <a class="btn" href="#contact" data-pick="קפריסין">לפרטים על <bdi>The Hills Premier Residences</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--six">
-            <figure class="project__main"><img src="assets/img/projects/hills/hills-1-1600.webp" srcset="assets/img/projects/hills/hills-1-900.webp 900w, assets/img/projects/hills/hills-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="The Hills Premier Residences על הגבעה בלימסול, עם בריכת האינסוף בשקיעה" loading="lazy" width="1600" height="904"></figure>
-            <figure><img src="assets/img/projects/hills/hills-2-1600.webp" srcset="assets/img/projects/hills/hills-2-900.webp 900w, assets/img/projects/hills/hills-2-1600.webp 1476w" sizes="(max-width: 900px) 50vw, 620px" alt="מבט מלמעלה על הבניין, שתי הבריכות ומרפסות הגג" loading="lazy" width="1476" height="1116"></figure>
-            <figure><img src="assets/img/projects/hills/hills-6-1600.webp" srcset="assets/img/projects/hills/hills-6-900.webp 900w, assets/img/projects/hills/hills-6-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="חזית הבניין מהרחוב בשעת ערב, עם נוף לעיר" loading="lazy" width="1600" height="904"></figure>
-            <figure><img src="assets/img/projects/hills/hills-3-1600.webp" srcset="assets/img/projects/hills/hills-3-900.webp 900w, assets/img/projects/hills/hills-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="סלון ומטבח פתוחים עם נוף לים" loading="lazy" width="1600" height="913"></figure>
-            <figure><img src="assets/img/projects/hills/hills-4-1600.webp" srcset="assets/img/projects/hills/hills-4-900.webp 900w, assets/img/projects/hills/hills-4-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="חדר הכושר עם חלונות לנוף העיר והים" loading="lazy" width="1600" height="904"></figure>
-            <figure><img src="assets/img/projects/hills/hills-5-1600.webp" srcset="assets/img/projects/hills/hills-5-900.webp 900w, assets/img/projects/hills/hills-5-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="חדר שינה עם יציאה למרפסת ונוף לים" loading="lazy" width="1600" height="1081"></figure>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-nami" role="tabpanel" aria-labelledby="tab-nami" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Nami Residences</bdi><br><span class="gold">לימסול, קפריסין</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>290,000 אירו</strong></p>
-              <p>בניין מגורים בוטיק בן ארבע קומות, עם מרפסות מעוגלות ומוארות, גינון סביב, מרפסות גג עם פרגולה ודירות בעיצוב חם של עץ ואבן.</p>
-              <a class="btn" href="#contact" data-pick="קפריסין">לפרטים על <bdi>Nami Residences</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--six">
-            <figure class="project__main"><img src="assets/img/projects/nami/nami-1-1600.webp" srcset="assets/img/projects/nami/nami-1-900.webp 900w, assets/img/projects/nami/nami-1-1600.webp 1492w" sizes="(max-width: 900px) 100vw, 1240px" alt="Nami Residences בשעת ערב, עם המרפסות המוארות" loading="lazy" width="1492" height="1116"></figure>
-            <figure><img src="assets/img/projects/nami/nami-2-1600.webp" srcset="assets/img/projects/nami/nami-2-900.webp 900w, assets/img/projects/nami/nami-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="חזית הבניין מהפינה באור יום" loading="lazy" width="1600" height="960"></figure>
-            <figure><img src="assets/img/projects/nami/nami-3-1600.webp" srcset="assets/img/projects/nami/nami-3-900.webp 900w, assets/img/projects/nami/nami-3-1600.webp 1525w" sizes="(max-width: 900px) 50vw, 620px" alt="חזית הבניין והכניסה ל־Nami Residences" loading="lazy" width="1525" height="1116"></figure>
-            <figure><img src="assets/img/projects/nami/nami-4-1600.webp" srcset="assets/img/projects/nami/nami-4-900.webp 900w, assets/img/projects/nami/nami-4-1600.webp 1492w" sizes="(max-width: 900px) 50vw, 620px" alt="מטבח ופינת אוכל עם יציאה למרפסת" loading="lazy" width="1492" height="1116"></figure>
-            <figure><img src="assets/img/projects/nami/nami-5-1600.webp" srcset="assets/img/projects/nami/nami-5-900.webp 900w, assets/img/projects/nami/nami-5-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="סלון ומטבח פתוחים בעיצוב עץ" loading="lazy" width="1600" height="911"></figure>
-            <figure><img src="assets/img/projects/nami/nami-6-1600.webp" srcset="assets/img/projects/nami/nami-6-900.webp 900w, assets/img/projects/nami/nami-6-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 620px" alt="סלון עם יציאה למרפסת ונוף לעיר" loading="lazy" width="1600" height="898"></figure>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-silicon" role="tabpanel" aria-labelledby="tab-silicon" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Silicon Park</bdi><br><span class="gold">מסה גיטוניה, לימסול</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>235,000 אירו</strong></p>
-              <p>מתחם מגורים ועסקים בשכונת מסה גיטוניה בלימסול: בנייני מגורים עם קירות צמחייה, בריכה וגנים מטופחים, לצד מגדלי משרדים מודרניים, ונוף להרים ולים.</p>
-              <a class="btn" href="#contact" data-pick="קפריסין">לפרטים על <bdi>Silicon Park</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--5">
-            <figure class="project__main"><img src="assets/img/projects/silicon/silicon-1-1600.webp" srcset="assets/img/projects/silicon/silicon-1-900.webp 900w, assets/img/projects/silicon/silicon-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="מבט מלמעלה על מתחם Silicon Park בלימסול, עם ההרים ברקע" loading="lazy" width="1600" height="1060"></figure>
-            <figure><img src="assets/img/projects/silicon/silicon-2-1600.webp" srcset="assets/img/projects/silicon/silicon-2-900.webp 900w, assets/img/projects/silicon/silicon-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="בניין המגורים, הבריכה והגנים בשקיעה" loading="lazy" width="1600" height="1060"></figure>
-            <figure><img src="assets/img/projects/silicon/silicon-3-1600.webp" srcset="assets/img/projects/silicon/silicon-3-900.webp 900w, assets/img/projects/silicon/silicon-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="כניסת מגדל המשרדים והכיכר שלפניו בערב" loading="lazy" width="1600" height="1060"></figure>
-            <figure><img src="assets/img/projects/silicon/silicon-4-1600.webp" srcset="assets/img/projects/silicon/silicon-4-900.webp 900w, assets/img/projects/silicon/silicon-4-1600.webp 1396w" sizes="(max-width: 900px) 50vw, 25vw" alt="סלון עם נוף לעיר ולהרים" loading="lazy" width="1396" height="1116"></figure>
-            <figure><img src="assets/img/projects/silicon/silicon-5-1600.webp" srcset="assets/img/projects/silicon/silicon-5-900.webp 900w, assets/img/projects/silicon/silicon-5-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="סלון עם יציאה למרפסת ונוף לים" loading="lazy" width="1600" height="1041"></figure>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-waves" role="tabpanel" aria-labelledby="tab-waves" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>The Waves Residences</bdi><br><span class="gold">לימסול, קפריסין</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>245,000 אירו</strong></p>
-              <p>בניין מגורים בלימסול בעיצוב גלי: מרפסות רחבות ומעוגלות, דירות גג עם פרגולות, בריכה עם ג׳קוזי, פינת משחקים לילדים וגינה מטופחת, ונוף לעיר ולהרים.</p>
-              <a class="btn" href="#contact" data-pick="קפריסין">לפרטים על <bdi>The Waves Residences</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--5">
-            <figure class="project__main"><img src="assets/img/projects/waves/waves-1-1600.webp" srcset="assets/img/projects/waves/waves-1-900.webp 900w, assets/img/projects/waves/waves-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="מבט מלמעלה על The Waves Residences: מרפסות מעוגלות, בריכה וגינה, וההרים ברקע" loading="lazy" width="1600" height="897"></figure>
-            <figure><img src="assets/img/projects/waves/waves-2-1600.webp" srcset="assets/img/projects/waves/waves-2-900.webp 900w, assets/img/projects/waves/waves-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="הבניין והבריכה מוארים בשעת ערב" loading="lazy" width="1600" height="897"></figure>
-            <figure><img src="assets/img/projects/waves/waves-3-1600.webp" srcset="assets/img/projects/waves/waves-3-900.webp 900w, assets/img/projects/waves/waves-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="חזית הבניין מהרחוב בשעת ערב" loading="lazy" width="1600" height="897"></figure>
-            <figure><img src="assets/img/projects/waves/waves-4-1600.webp" srcset="assets/img/projects/waves/waves-4-900.webp 900w, assets/img/projects/waves/waves-4-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="חזית הבניין והכניסה מהרחוב באור יום" loading="lazy" width="1600" height="897"></figure>
-            <figure><img src="assets/img/projects/waves/waves-5-1600.webp" srcset="assets/img/projects/waves/waves-5-900.webp 900w, assets/img/projects/waves/waves-5-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="מרפסות רחבות מעל הבריכה והגינה" loading="lazy" width="1600" height="897"></figure>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-navarre" role="tabpanel" aria-labelledby="tab-navarre" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Navarre</bdi><br><span class="gold">לימסול, קפריסין</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>249,000 אירו</strong></p>
-              <p>מתחם מגורים בלימסול: בנייני דירות עם מרפסות זכוכית רחבות, בריכה מוקפת מיטות שיזוף וצמחייה, חדר כושר מאובזר עם קיר זכוכית לבריכה, ודירות בעיצוב חם של עץ ואבן.</p>
-              <a class="btn" href="#contact" data-pick="קפריסין">לפרטים על <bdi>Navarre</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--six">
-            <figure class="project__main"><img src="assets/img/projects/navarre/navarre-1-1600.webp" srcset="assets/img/projects/navarre/navarre-1-900.webp 900w, assets/img/projects/navarre/navarre-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="הבריכה ובנייני המגורים של Navarre בשעת שקיעה" loading="lazy" width="1600" height="1071"></figure>
-            <figure><img src="assets/img/projects/navarre/navarre-2-1600.webp" srcset="assets/img/projects/navarre/navarre-2-900.webp 900w, assets/img/projects/navarre/navarre-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 33vw" alt="סלון ומטבח פתוח עם יציאה למרפסת" loading="lazy" width="1600" height="1071"></figure>
-            <figure><img src="assets/img/projects/navarre/navarre-3-1600.webp" srcset="assets/img/projects/navarre/navarre-3-900.webp 900w, assets/img/projects/navarre/navarre-3-1600.webp 1124w" sizes="(max-width: 900px) 50vw, 33vw" alt="מרפסת מרוהטת עם נוף לבריכה" loading="lazy" width="1124" height="1116"></figure>
-            <figure><img src="assets/img/projects/navarre/navarre-4-1600.webp" srcset="assets/img/projects/navarre/navarre-4-900.webp 900w, assets/img/projects/navarre/navarre-4-1600.webp 1124w" sizes="(max-width: 900px) 50vw, 33vw" alt="מטבח עם אי ונוף לבריכה" loading="lazy" width="1124" height="1116"></figure>
-            <figure><img src="assets/img/projects/navarre/navarre-5-1600.webp" srcset="assets/img/projects/navarre/navarre-5-900.webp 900w, assets/img/projects/navarre/navarre-5-1600.webp 1124w" sizes="(max-width: 900px) 50vw, 33vw" alt="חדר רחצה באבן ועץ עם מקלחון" loading="lazy" width="1124" height="1116"></figure>
-            <figure><img src="assets/img/projects/navarre/navarre-6-1600.webp" srcset="assets/img/projects/navarre/navarre-6-900.webp 900w, assets/img/projects/navarre/navarre-6-1600.webp 1124w" sizes="(max-width: 900px) 50vw, 33vw" alt="חדר הכושר עם קיר הזכוכית מול הבריכה" loading="lazy" width="1124" height="1116"></figure>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-metropolitan" role="tabpanel" aria-labelledby="tab-metropolitan" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Metropolitan Royal Club</bdi><br><span class="gold">לימסול, קפריסין</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>215,000 אירו</strong></p>
-              <p>מתחם מגורים בלימסול בעיצוב עכשווי של בטון ועץ: בריכת אינפיניטי, בריכות פרטיות על הגג, חדר כושר וספא, ודירות בעיצוב חם ומוקפד.</p>
-              <a class="btn" href="#contact" data-pick="קפריסין">לפרטים על <bdi>Metropolitan Royal Club</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--seven">
-            <figure class="project__main"><img src="assets/img/projects/metropolitan/metropolitan-1-1600.webp" srcset="assets/img/projects/metropolitan/metropolitan-1-900.webp 900w, assets/img/projects/metropolitan/metropolitan-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="מבט מלמעלה על Metropolitan Royal Club: בריכות על הגג ובריכת אינפיניטי לאורך הבניין" loading="lazy" width="1600" height="906"></figure>
-            <figure><img src="assets/img/projects/metropolitan/metropolitan-2-1600.webp" srcset="assets/img/projects/metropolitan/metropolitan-2-900.webp 900w, assets/img/projects/metropolitan/metropolitan-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 33vw" alt="חזית הבניין מצד הבריכה" loading="lazy" width="1600" height="904"></figure>
-            <figure><img src="assets/img/projects/metropolitan/metropolitan-3-1600.webp" srcset="assets/img/projects/metropolitan/metropolitan-3-900.webp 900w, assets/img/projects/metropolitan/metropolitan-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 33vw" alt="שער הכניסה ושני בנייני המתחם" loading="lazy" width="1600" height="904"></figure>
-            <figure><img src="assets/img/projects/metropolitan/metropolitan-4-1600.webp" srcset="assets/img/projects/metropolitan/metropolitan-4-900.webp 900w, assets/img/projects/metropolitan/metropolitan-4-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 33vw" alt="פינת אוכל וסלון בדירה" loading="lazy" width="1600" height="952"></figure>
-            <figure><img src="assets/img/projects/metropolitan/metropolitan-5-1600.webp" srcset="assets/img/projects/metropolitan/metropolitan-5-900.webp 900w, assets/img/projects/metropolitan/metropolitan-5-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 33vw" alt="חדר שינה" loading="lazy" width="1600" height="952"></figure>
-            <figure><img src="assets/img/projects/metropolitan/metropolitan-6-1600.webp" srcset="assets/img/projects/metropolitan/metropolitan-6-900.webp 900w, assets/img/projects/metropolitan/metropolitan-6-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 33vw" alt="חדר הכושר" loading="lazy" width="1600" height="952"></figure>
-            <figure><img src="assets/img/projects/metropolitan/metropolitan-7-1600.webp" srcset="assets/img/projects/metropolitan/metropolitan-7-900.webp 900w, assets/img/projects/metropolitan/metropolitan-7-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 33vw" alt="חדר המנוחה בספא" loading="lazy" width="1600" height="952"></figure>
-          </div>
-        </div>
-        <div class="project__panel" id="panel-bay" role="tabpanel" aria-labelledby="tab-bay" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Bay Residence</bdi><br><span class="gold">ראס אל חיימה, איחוד האמירויות</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--done"><span class="project__status-k">סטטוס הפרויקט:</span> אוכלס</p>
-              <p>מגדלי מגורים מול החוף בראס אל חיימה, עם מרפסות רחבות, בריכות ומתחם מסחר בבסיס.</p>
-              <a class="btn" href="#contact" data-pick="האמירויות">לפרטים על <bdi>Bay Residence</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery">
-            <figure class="project__main"><img src="assets/img/projects/bay/bay-1-1600.webp" srcset="assets/img/projects/bay/bay-1-900.webp 900w, assets/img/projects/bay/bay-1-1600.webp 904w" sizes="(max-width: 900px) 100vw, 58vw" alt="מרפסות Bay Residence מול החוף בראס אל חיימה" loading="lazy" width="904" height="1280"></figure>
-            <figure><img src="assets/img/projects/bay/bay-2-1600.webp" srcset="assets/img/projects/bay/bay-2-900.webp 900w, assets/img/projects/bay/bay-2-1600.webp 1080w" sizes="(max-width: 900px) 50vw, 38vw" alt="שני המגדלים ומתחם המסחר בשעת ערב" loading="lazy" width="1080" height="766"></figure>
-            <figure><img src="assets/img/projects/bay/bay-3-1600.webp" srcset="assets/img/projects/bay/bay-3-900.webp 900w, assets/img/projects/bay/bay-3-1600.webp 1080w" sizes="(max-width: 900px) 50vw, 38vw" alt="הבריכה והטיילת מול הים" loading="lazy" width="1080" height="762"></figure>
-            <figure><img src="assets/img/projects/bay/bay-4-1600.webp" srcset="assets/img/projects/bay/bay-4-900.webp 900w, assets/img/projects/bay/bay-4-1600.webp 1280w" sizes="(max-width: 900px) 100vw, 38vw" alt="מרפסת דירה עם נוף למפרץ" loading="lazy" width="1280" height="906"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=-FV1IYYFZLw" target="_blank" rel="noopener" data-yt="-FV1IYYFZLw" data-yt-title="סרטון הפרויקט Bay Residence">
-              <img src="assets/img/projects/bay/bay-film.webp" alt="" loading="lazy" width="1280" height="720">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> אם וילדה רצות על החוף; זוג מתיז מים בים; ושני אנשים שוכבים על גלשנים במים צלולים. הכיתובים על המסך, באנגלית: "דירות של חדר שינה ושני חדרי שינה עם נוף לים", "דירות יוקרה על החוף באי חיאת, ראס אל חיימה" ו"פריסת תשלומים עד 7 שנים". מופיע גם הלוגו <bdi>Bay Residences</bdi> עם הכיתוב "שלב חדש".</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-sora" role="tabpanel" aria-labelledby="tab-sora" tabindex="0">
-          <div class="project__head">
-            <h3 class="project__name"><bdi>SORA Beach Residence</bdi><br><span class="gold">ראס אל חיימה, איחוד האמירויות</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>2,850,000 דירהם</strong></p>
-              <p>פרויקט של <bdi>AArK Development</bdi> על קו החוף בראס אל חיימה: חוף פרטי, בריכות אינסוף ומרפסות עם בריכה פרטית.</p>
-              <a class="btn" href="#contact" data-pick="האמירויות">לפרטים על <bdi>SORA</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide">
-            <figure class="project__main"><img src="assets/img/projects/sora/sora-1-1600.webp" srcset="assets/img/projects/sora/sora-1-900.webp 900w, assets/img/projects/sora/sora-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="SORA Beach Residence מהים, עם שונית האלמוגים מתחת למים" loading="lazy" width="1600" height="1280"></figure>
-            <figure><img src="assets/img/projects/sora/sora-2-1600.webp" srcset="assets/img/projects/sora/sora-2-900.webp 900w, assets/img/projects/sora/sora-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="מבט על המתחם, החוף והבריכות" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/sora/sora-3-1600.webp" srcset="assets/img/projects/sora/sora-3-900.webp 900w, assets/img/projects/sora/sora-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="הבריכות והקשת המרכזית מול החוף" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/sora/sora-4-1600.webp" srcset="assets/img/projects/sora/sora-4-900.webp 900w, assets/img/projects/sora/sora-4-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="המתחם בשקיעה, משתקף במים" loading="lazy" width="1600" height="1142"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=RPEh2shvke8" target="_blank" rel="noopener" data-yt="RPEh2shvke8" data-yt-title="סרטון הפרויקט SORA Beach Residence">
-              <img src="assets/img/projects/sora/sora-film.webp" alt="" loading="lazy" width="960" height="540">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> הדמיה של הבניין על החוף, עם שם הפרויקט, המיקום באי אל מרג׳אן והלוגו של <bdi>Christie’s</bdi>; מבט מהאוויר על האי; לובי עם קשת זכוכית גבוהה; ובריכה מקורה עם עמודים.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-omya" role="tabpanel" aria-labelledby="tab-omya" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>OMYA Residence</bdi><br><span class="gold">דובאי, איחוד האמירויות</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>649,000 דירהם</strong></p>
-              <p>מגדל מגורים בדובאי עם לגונה וחוף פרטי על הגג של קומת הבסיס, בריכה, חדר כושר פתוח וגינות.</p>
-              <a class="btn" href="#contact" data-pick="האמירויות">לפרטים על <bdi>OMYA</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide">
-            <figure class="project__main"><img src="assets/img/projects/omya/omya-1-1600.webp" srcset="assets/img/projects/omya/omya-1-900.webp 900w, assets/img/projects/omya/omya-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="מבט על OMYA Residence בדובאי והלגונה בבסיס המגדל" loading="lazy" width="1600" height="874"></figure>
-            <figure><img src="assets/img/projects/omya/omya-2-1600.webp" srcset="assets/img/projects/omya/omya-2-900.webp 900w, assets/img/projects/omya/omya-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="הלגונה והחוף הפרטי למרגלות המגדל" loading="lazy" width="1600" height="828"></figure>
-            <figure><img src="assets/img/projects/omya/omya-3-1600.webp" srcset="assets/img/projects/omya/omya-3-900.webp 900w, assets/img/projects/omya/omya-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="הבריכה המוארת בשעות הערב" loading="lazy" width="1600" height="868"></figure>
-            <figure><img src="assets/img/projects/omya/omya-4-1600.webp" srcset="assets/img/projects/omya/omya-4-900.webp 900w, assets/img/projects/omya/omya-4-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="חדר הכושר הפתוח בין הצמחייה" loading="lazy" width="1600" height="1104"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=crn3vnUo5Rk" target="_blank" rel="noopener" data-yt="crn3vnUo5Rk" data-yt-title="סרטון הפרויקט OMYA Residence">
-              <img src="assets/img/projects/omya/omya-film.webp" alt="" loading="lazy" width="636" height="358">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> חדר רחצה באבן ועץ; פינת משחקים לילדים עם ציורי חתולים על הקיר; וחדר כושר עם הליכונים.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-voxa" role="tabpanel" aria-labelledby="tab-voxa" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>VOXA Residence</bdi><br><span class="gold"><bdi>JVT</bdi>, דובאי</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>750,000 דירהם</strong></p>
-              <p>מגדל מגורים, משרדים ופנטהאוזים ב־<bdi>Jumeirah Village Triangle</bdi>, עם לובי בשיש, גג ירוק עם נוף לקו הרקיע של דובאי, ופנטהאוזים בגובה כפול.</p>
-              <a class="btn" href="#contact" data-pick="האמירויות">לפרטים על <bdi>VOXA</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery">
-            <figure class="project__main"><img src="assets/img/projects/voxa/voxa-1-1600.webp" srcset="assets/img/projects/voxa/voxa-1-900.webp 900w, assets/img/projects/voxa/voxa-1-1600.webp 1572w" sizes="(max-width: 900px) 100vw, 58vw" alt="מגדל VOXA בדובאי בשעת ערב" loading="lazy" width="1572" height="2000"></figure>
-            <figure><img src="assets/img/projects/voxa/voxa-2-1600.webp" srcset="assets/img/projects/voxa/voxa-2-900.webp 900w, assets/img/projects/voxa/voxa-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="סלון פנטהאוז בגובה כפול עם נוף לקו הרקיע של דובאי" loading="lazy" width="1600" height="1600"></figure>
-            <figure><img src="assets/img/projects/voxa/voxa-3-1600.webp" srcset="assets/img/projects/voxa/voxa-3-900.webp 900w, assets/img/projects/voxa/voxa-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="לובי הכניסה בשיש ובעץ" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/voxa/voxa-4-1600.webp" srcset="assets/img/projects/voxa/voxa-4-900.webp 900w, assets/img/projects/voxa/voxa-4-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="מרפסת היוגה על הגג מול קו הרקיע" loading="lazy" width="1600" height="900"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=VfytlBsD8EI" target="_blank" rel="noopener" data-yt="VfytlBsD8EI" data-yt-title="סרטון הפרויקט VOXA Residence">
-              <img src="assets/img/projects/voxa/voxa-film.webp" alt="" loading="lazy" width="1280" height="720">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> מגדל הפרויקט בין מגדלים אחרים, עם הלוגו <bdi>PANTHEON</bdi>; מגרש כדורסל ורוד מצולם מלמעלה, עם הלוגו <bdi>PANTHEON Development</bdi>; וגן ירוק עם פינות ישיבה ומתקני משחק.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-linea" role="tabpanel" aria-labelledby="tab-linea" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>LINEA by HOLM</bdi><br><span class="gold">ג׳ומיירה גארדן סיטי, דובאי</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>990,000 דירהם</strong></p>
-              <p>מגדל מגורים ב־<bdi>Jumeirah Garden City</bdi> בדובאי, עם בריכת אינסוף על הגג, חדר כושר ומגרש ספורט בקומה העליונה, ומרפסות עם נוף לקו הרקיע של דובאי ולבורג׳ ח׳ליפה.</p>
-              <a class="btn" href="#contact" data-pick="האמירויות">לפרטים על <bdi>LINEA by HOLM</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--5">
-            <figure class="project__main"><img src="assets/img/projects/linea/linea-1-1600.webp" srcset="assets/img/projects/linea/linea-1-900.webp 900w, assets/img/projects/linea/linea-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="מגדל LINEA by HOLM בערב, מול קו הרקיע של דובאי ובורג׳ ח׳ליפה" loading="lazy" width="1600" height="1002"></figure>
-            <figure><img src="assets/img/projects/linea/linea-2-1600.webp" srcset="assets/img/projects/linea/linea-2-900.webp 900w, assets/img/projects/linea/linea-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="המגדל מהרחוב, עם עצי הדקל לאורך הכביש" loading="lazy" width="1600" height="1002"></figure>
-            <figure><img src="assets/img/projects/linea/linea-3-1600.webp" srcset="assets/img/projects/linea/linea-3-900.webp 900w, assets/img/projects/linea/linea-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="בריכת האינסוף על הגג, עם מיטות שיזוף ונוף לעיר" loading="lazy" width="1600" height="988"></figure>
-            <figure><img src="assets/img/projects/linea/linea-4-1600.webp" srcset="assets/img/projects/linea/linea-4-900.webp 900w, assets/img/projects/linea/linea-4-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="מרפסות הדירות בשקיעה, עם נוף לבורג׳ ח׳ליפה" loading="lazy" width="1600" height="986"></figure>
-            <figure><img src="assets/img/projects/linea/linea-5-1600.webp" srcset="assets/img/projects/linea/linea-5-900.webp 900w, assets/img/projects/linea/linea-5-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 25vw" alt="קומת הגג עם חדר הכושר ומגרש הספורט" loading="lazy" width="1600" height="1000"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=WeFsRb6CQhk" target="_blank" rel="noopener" data-yt="WeFsRb6CQhk" data-yt-title="סרטון הפרויקט LINEA by HOLM">
-              <img src="assets/img/projects/linea/linea-film.webp" alt="" loading="lazy" width="636" height="358">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> אישה מצולמת מקרוב בשקיעה, עם הלוגו <bdi>LINEA by HOLM</bdi>; שחיין מתחת למים; והבניין בערב מול קו הרקיע של דובאי ומגדל בורג׳ ח׳ליפה.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-onecentral" role="tabpanel" aria-labelledby="tab-onecentral" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>One Central</bdi><br><span class="gold">ראס אל חיימה, איחוד האמירויות</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>750,000 דירהם</strong></p>
-              <p>מתחם מגורים של <bdi>PANTHEON Development</bdi> בראס אל חיימה, בין פארקים ושבילי הליכה, עם בריכת אינסוף מול הים ודירות בעיצוב חם.</p>
-              <a class="btn" href="#contact" data-pick="האמירויות">לפרטים על <bdi>One Central</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide project__gallery--3">
-            <figure class="project__main"><img src="assets/img/projects/one-central/one-central-1-1600.webp" srcset="assets/img/projects/one-central/one-central-1-900.webp 900w, assets/img/projects/one-central/one-central-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="מגדלי One Central בראס אל חיימה מהפארק" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/one-central/one-central-2-1600.webp" srcset="assets/img/projects/one-central/one-central-2-900.webp 900w, assets/img/projects/one-central/one-central-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="בריכת האינסוף מול הים בשקיעה" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/one-central/one-central-3-1600.webp" srcset="assets/img/projects/one-central/one-central-3-900.webp 900w, assets/img/projects/one-central/one-central-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="הדמיית סלון ומטבח בדירה עם נוף לים" loading="lazy" width="1600" height="900"></figure>
-          </div>
-          <!-- Project film on YouTube: the player loads only when the visitor presses play -->
-          <figure class="project__video">
-            <a class="yt" href="https://www.youtube.com/watch?v=RcRgE-W0Xjc" target="_blank" rel="noopener" data-yt="RcRgE-W0Xjc" data-yt-title="סרטון הפרויקט One Central">
-              <img src="assets/img/projects/one-central/one-central-film.webp" alt="" loading="lazy" width="1280" height="720">
-              <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="yt__label">צפו בסרטון הפרויקט</span>
-            </a>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p><span class="video-desc__note">תיאור חלקי, לפי תמונות מתוך הסרטון.</span> סלון עם תקרה גבוהה ונברשת; חדר שינה עם נוף לים; טרקלין עם שולחן ביליארד וכיתוב באנגלית שמשמעו "יותר מ־25 מתקנים ברמה עולמית"; והבניין בערב עם כיתוב שמשמעו "הזמינו את הדירה שלכם היום".</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-azure" role="tabpanel" aria-labelledby="tab-azure" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Azure by Lapis</bdi><br><span class="gold">ראס אל חיימה, איחוד האמירויות</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--build"><span class="project__status-k">סטטוס הפרויקט:</span> בבנייה</p>
-              <p class="project__price">החל מ־<strong>700,000 דירהם</strong></p>
-              <p>מגדל מגורים עגול בראס אל חיימה, עם בריכת אינסוף וגן על הגג, מרפסות עם בריכה פרטית וחדר כושר פתוח מול הנוף.</p>
-              <a class="btn" href="#contact" data-pick="האמירויות">לפרטים על <bdi>Azure</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide">
-            <figure class="project__main"><img src="assets/img/projects/azure/azure-1-1600.webp" srcset="assets/img/projects/azure/azure-1-900.webp 900w, assets/img/projects/azure/azure-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="מגדל Azure by Lapis מהפארק שלמרגלותיו" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/azure/azure-2-1600.webp" srcset="assets/img/projects/azure/azure-2-900.webp 900w, assets/img/projects/azure/azure-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="בריכת האינסוף והגן על גג המגדל" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/azure/azure-3-1600.webp" srcset="assets/img/projects/azure/azure-3-900.webp 900w, assets/img/projects/azure/azure-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="מרפסת עם בריכה פרטית ונוף לעיר" loading="lazy" width="1600" height="900"></figure>
-            <figure><img src="assets/img/projects/azure/azure-4-1600.webp" srcset="assets/img/projects/azure/azure-4-900.webp 900w, assets/img/projects/azure/azure-4-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 38vw" alt="פינת ישיבה במרפסת מול הנוף" loading="lazy" width="1600" height="900"></figure>
-          </div>
-          <!-- Video supplied by the owner (project film, about 2 minutes) -->
-          <figure class="project__video">
-            <video controls playsinline preload="none" poster="assets/img/projects/azure/azure-film.webp" width="848" height="478" aria-label="סרטון הפרויקט Azure by Lapis">
-              <source src="assets/video/azure.mp4" type="video/mp4">
-            </video>
-            <figcaption class="video-desc">
-              <details>
-                <summary>תיאור הסרטון</summary>
-                <p>סרטון הדמיה של כשתי דקות, עם מוזיקה וללא קריינות. הלוגו <bdi>LAPIS</bdi> מופיע בתחתית המסך לאורך כל הסרטון. הסרטון מתחיל במגדל המעוגל מלמטה, עובר לכניסה המוארת עם השלט <bdi>AZURE by Lapis</bdi> ולמכונית שעוצרת בה, ללובי עם העציצים ופינות הישיבה, ולמסדרון המעליות שבו הולך אדם. משם הוא יוצא לבריכה הגדולה עם הדקלים, לגן המשחקים ולפינות הישיבה ליד המים, ולגג עם מתקני כושר, גן משחקים ובריכה מעל הבניין. בהמשך מוצגות הדירות: סלון, חדרי שינה, חדר רחצה עם אמבטיה, ומרפסת עם נוף לשטחים ירוקים. הסרטון נגמר במבט על המגדל ובלוגו <bdi>AZURE by Lapis</bdi>.</p>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="project__panel" id="panel-almeda" role="tabpanel" aria-labelledby="tab-almeda" tabindex="0" hidden>
-          <div class="project__head">
-            <h3 class="project__name"><bdi>Almeda</bdi><br><span class="gold">ליסבון, פורטוגל</span></h3>
-            <div class="project__copy">
-              <p class="project__status project__status--done"><span class="project__status-k">סטטוס הפרויקט:</span> אוכלס</p>
-              <p>בניין מגורים בוטיק ברחוב ליסבוני, עם מרפסות, גינה פרטית ומפרט עיצוב מוקפד.</p>
-              <a class="btn" href="#contact" data-pick="פורטוגל">לפרטים על <bdi>Almeda</bdi></a>
-            </div>
-          </div>
-          <div class="project__gallery project__gallery--wide">
-            <figure class="project__main"><img src="assets/img/projects/almeda/almeda-1-1600.webp" srcset="assets/img/projects/almeda/almeda-1-900.webp 900w, assets/img/projects/almeda/almeda-1-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 1240px" alt="הדמיית חזית בניין Almeda ברחוב ליסבוני" loading="lazy" width="1600" height="1068"></figure>
-            <figure><img src="assets/img/projects/almeda/almeda-2-1600.webp" srcset="assets/img/projects/almeda/almeda-2-900.webp 900w, assets/img/projects/almeda/almeda-2-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="החצר הפרטית עם פינת ישיבה ופינת מנגל" loading="lazy" width="1600" height="1066"></figure>
-            <figure><img src="assets/img/projects/almeda/almeda-3-1600.webp" srcset="assets/img/projects/almeda/almeda-3-900.webp 900w, assets/img/projects/almeda/almeda-3-1600.webp 1600w" sizes="(max-width: 900px) 50vw, 38vw" alt="סלון ופינת אוכל בדירה" loading="lazy" width="1600" height="754"></figure>
-            <figure><img src="assets/img/projects/almeda/almeda-4-1600.webp" srcset="assets/img/projects/almeda/almeda-4-900.webp 900w, assets/img/projects/almeda/almeda-4-1600.webp 1334w" sizes="(max-width: 900px) 100vw, 38vw" alt="הבניין בשעת ערב" loading="lazy" width="1334" height="2000"></figure>
-          </div>
-        </div>
-        <p class="project__note">הדמיות להמחשה בלבד. פרטי הפרויקטים המלאים יימסרו בשיחת הייעוץ.</p>
-      </div>
-    </section>
-
-    <!-- HOME / WHY -->
-    <section class="home" id="home" aria-labelledby="home-title">
-      <div class="wrap">
-        <h2 id="home-title" class="h2 home__title">בית אחד.<br><span class="gold">הכל כולל הכל.</span></h2>
-        <div class="legacy">
-          <p class="legacy__line"><span class="gold">15 שנה</span> של שיווק, ייזום ומסירת נדל״ן ב־<bdi>MS Group</bdi>.</p>
-          <dl class="record">
-            <div><dt>פרויקטים שבוצעו</dt><dd>34</dd></div>
-            <div><dt>פרויקטים בשיווק</dt><dd>28</dd></div>
-            <div><dt>ערים בישראל</dt><dd>15</dd></div>
-          </dl>
-          <p class="legacy__text"><bdi>MS Group</bdi> נוסדה בשנת 2012, והיא מהחברות המובילות בשיווק ובייזום פרויקטים למגורים באזורי הביקוש בישראל, מתל אביב ורמת גן ועד הרצליה ובת ים. <bdi>MS Group Global</bdi> מביאה את אותו ידע, אותם קשרים ואותה מקצועיות להשקעות מעבר לים.</p>
-        </div>
-        <ul class="pillars">
-          <li>
-            <h3 class="pillar-logo">חלק מ־<img src="assets/img/msgroup-logo.png" alt="MS Group" width="494" height="191"></h3>
-            <p><bdi>MS Group Global</bdi> היא חברת הבת של <bdi>MS Group</bdi>. אותם אנשים, אותה מחויבות, עכשיו גם מעבר לים.</p>
-          </li>
-          <li>
-            <h3>מותאם לתקציב שלך</h3>
-            <p>לא מוכרים לך דירה. בונים איתך תוכנית: מה נכון עבורך, בכמה ובאיזו מדינה.</p>
-          </li>
-          <li>
-            <h3>מא׳ ועד ת׳</h3>
-            <p>בחירת היעד, בחירת הדירה, העסקה והבנייה. כתובת אחת לכל שאלה, עד שהמפתח אצלך.</p>
-          </li>
-          <li>
-            <h3>כמה מדינות, גוף אחד</h3>
-            <p>קפריסין, פורטוגל, רומניה, גאורגיה, דובאי ומיאמי. משווים ביניהן איתך, בלי לרוץ בין חברות.</p>
-          </li>
+        <ul class="rows checks">
+          <li><span class="rows__name">איתנות פיננסית<small>האם לחברה יש את הגב הכלכלי להשלים את הפרויקט.</small></span></li>
+          <li><span class="rows__name">מה היא עשתה בעבר<small>פרויקטים שהושלמו, דיירים שקיבלו מפתח, מוניטין בשטח.</small></span></li>
+          <li><span class="rows__name">תחום ההתמחות<small>באיזה סוג פרויקטים החברה באמת חזקה.</small></span></li>
+          <li><span class="rows__name">אזורי הפעילות<small>היכן היא מכירה את השוק, ואיפה היא רק מנסה את מזלה.</small></span></li>
+          <li><span class="rows__name">עמידה בזמני מסירה<small>האם החברה מוסרת בזמן, או נוטה לאחר.</small></span></li>
+          <li><span class="rows__name">איכות הבנייה<small>החומרים, הגימור והסטנדרט שהדירה תגיע איתו.</small></span></li>
+          <li><span class="rows__name">מחיר מול המתחרים<small>האם המחיר הוגן ביחס לשוק ולפרויקטים דומים.</small></span></li>
         </ul>
       </div>
-    </section>
+      <div class="frame frame--photo checks__photo span-6 start-7"><img class="frame__img" src="assets/img/projects/laquinta/laquinta-3-1600.webp" alt="לובי המלון בשיש ובברונזה" width="1600" height="1626" loading="lazy"></div>
+    </div>
+  </section>
 
-    <!-- ABOUT (content from msgp.co.il /about and /team, read 2026-11-14) -->
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="about__story">
-          <h2 id="about-title" class="h2">מי אנחנו<br><span class="gold">המשפחה של <bdi>MS Group</bdi></span></h2>
-          <div class="about__text">
-            <p><bdi>MS Group</bdi> היא מהחברות המובילות בישראל בשיווק ובייזום פרויקטים למגורים באזורי הביקוש. היא נבנתה על אנשים ונשים עם ניסיון והבנה עמוקה בעולם הנדל״ן, ועל רעיון אחד: לקחת את הלקוח יד ביד אל הבית שלו.</p>
-            <blockquote class="about__quote">
-              <p>״החזון שלנו הוא להיות החברה המובילה בתחום שיווק פרויקטים לבנייה בכל הארץ, וגם בחו״ל.״</p>
-              <footer>מתן שטרית, בעלים ומנכ״ל</footer>
-            </blockquote>
-            <p><bdi>MS Group Global</bdi> היא הצעד הזה. אותו צוות, אותם ערכים ואותה מחויבות, עכשיו גם למשקיעים שמחפשים את הבית הבא שלהם מעבר לים.</p>
-          </div>
+  <!-- DESTINATIONS: the seven countries as rows, beside one photograph of the Georgian coast -->
+  <section class="section" id="destinations" style="--hm: 2" aria-labelledby="dest-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="dest-h">שבע מדינות, אותו ליווי בדיוק</h2>
+          <p>זמני הטיסה הם מתל אביב. גאורגיה, האמירויות, אוקראינה וארה״ב אינן באיחוד האירופי.</p>
         </div>
-        <h3 class="about__sub">הערכים שלנו</h3>
-        <ul class="values">
-          <li>אמינות</li><li>נאמנות</li><li>חדשנות</li><li>יצירתיות</li>
-          <li class="values__last">החופש לבחור את הטוב ביותר</li>
+        <ul class="rows dest">
+          <li><span class="rows__name">קפריסין<small>לימסול · לרנקה · 7 פרויקטים</small></span><span class="rows__value">כ־40 דקות</span></li>
+          <li><span class="rows__name">האמירויות<small>דובאי · ראס אל חיימה · 7 פרויקטים</small></span><span class="rows__value">כשלוש שעות</span></li>
+          <li><span class="rows__name">גאורגיה<small>באטומי · גוניו · 5 פרויקטים</small></span><span class="rows__value">כשעתיים וחצי</span></li>
+          <li><span class="rows__name">רומניה<small>בוקרשט · פרויקט אחד</small></span><span class="rows__value">כשעתיים וחצי</span></li>
+          <li><span class="rows__name">אוקראינה<small>אודסה · פרויקט אחד, דרך קישינב</small></span><span class="rows__value">כשעתיים וחצי</span></li>
+          <li><span class="rows__name">פורטוגל<small>ליסבון · פרויקט אחד</small></span><span class="rows__value">כחמש שעות</span></li>
+          <li><span class="rows__name">ארה״ב<small>מיאמי · 2 פרויקטים</small></span><span class="rows__value">כ־13 שעות</span></li>
         </ul>
-        <h3 class="about__sub">הצוות</h3>
-        <ul class="team">
-            <li class="member">
-              <img src="assets/img/team/matan.webp" alt="מתן שטרית" loading="lazy" width="600" height="750">
-              <h3>מתן שטרית</h3>
-              <p class="member__role">בעלים ומנכ״ל</p>
-              <p>בעל תואר במנהל עסקים בינלאומי מאוניברסיטת סן דייגו ושחקן נבחרת ישראל בטניס לשעבר. היה בעלים של חברות שעסקו ביזמות ובשיווק של אלפי יחידות דיור בארץ ובארה״ב, ומתמחה בשיווק ובמימון יזמויות נדל״ן בארץ ובחו״ל.</p>
-            </li>
-            <li class="member">
-              <img src="assets/img/team/haim.webp" alt="חיים לוזון" loading="lazy" width="600" height="750">
-              <h3>חיים לוזון</h3>
-              <p class="member__role">סמנכ״ל קשרי לקוחות ומשקיעים</p>
-              <p>מגיע מעולם היזמות והחיבורים העסקיים בנדל״ן. מחובר למשקיעים בארץ ולתושבי חוץ, ועבד במספר חברות מובילות בתחום.</p>
-            </li>
-            <li class="member">
-              <img src="assets/img/team/yoram.webp" alt="עו״ד יורם שטרית" loading="lazy" width="600" height="750">
-              <h3>עו״ד יורם שטרית</h3>
-              <p class="member__role">עורך דין החברה</p>
-              <p>עורך דין ונוטריון כבר למעלה מ־35 שנה, ומלווה את החברה מאז 2008. מייצג חברות בישראל ובחו״ל שמשקיעות בפרויקטי נדל״ן.</p>
-            </li>
-            <li class="member">
-              <img src="assets/img/team/shahar.webp" alt="שחר אלוני" loading="lazy" width="600" height="750">
-              <h3>שחר אלוני</h3>
-              <p class="member__role">מנהל מכירות בכיר</p>
-              <p>מנהל פרויקטי נדל״ן בארץ ובחו״ל, עם ניסיון עשיר במשא ומתן וקשרים ענפים בשוק המקומי והבינלאומי.</p>
-            </li>
-            <li class="member">
-              <img src="assets/img/team/shir.webp" alt="שיר מאור" loading="lazy" width="600" height="750">
-              <h3>שיר מאור</h3>
-              <p class="member__role">מנהלת מכירות</p>
-              <p>מתמחה בניהול מכירות, בשיווק פרויקטים למגורים ובליווי לקוחות לאורך תהליך הרכישה.</p>
-            </li>
-            <li class="member">
-              <img src="assets/img/team/avital.webp" alt="אביטל גליל" loading="lazy" width="600" height="750">
-              <h3>אביטל גליל</h3>
-              <p class="member__role">מנהלת מכירות</p>
-              <p>פועלת בנדל״ן משנת 2021, ושיווקה למעלה מ־500 יחידות דיור.</p>
-            </li>
-        </ul>
+        <p class="dest__more"><a class="link" href="markets.html">לנתוני השוק בכל יעד</a></p>
       </div>
-    </section>
+      <div class="frame frame--photo dest__photo span-6 start-7"><img class="frame__img" src="assets/img/projects/pontus/pontus-2-1600.webp" alt="מגדל PONTUS Gonio על חוף הים השחור בשקיעה" width="1600" height="1066" loading="lazy"></div>
+    </div>
+  </section>
 
-    <!-- PRESS -->
-    <section class="press" id="press" aria-labelledby="press-title">
-      <div class="wrap">
-        <h2 id="press-title" class="h2">בתקשורת<br><span class="gold">כתבו ודיברו עלינו</span></h2>
-        <p class="press__lede">בטלוויזיה ובעיתונות, על <bdi>MS Group</bdi>, על הפרויקטים שאנחנו משווקים ועל הדרך שבה אנחנו עובדים.</p>
-        <h3 class="press__sub">בטלוויזיה</h3>
-        <ul class="press__videos">
-          <li><a class="press-video" href="https://www.youtube.com/watch?v=0wuVvbJpYGg" target="_blank" rel="noopener">
-            <span class="press-video__media"><img src="assets/img/press/tv-0wuVvbJpYGg.webp" alt="" loading="lazy" width="800" height="450">
-              <span class="press-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-            <span class="press-video__kind">וידאו</span>
-            <span class="press-video__title">מתן שטרית בערוץ 257</span>
-            <span class="visually-hidden">(נפתח ביוטיוב בחלון חדש)</span>
-          </a></li>
-          <li><a class="press-video" href="https://www.youtube.com/watch?v=1iVsNlDnZ28" target="_blank" rel="noopener">
-            <span class="press-video__media"><img src="assets/img/press/tv-1iVsNlDnZ28.webp" alt="" loading="lazy" width="800" height="450">
-              <span class="press-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-            <span class="press-video__kind">וידאו</span>
-            <span class="press-video__title">מתן שטרית בתוכנית ״סודות הנדל״ן״</span>
-            <span class="visually-hidden">(נפתח ביוטיוב בחלון חדש)</span>
-          </a></li>
-          <li><a class="press-video" href="https://www.youtube.com/watch?v=pgeveUh15TU" target="_blank" rel="noopener">
-            <span class="press-video__media"><img src="assets/img/press/tv-pgeveUh15TU.webp" alt="" loading="lazy" width="800" height="450">
-              <span class="press-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-            <span class="press-video__kind">וידאו</span>
-            <span class="press-video__title">בת גלים</span>
-            <span class="visually-hidden">(נפתח ביוטיוב בחלון חדש)</span>
-          </a></li>
-          <li><a class="press-video" href="https://www.youtube.com/watch?v=v-EXaS_0kg4" target="_blank" rel="noopener">
-            <span class="press-video__media"><img src="assets/img/press/tv-v-EXaS_0kg4.webp" alt="" loading="lazy" width="800" height="450">
-              <span class="press-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-            <span class="press-video__kind">וידאו · 14.10.2017</span>
-            <span class="press-video__title">מתן שטרית ב״סודות הנדל״ן״</span>
-            <span class="visually-hidden">(נפתח ביוטיוב בחלון חדש)</span>
-          </a></li>
-        </ul>
-        <h3 class="press__sub">בעיתונות</h3>
-        <ul class="press__articles">
-          <li><a class="press-card" href="assets/press/moadon-30-million.pdf" target="_blank" rel="noopener">
-            <span class="press-card__img"><img src="assets/img/press/moadon-800.webp" style="object-position: 30% top" alt="" loading="lazy" width="1130" height="819"></span>
-            <span class="press-card__src">מגזין פסיפס</span>
-            <span class="press-card__title">מועדון שלושים המיליון</span>
-            <span class="press-card__cta">לקריאת הכתבה (PDF) <span aria-hidden="true">←</span></span>
-            <span class="visually-hidden">(נפתח בחלון חדש)</span>
-          </a></li>
-          <li><a class="press-card" href="assets/press/presale.pdf" target="_blank" rel="noopener">
-            <span class="press-card__img"><img src="assets/img/press/presale-800.webp" alt="" loading="lazy" width="621" height="813"></span>
-            <span class="press-card__src">ראיון עם מתן שטרית</span>
-            <span class="press-card__title">״פריסייל נכון חוסך אלפי שקלים ללקוח ומבטיח ליזם הצלחה״</span>
-            <span class="press-card__cta">לקריאת הכתבה (PDF) <span aria-hidden="true">←</span></span>
-            <span class="visually-hidden">(נפתח בחלון חדש)</span>
-          </a></li>
-          <li><a class="press-card" href="assets/img/press/clip1-1600.webp" target="_blank" rel="noopener">
-            <span class="press-card__img"><img src="assets/img/press/clip1-800.webp" alt="" loading="lazy" width="800" height="1029"></span>
-            <span class="press-card__src">מוסף נדל״ן</span>
-            <span class="press-card__title">״שיווק מגורי יוקרה בזמן מיתון עולמי: יש כזה דבר״</span>
-            <span class="press-card__cta">להגדלת הכתבה <span aria-hidden="true">←</span></span>
-            <span class="visually-hidden">(נפתח בחלון חדש)</span>
-          </a></li>
-          <li><a class="press-card" href="assets/img/press/clip2-1600.webp" target="_blank" rel="noopener">
-            <span class="press-card__img"><img src="assets/img/press/clip2-800.webp" alt="" loading="lazy" width="800" height="981"></span>
-            <span class="press-card__src">מוסף נדל״ן</span>
-            <span class="press-card__title">״בונים השקעה מושכלת ורווחית עבור המשקיעים הסולידיים״</span>
-            <span class="press-card__cta">להגדלת הכתבה <span aria-hidden="true">←</span></span>
-            <span class="visually-hidden">(נפתח בחלון חדש)</span>
-          </a></li>
-        </ul>
+  <!-- PEOPLE-ROW: the six people of the team the owner named, and MS Group's own record -->
+  <section class="section" id="about" style="--hm: 2" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-h">הצוות של <bdi>MS Group</bdi>, מאז 2012 בנדל״ן בישראל. <span class="muted">34 פרויקטים שבוצעו ו־28 בשיווק, ב־15 ערים.</span></h2>
       </div>
-    </section>
+      <div class="grid people">
+        <a class="tile tile--portrait span-2" href="about.html#team"><div class="frame frame--photo"><img class="frame__img" src="assets/img/team/matan.webp" alt="מתן שטרית" width="600" height="750" loading="lazy"></div><h3>מתן שטרית</h3><p class="t-small muted">בעלים ומנכ״ל</p></a>
+        <a class="tile tile--portrait span-2" href="about.html#team"><div class="frame frame--photo"><img class="frame__img" src="assets/img/team/haim.webp" alt="חיים לוזון" width="600" height="750" loading="lazy"></div><h3>חיים לוזון</h3><p class="t-small muted">סמנכ״ל קשרי לקוחות ומשקיעים</p></a>
+        <a class="tile tile--portrait span-2" href="about.html#team"><div class="frame frame--photo"><img class="frame__img" src="assets/img/team/yoram.webp" alt="עו״ד יורם שטרית" width="600" height="750" loading="lazy"></div><h3>עו״ד יורם שטרית</h3><p class="t-small muted">עורך דין החברה</p></a>
+        <a class="tile tile--portrait span-2" href="about.html#team"><div class="frame frame--photo"><img class="frame__img" src="assets/img/team/shahar.webp" alt="שחר אלוני" width="600" height="750" loading="lazy"></div><h3>שחר אלוני</h3><p class="t-small muted">מנהל מכירות בכיר</p></a>
+        <a class="tile tile--portrait span-2" href="about.html#team"><div class="frame frame--photo"><img class="frame__img" src="assets/img/team/shir.webp" alt="שיר מאור" width="600" height="900" loading="lazy"></div><h3>שיר מאור</h3><p class="t-small muted">מנהלת מכירות</p></a>
+        <a class="tile tile--portrait span-2" href="about.html#team"><div class="frame frame--photo"><img class="frame__img" src="assets/img/team/avital.webp" alt="אביטל גליל" width="600" height="800" loading="lazy"></div><h3>אביטל גליל</h3><p class="t-small muted">מנהלת מכירות</p></a>
+      </div>
+      <p class="about__more"><a class="link" href="about.html">לקריאה על החברה והכתבות עלינו</a></p>
+    </div>
+  </section>
 
-    <!-- VIP CLUB (modelled on the M.S GROUP V.I.P club at msgp.co.il, adapted to investing abroad) -->
-    <section class="club" id="club" aria-labelledby="club-title">
-      <div class="wrap">
-        <div class="club__top">
-          <div class="club__intro">
-            <h2 id="club-title" class="h2">מועדון VIP<br><span class="gold">למשקיעים בחו״ל</span></h2>
-            <p class="club__lede">הצטרפו למועדון הלקוחות של <bdi>MS Group Global</bdi> וקבלו לפני כולם פרויקטים חדשים בחו״ל, מחירי פריסייל והטבות שמורות לחברי המועדון.</p>
-            <p class="club__free">חינם וללא כל התחייבות</p>
-          </div>
-          <div class="club__card-wrap" aria-hidden="true">
-            <div class="vip-card" data-vip-card>
-              <div class="vip-card__shine"></div>
-              <div class="vip-card__top">
-                <img src="assets/img/msgroup-logo.png" alt="" width="494" height="191">
-                <span>GLOBAL</span>
-              </div>
-              <div class="vip-card__chip"></div>
-              <p class="vip-card__title">VIP GLOBAL MEMBER</p>
-              <p class="vip-card__number">•••• •••• •••• 2026</p>
-              <div class="vip-card__foot"><span>WORLDWIDE INVESTOR</span><span>PRIVILEGE</span></div>
-            </div>
-          </div>
+  <!-- CLUB: the VIP club offer, beside a photograph of a finished lobby; the full club page holds the benefits and the form -->
+  <section class="section" id="club" style="--hm: 2" aria-labelledby="club-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="club-h">מועדון VIP למשקיעים בחו״ל</h2>
+          <p>הצטרפו למועדון הלקוחות של <bdi>MS Group Global</bdi> וקבלו לפני כולם פרויקטים חדשים בחו״ל, מחירי פריסייל והטבות שמורות לחברי המועדון. חינם וללא כל התחייבות.</p>
         </div>
-        <figure class="club__story" data-cc-video>
-          <div class="club__frame">
-          <video controls playsinline preload="none" poster="assets/img/club/club-presenter-poster.webp" width="1280" height="720" aria-label="סרטון המחשה של מועדון ה־VIP: משקיע בשדה התעופה, בטיסה ובמרפסת הדירה החדשה">
-            <source src="assets/video/club-presenter.mp4" type="video/mp4">
-            <track kind="captions" srclang="he" label="עברית" src="assets/video/club-presenter.he.vtt" default>
-            <track kind="captions" srclang="en" label="English" src="assets/video/club-presenter.en.vtt">
-            <track kind="captions" srclang="fr" label="Français" src="assets/video/club-presenter.fr.vtt">
-          </video>
-          <p class="club__cc" aria-hidden="true" data-cc></p>
-          </div>
-          <figcaption>סרטון המחשה: הדמות והסצנות נוצרו בבינה מלאכותית. הסרטון באנגלית, עם כתוביות בעברית.</figcaption>
-        </figure>
-        <h3 class="club__sub">ההטבות שלכם</h3>
-        <ol class="club__benefits">
-          <li><h3>דיוור ראשון ומחירי פריסייל</h3><p>פרויקטים חדשים בחו״ל מגיעים אליכם ראשונים, במחירי פריסייל ולפני הפרסום לציבור.</p></li>
-          <li><h3>הנחות לחברי המועדון</h3><p>הנחות ממחיר המחירון שאנחנו משיגים מול היזמים בזכות היקף הרכישות של הקבוצה.</p></li>
-          <li><h3>מפרט משודרג</h3><p>שדרוג במפרט הדירה בפרויקטים נבחרים, כהטבה נוספת לחברי המועדון.</p></li>
-          <li><h3>תנאי תשלום ומימון</h3><p>פריסת תשלומים ותנאי מימון אטרקטיביים בפרויקטים נבחרים.</p></li>
-          <li><h3>משכנתא וייעוץ פיננסי</h3><p>ליווי מול הבנקים בישראל ובמדינת היעד, ובניית תמהיל מימון שחוסך כסף לאורך הדרך.</p></li>
-          <li><h3>ייעוץ משפטי</h3><p>ייעוץ משפטי של עו״ד יורם שטרית, עורך הדין של החברה, לפני החתימה ובמהלך העסקה.</p></li>
-          <li><h3>ריהוט ועיצוב</h3><p>הטבות והנחות בריהוט ועיצוב הדירה, כדי שתהיה מוכנה למגורים או להשכרה.</p></li>
-          <li><h3>מעצבת פנים</h3><p>ייעוץ מקצועי של מעצבת פנים בבחירת הדירה ובתכנון שלה.</p></li>
-          <li><h3>ליווי אישי</h3><p>מלווה אישי מהצוות שלנו לאורך כל הדרך, מהבחירה ועד קבלת המפתח.</p></li>
-          <li><h3>סקירות שוק ועדכוני בנייה</h3><p>סקירות שוק תקופתיות על היעדים שלנו, ועדכונים שוטפים על התקדמות הבנייה בפרויקט שלכם.</p></li>
-        </ol>
-        <div class="club__join">
-          <figure class="club__film">
-            <video data-club-video muted loop playsinline preload="metadata" poster="assets/img/club/club-poster-he.webp" width="1080" height="1920" aria-label="סרטון מועדון ה־VIP: כרטיס החבר, טיסה לכל אחד מהיעדים, והמפתח לדירה">
-              <source src="assets/video/club-he.mp4" type="video/mp4">
-            </video>
-            <button class="club__film-toggle" type="button" aria-pressed="false" data-club-video-toggle><span class="sr" data-club-video-label>עצירת הסרטון</span><span class="club__film-icon" aria-hidden="true"></span></button>
-          </figure>
-          <form class="form club__form" data-club-form novalidate>
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
-            <div class="club__form-head">
-              <h3>הצטרפות למועדון</h3>
-              <p>ממלאים פרטים ומקבלים את ההזדמנויות הבאות ישירות למייל ולנייד.</p>
-            </div>
-            <div class="club__fields">
-              <div class="field">
-                <label for="c-name">שם מלא</label>
-                <input id="c-name" name="name" autocomplete="name" required>
-                <p class="field__error" id="ce-name" hidden>נא למלא שם.</p>
-              </div>
-              <div class="field">
-                <label for="c-phone">טלפון</label>
-                <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
-                <p class="field__error" id="ce-phone" hidden>נא למלא מספר טלפון תקין.</p>
-              </div>
-              <div class="field">
-                <label for="c-email">דוא״ל</label>
-                <input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required>
-                <p class="field__error" id="ce-email" hidden>נא למלא כתובת דוא״ל תקינה.</p>
-              </div>
-            </div>
-            <div class="consent">
-              <label class="check"><input type="checkbox" id="c-consent" name="consent" required><span>אני מאשר/ת לקבל מ־<bdi>MS Group Global</bdi> עדכונים והצעות על פרויקטים בדוא״ל, ב־<bdi>SMS</bdi> ובוואטסאפ, וקראתי את <a href="privacy.html">מדיניות הפרטיות</a>. אפשר להסיר את עצמי בכל עת.</span></label>
-              <p class="field__error" id="ce-consent" hidden>כדי להצטרף למועדון צריך לאשר קבלת עדכונים.</p>
-            </div>
-            <button class="btn btn--wide" type="submit">הצטרפו למועדון</button>
-            <p class="form__status" role="status" aria-live="polite" data-club-status></p>
-          </form>
-        </div>
-        <p class="club__note">ההטבות משתנות מפרויקט לפרויקט וכפופות לתנאי היזם ולזמינות. הפרטים המלאים יימסרו לחברי המועדון.</p>
+        <ul class="rows club">
+          <li><span class="rows__name">דיוור ראשון ומחירי פריסייל<small>פרויקטים חדשים בחו״ל מגיעים אליכם ראשונים, במחירי פריסייל ולפני הפרסום לציבור.</small></span></li>
+          <li><span class="rows__name">הנחות לחברי המועדון<small>הנחות ממחיר המחירון שאנחנו משיגים מול היזמים בזכות היקף הרכישות של הקבוצה.</small></span></li>
+          <li><span class="rows__name">ייעוץ משפטי<small>ייעוץ משפטי של עו״ד יורם שטרית, עורך הדין של החברה, לפני החתימה ובמהלך העסקה.</small></span></li>
+        </ul>
+        <p class="club__more"><a class="link" href="club.html">להצטרפות למועדון</a></p>
       </div>
-    </section>
+      <div class="frame frame--photo club__photo span-6 start-7"><img class="frame__img" src="assets/img/projects/voxa/voxa-3-1600.webp" alt="לובי הכניסה של VOXA Residence בדובאי" width="1600" height="900" loading="lazy"></div>
+    </div>
+  </section>
 
-    <!-- CONTACT -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact__grid">
-        <div class="contact__intro">
-          <h2 id="contact-title" class="h2">נתחיל בשיחה</h2>
+  <!-- BOOKING-FORM: the consultation request. No form service yet: the form opens a prepared email to the office. -->
+  <section class="section" id="consult" style="--hm: 2" aria-labelledby="consult-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="consult-h">שיחת ייעוץ ראשונה, ללא התחייבות</h2>
           <p>השאירו פרטים ונחזור אליכם לשיחת ייעוץ ראשונה, ללא התחייבות.</p>
-          <ul class="contact__ways">
-            <li><span>טלפון</span><a href="tel:+972722133266" dir="ltr">072-2133266</a></li>
-            <li><span>אימייל</span><a href="mailto:office@msgp.co.il" dir="ltr">office@msgp.co.il</a></li>
-            <li><span>משרדים</span><span>מגדל ב.ס.ר 4, מצדה 7, בני ברק</span></li>
-          </ul>
         </div>
-        <form class="form" data-form novalidate>
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
-          <div class="field">
-            <label for="f-name">שם מלא</label>
-            <input id="f-name" name="name" autocomplete="name" required>
-            <p class="field__error" id="e-name" hidden>נא למלא שם.</p>
+        <ul class="rows contact-rows">
+          <li><span class="rows__name">טלפון</span><a class="rows__value" href="tel:+972722133266" dir="ltr">072-2133266</a></li>
+          <li><span class="rows__name">אימייל</span><a class="rows__value" href="mailto:office@msgp.co.il" dir="ltr">office@msgp.co.il</a></li>
+          <li><span class="rows__name">משרדים</span><span class="rows__value">מגדל ב.ס.ר 4, מצדה 7, בני ברק</span></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <form class="form form--card" action="mailto:office@msgp.co.il" method="post" enctype="text/plain" data-endpoint="" data-fix="יש {n} שדות לתיקון." novalidate>
+          <div class="form__row">
+            <div class="field"><label for="f-name">שם מלא</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>נא למלא שם.</p></div>
+            <div class="field"><label for="f-phone">טלפון</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required pattern="[0-9+\-\s]{9,}" aria-describedby="f-phone-err">
+              <p class="field__error" id="f-phone-err" hidden>נא למלא מספר טלפון תקין.</p></div>
           </div>
-          <div class="field">
-            <label for="f-phone">טלפון</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
-            <p class="field__error" id="e-phone" hidden>נא למלא מספר טלפון תקין.</p>
+          <div class="form__row">
+            <div class="field"><label for="f-budget">תקציב משוער להשקעה</label>
+              <select id="f-budget" name="budget">
+                <option value="">בחרו טווח</option>
+                <option>עד 500 אלף ₪</option>
+                <option>500 אלף עד מיליון ₪</option>
+                <option>מיליון עד 2 מיליון ₪</option>
+                <option>מעל 2 מיליון ₪</option>
+                <option>עוד לא יודע/ת</option>
+              </select></div>
+            <div class="field"><label for="f-country">מה מעניין אתכם?</label>
+              <select id="f-country" name="country">
+                <option value="">בחרו יעד</option>
+                <option>קפריסין</option>
+                <option>פורטוגל</option>
+                <option>רומניה</option>
+                <option>גאורגיה</option>
+                <option>דובאי והאמירויות</option>
+                <option>אוקראינה</option>
+                <option>ארה״ב (מיאמי)</option>
+                <option>עוד לא החלטתי</option>
+              </select></div>
           </div>
-          <div class="field">
-            <label for="f-budget">תקציב משוער להשקעה</label>
-            <select id="f-budget" name="budget">
-              <option value="">בחרו טווח</option>
-              <option>עד 500 אלף ₪</option>
-              <option>500 אלף עד מיליון ₪</option>
-              <option>מיליון עד 2 מיליון ₪</option>
-              <option>מעל 2 מיליון ₪</option>
-              <option>עוד לא יודע/ת</option>
-            </select>
-          </div>
-          <fieldset class="field">
-            <legend>מה מעניין אתכם?</legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="country" value="קפריסין"><span>קפריסין</span></label>
-              <label class="chip"><input type="checkbox" name="country" value="פורטוגל"><span>פורטוגל</span></label>
-              <label class="chip"><input type="checkbox" name="country" value="רומניה"><span>רומניה</span></label>
-              <label class="chip"><input type="checkbox" name="country" value="גאורגיה"><span>גאורגיה</span></label>
-              <label class="chip"><input type="checkbox" name="country" value="האמירויות"><span>דובאי והאמירויות</span></label>
-              <label class="chip"><input type="checkbox" name="country" value="אוקראינה"><span>אוקראינה</span></label>
-              <label class="chip"><input type="checkbox" name="country" value="ארה״ב"><span>ארה״ב (מיאמי)</span></label>
-              <label class="chip"><input type="checkbox" name="country" value="אחר"><span>עוד לא החלטתי</span></label>
-            </div>
-          </fieldset>
-          <div class="consent">
-            <label class="check"><input type="checkbox" id="f-privacy" name="privacy" required aria-describedby="e-privacy"><span>קראתי את <a href="privacy.html">מדיניות הפרטיות</a> ואני מסכים/ה שתיצרו איתי קשר בנוגע לפנייה.</span></label>
-            <p class="field__error" id="e-privacy" hidden>כדי לשלוח את הפנייה צריך לאשר את מדיניות הפרטיות.</p>
-            <label class="check"><input type="checkbox" id="f-marketing" name="marketing"><span>אשמח לקבל עדכונים על פרויקטים חדשים בדוא״ל, ב־<bdi>SMS</bdi> או בוואטסאפ (לא חובה, אפשר להסיר בכל עת).</span></label>
-          </div>
-          <p class="form__notice">מסירת הפרטים אינה חובה לפי חוק. הפרטים ישמשו לטיפול בפנייה וליצירת קשר איתכם, וישמרו אצל <bdi>MS Group Global</bdi>. אפשר לעיין בהם, לתקן או לבקש למחוק אותם. פרטים נוספים ב<a href="privacy.html">מדיניות הפרטיות</a>.</p>
-          <button class="btn btn--wide" type="submit">שלחו ונחזור אליכם</button>
-          <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+          <div class="field field--check"><label class="check"><input type="checkbox" id="f-privacy" name="privacy" required aria-describedby="f-privacy-err"><span>קראתי את <a href="privacy.html">מדיניות הפרטיות</a> ואני מסכים/ה שתיצרו איתי קשר בנוגע לפנייה.</span></label>
+            <p class="field__error" id="f-privacy-err" hidden>כדי לשלוח את הפנייה צריך לאשר את מדיניות הפרטיות.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">לתיאום שיחת ייעוץ</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">מסירת הפרטים אינה חובה לפי חוק. הפרטים ישמשו לטיפול בפנייה וליצירת קשר איתכם, וישמרו אצל <bdi>MS Group Global</bdi>. אפשר לעיין בהם, לתקן או לבקש למחוק אותם. פרטים נוספים ב<a href="privacy.html">מדיניות הפרטיות</a>.</p>
         </form>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <a class="brand" href="#top" aria-label="MS Group Global, לראש הדף">
-        <img class="brand__logo" src="assets/img/msgroup-logo.png" alt="" width="494" height="191">
-        <span class="brand__global">GLOBAL</span>
-      </a>
-      <p>חברת בת של <a class="inline-logo" href="https://msgp.co.il" target="_blank" rel="noopener"><img src="assets/img/msgroup-logo.png" alt="MS Group" width="494" height="191"></a></p>
-      <p><a href="tel:+972722133266" dir="ltr">072-2133266</a> · <a href="mailto:office@msgp.co.il">office@msgp.co.il</a></p>
-      <nav class="footer__legal" aria-label="מידע משפטי">
-        <a href="privacy.html">מדיניות פרטיות</a>
-        <a href="accessibility.html">הצהרת נגישות</a>
-        <a href="terms.html">תנאי שימוש</a>
-      </nav>
-      <p class="footer__small">© <span data-year>2026</span> כל הזכויות שמורות ל־<bdi>MS Group Global</bdi>, חברת בת של <bdi>M.S GROUP</bdi>.</p>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <script src="assets/vendor/d3-array.min.js" defer></script>
-  <script src="assets/vendor/d3-geo.min.js" defer></script>
-  <script src="assets/vendor/topojson-client.min.js" defer></script>
-  <script src="assets/vendor/land-110m.js" defer></script>
-  <script src="assets/js/where.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">הבית שלך להשקעות נדל״ן בחו״ל</h2>
+        <p>שיחה ראשונה בעברית, בטלפון או במשרדים בבני ברק.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#consult">לתיאום שיחת ייעוץ</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-7 stack-4">
+          <address class="footer__address">מגדל ב.ס.ר 4, מצדה 7, בני ברק</address>
+          <p><a class="link" href="https://www.openstreetmap.org/search?query=%D7%9E%D7%A6%D7%93%D7%94%207%20%D7%91%D7%A0%D7%99%20%D7%91%D7%A8%D7%A7" target="_blank" rel="noopener">להוראות הגעה</a></p>
+        </div>
+        <div class="span-4 start-9 stack-4 footer__reach">
+          <h3>טלפון ואימייל</h3>
+          <p><a href="tel:+972722133266" dir="ltr">072-2133266</a><br><a href="mailto:office@msgp.co.il" dir="ltr">office@msgp.co.il</a></p>
+        </div>
+      </div>
+      <nav class="footer__nav" aria-label="ניווט בתחתית">
+        <a class="nav__logo brand" href="#top" aria-label="MS Group Global, לראש הדף"><img class="brand__logo" src="assets/img/msgroup-logo-ink.png" alt="" width="494" height="191"><span class="brand__global">GLOBAL</span></a>
+        <a href="projects.html">פרויקטים</a><a href="markets.html">נתוני שוק</a><a href="about.html">מי אנחנו</a><a href="club.html">מועדון VIP</a>
+      </nav>
+      <div class="footer__legal">
+        <span>© 2026 <bdi>MS Group Global</bdi>, חברת בת של <bdi>M.S GROUP</bdi></span>
+        <span><a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a> · <a href="terms.html">תנאי שימוש</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/kit/system.js"></script>
+<script type="module" src="assets/kit/motion/motion.js"></script>
+<script type="module" src="assets/kit/layout/layout.js"></script>
 </body>
 </html>
