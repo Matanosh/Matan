@@ -2,4 +2,6 @@ __pycache__/
 *.pyc
 downloads/
 .cache/
+.venv/
+.env
 .claude/settings.local.json
