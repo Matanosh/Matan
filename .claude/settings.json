@@ -23,6 +23,29 @@
             "statusMessage": "Rebuilding English and French pages"
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 5,
+            "statusMessage": "Checking UI changes"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 30,
+            "statusMessage": "Design deep pass"
+          }
+        ]
       }
     ]
   },
@@ -31,6 +54,13 @@
       "source": {
         "source": "github",
         "repo": "alirezarezvani/claude-skills"
+      }
+    },
+    "agricidaniel-claude-seo": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo",
+        "ref": "v2.7.1"
       }
     }
   },
@@ -77,6 +107,7 @@
     "compliance-os@claude-code-skills": true,
     "agent-launcher-skills@claude-code-skills": true,
     "loop-library@claude-code-skills": true,
-    "agenthub@claude-code-skills": true
+    "agenthub@claude-code-skills": true,
+    "claude-seo@agricidaniel-claude-seo": true
   }
 }
