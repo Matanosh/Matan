@@ -47,7 +47,7 @@ render.yaml               הגדרות האחסון ב־Render
 
 ## אחסון והעלאה לאוויר
 
-האתר הוא אתר סטטי (HTML, CSS ו־JS, בלי שלב build) שמתארח ב־Render. ההעלאה נעשית מהענף `ccr-c38204d4-t5wcpg`. ההגדרות נמצאות ב־[render.yaml](render.yaml) והפרטים ב־[hosting-and-domain](docs/wiki/hosting-and-domain.md).
+האתר הוא אתר סטטי (HTML, CSS ו־JS, בלי שלב build) שמתארח ב־Render. ההעלאה נעשית מהענף `main`. ההגדרות נמצאות ב־[render.yaml](render.yaml) והפרטים ב־[hosting-and-domain](docs/wiki/hosting-and-domain.md).
 
 ## למפתחים ול־Claude
 

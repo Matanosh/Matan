@@ -5,5 +5,6 @@
 - 2026-11-14: render.yaml added and adopted by a Render Blueprint; it lists the domain global.msgp.co.il (commit 08b8892).
 - 2026-11-15: Render reported "We weren't able to verify global.msgp.co.il" — DNS record not yet added.
 - The sandbox cannot reach onrender.com directly (proxy 403); the owner declined adding it to the allowlist on 2026-11-14.
+- 2026-12-12: Deploy branch moved from ccr-c38204d4-t5wcpg to `main` (render.yaml and the Render Blueprint `exs-dbsf7qmi0phs73cv8mr0`); `main` became the GitHub default branch. The old branch was kept as a fallback.
 
 Related: [open-items](open-items.md).
