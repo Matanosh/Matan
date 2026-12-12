@@ -2,15 +2,27 @@
   "mcpServers": {
     "data-gov-il": {
       "command": "npx",
-      "args": ["-y", "data-gov-il-mcp@3.0.1"]
+      "args": [
+        "-y",
+        "data-gov-il-mcp@3.0.1"
+      ]
     },
     "boi-exchange": {
       "command": "npx",
-      "args": ["-y", "@skills-il/boi-exchange-mcp@1.0.1"]
+      "args": [
+        "-y",
+        "@skills-il/boi-exchange-mcp@1.0.1"
+      ]
     },
     "israel-statistics": {
       "command": "npx",
-      "args": ["-y", "@reuvenorg/israel-statistics-mcp@1.1.0"]
+      "args": [
+        "-y",
+        "@reuvenorg/israel-statistics-mcp@1.1.0"
+      ],
+      "env": {
+        "NODE_USE_ENV_PROXY": "1"
+      }
     }
   }
 }

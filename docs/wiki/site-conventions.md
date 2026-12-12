@@ -26,3 +26,4 @@ Related: [hosting-and-domain](hosting-and-domain.md).
 - Not merged: the Azure presentation pages and homepage changes on ccr-d459e5b6-0oxm02 (site content, needs the owner's review), and hebrew-document-generator (already installed for the owner as a plugin; a second copy would duplicate it).
 - `.mcp.json` combines three Israeli data servers (data-gov-il, boi-exchange, israel-statistics), versions pinned, `-y` so npx never waits for input. Each needs one approval on first use.
 - Every skill has a valid SKILL.md whose `name` matches its folder; the three hooks were run against sample input and work.
+- 2026-12-12: Live-tested: boi-exchange and data-gov-il answer. israel-statistics needs host api.cbs.gov.il (added to the cloud environment's allowlist) and `NODE_USE_ENV_PROXY=1`, because it uses Node's built-in fetch, which ignores the proxy otherwise; the flag does nothing where there is no proxy.
