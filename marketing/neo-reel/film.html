@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>NEO Beit Shemesh Reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;700&family=Frank+Ruhl+Libre:wght@300;400;500&display=swap" rel="stylesheet">
+<!--
+  NEO Beit Shemesh, vertical reel 1080x1920, 95 s: aerial, logo, location map (8.6–14.6), complex, lobby, living
+  room, country club, apartment types, developer chapter (74–83), end card. Narration and music: audio/.
+  Render: node render.js <outdir>            (full MP4, 30 fps)
+          node render.js <outdir> stills 3,10,18   (check stills)
+
+  AI VIDEO: every shot is one entry in SCENES at the top of the script. A scene whose `src` is
+  'video/x.mp4' plays from pre-extracted JPEG frames (video/frames/x/0001.jpg ..., made by
+  video/extract-frames.sh; the clips are HEVC 10-bit, which Playwright's Chromium cannot decode),
+  so every rendered frame is exact. `frames` = frame count, `fps` = clip rate. `cam` is the
+  vertical crop and slow Ken Burns over the clip (fx picks the column of the landscape frame).
+  Scene-local time 0 = the moment the scene starts fading in (start - FADE/2). If the scene is
+  longer than the clip, playback eases down to half speed and lands on the last frame exactly at
+  the scene's end (adjacent frames are blended while slowed), so there is no freeze or loop.
+
+  SAFE AREA (Instagram/TikTok UI): no text above y=220 or below y=1540, captions keep 140px
+  clear on the right for the like/share rail.
+
+  HEIGHT: film.html?h=2340 lays the film out 1080 wide by h tall (default 1920, the 9:16 master).
+  The tall "phone" version (1080x2340, about 9:19.5) fills modern phones in WhatsApp/the gallery.
+  Backgrounds and shots extend to the full height (shots re-cropped to cover: no bars, no
+  stretching); all text and cards keep their 1920 layout, centred (shifted down by --dy =
+  (h-1920)/2), so the safe area becomes y=220+dy .. 1540+dy. render.js: H=2340 node render.js <out>.
+  LANDSCAPE: film.html?w=1920&h=1080 is the horizontal 16:9 film (YouTube/TV), a separate layout of
+  the same SCENES, CARDS, timing and narration (html.land): shots cover the wide frame with their
+  own `land` camera, captions sit lower right with wide margins, the apartment cards are a side
+  panel on the right beside a render (the Type D plan draws on large in its place), and the end
+  card is laid out for the wide frame. render.js: W=1920 H=1080 node render.js <out>.
+  Numbers: only from docs/wiki/neo-beit-shemesh.md and the owner (2026-11-24). Invent none.
+
+  LOCATION MAP (MAP, 8.6–14.6): schematic, drawn in SVG from rough world coordinates in km (MAP_W),
+  not a survey map: labelled "מפה סכמטית, להמחשה". Regional view (Beit Shemesh in the foothills,
+  soft lines toward Jerusalem and Tel Aviv, names only, no distances or times), then the camera
+  eases in to the NEO pin, "שכונת רמת לח״י, בית שמש" (owner, 2026-11-24). City labels that leave
+  the frame stay pinned to its edge, in the direction of the city.
+  DEVELOPER CHAPTER (TRUST, 74–83): "ע.ט החברה להתחדשות עירונית" (owner, 2026-11-24, wiki
+  neo-beit-shemesh.md / neo-bat-yam.md). Credits row at the foot (owner, 2026-11-24): "יזם" with ע.ט's logo
+  (DEVELOPER_LOGO, marketing/brand/at-urban-renewal/) and "קבלן מבצע" with Electra Construction's logo
+  (marketing/brand/electra-construction/), white lettering + colour marks for the dark ground, sized to equal
+  area. No heading (owner, 2026-11-24): the developer logo names the company, so the chapter is
+  "מהחברות המובילות בישראל…", "עשרות אלפי / יחידות דיור", then the credits row, centred.
+  No bank: none was given for Beit Shemesh.
+-->
+<style>
+  :root {
+    --orange: #E8622C;            /* NEO brand orange, from the developer's logo */
+    --navy: #0a1836; --navy-2: #0c1d40; --navy-3: #15284b;   /* DESIGN.md night grounds */
+    --ink: #fbf8f1; --mist: #ddd6c6; --slate: #9fb2db;
+    --hair: rgba(251, 248, 241, .16);
+    --w: 1080px; --h: 1920px; --dy: 0px;      /* set from ?w= / ?h= by the script */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: var(--w); height: var(--h); overflow: hidden; background: #000; }
+  body { position: relative; font-family: Heebo, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .layer { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+  .media { position: absolute; inset: 0; overflow: hidden; }
+  .media img.shot { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .media video.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,10,24,0) 0%, rgba(4,10,24,.55) 19%, rgba(4,10,24,.72) 30%, rgba(4,10,24,.25) 48%, rgba(4,10,24,0) 60%); }
+  .shade-top { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%); }
+
+  /* "הדמיה" label on every render shot (docs/policies/ai-images-policy.md, rule 1) */
+  .hadmaya { position: absolute; left: 72px; top: calc(240px + var(--dy)); padding: 8px 18px 9px; border-radius: 2px;
+    background: rgba(4,10,24,.5); border: 1px solid rgba(251,248,241,.28);
+    font-size: 28px; font-weight: 400; letter-spacing: .02em; color: rgba(251,248,241,.92); }
+
+  /* captions: RTL, lower third, inside the safe area */
+  .cap { position: absolute; right: 140px; left: 72px; bottom: calc(420px + var(--dy)); text-align: right; opacity: 0; }
+  .cap .k { font-size: 36px; font-weight: 500; color: var(--orange); letter-spacing: .02em; margin-bottom: 16px; }
+  .cap .h { font-family: "Frank Ruhl Libre", serif; font-size: 96px; font-weight: 400; line-height: 1.06; letter-spacing: -.01em;
+    text-wrap: balance; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+  .cap .s { margin-top: 20px; font-size: 42px; font-weight: 300; line-height: 1.35; color: rgba(251,248,241,.88); text-wrap: balance; }
+  .cap .bar { width: 0; height: 3px; background: var(--orange); margin: 30px 0 0 auto; }
+
+  /* blueprint intro (image stand-in only) */
+  .grid { position: absolute; inset: 0; background-color: #07121f;
+    background-image: linear-gradient(rgba(120,190,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(120,190,255,.07) 1px, transparent 1px);
+    background-size: 60px 60px; }
+  .lines { filter: brightness(2.1) contrast(1.2); mix-blend-mode: screen; }
+  .scan { position: absolute; left: -50px; width: 1180px; height: 4px; background: #ffd9b8;
+    box-shadow: 0 0 24px 8px rgba(232,98,44,.85), 0 0 80px 30px rgba(232,98,44,.35); opacity: 0; }
+
+  /* NEO Beit Shemesh logo: the developer's mark, cut from the Type D plan (marketing/brand/README.md).
+     On-dark variant: orange NEO, white BEIT SHEMESH. */
+  .logo { display: flex; flex-direction: column; align-items: center; }
+  .logo-img { display: block; width: 780px; height: auto; }
+  .tag { margin-top: 56px; font-family: "Frank Ruhl Libre", serif; font-size: 58px; font-weight: 300; color: var(--mist); }
+  .logoWrap { position: absolute; left: 0; right: 0; top: calc(700px + var(--dy)); display: flex; justify-content: center; }
+  .rule { height: 2px; background: var(--orange); width: 0; margin: 48px auto 0; }
+
+  /* apartment types */
+  #types { background: radial-gradient(ellipse 90% 60% at 50% 48%, var(--navy-3) 0%, var(--navy) 62%, #060f24 100%); }
+  .thead { position: absolute; left: 0; right: 0; top: calc(250px + var(--dy)); text-align: center; }
+  .thead .t { font-size: 34px; font-weight: 400; letter-spacing: .06em; color: var(--slate); }
+  .segs { display: flex; flex-direction: row; gap: 12px; justify-content: center; margin-top: 20px; }
+  .segs i { display: block; width: 92px; height: 4px; background: rgba(251,248,241,.16); position: relative; overflow: hidden; }
+  .segs i b { position: absolute; top: 0; bottom: 0; right: 0; width: 0; background: var(--orange); }
+  .card { position: absolute; inset: 0; opacity: 0; }
+  .card .k { position: absolute; left: 0; right: 0; top: calc(352px + var(--dy)); text-align: center; font-size: 34px; font-weight: 500; color: var(--orange); letter-spacing: .08em; }
+  .card .h { position: absolute; left: 0; right: 0; top: calc(398px + var(--dy)); text-align: center; font-family: "Frank Ruhl Libre", serif; font-size: 124px; font-weight: 300; line-height: 1.05; }
+  .card .h b { font-weight: 500; }
+  .card .num { position: absolute; left: 0; right: 0; text-align: center; }
+  .card .num .v { display: inline-block; font-weight: 200; line-height: 1; direction: ltr; font-variant-numeric: lining-nums; white-space: nowrap; }
+  .card .num .u { display: block; margin-top: 8px; font-size: 44px; font-weight: 300; color: var(--mist); }
+  .rows { position: absolute; left: 150px; right: 150px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 22px 6px; border-top: 1px solid var(--hair); }
+  .row:last-child { border-bottom: 1px solid var(--hair); }
+  .row span { font-size: 42px; font-weight: 300; color: var(--mist); }
+  .row b { font-size: 50px; font-weight: 500; color: var(--ink); }
+  .n { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  #box { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); overflow: visible; }
+  #plan { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); opacity: 0; }
+  .plannote { position: absolute; left: 0; right: 0; text-align: center; font-size: 26px; color: #6b6b6b; opacity: 0; }
+
+  /* end card */
+  .endtxt { position: absolute; left: 0; right: 0; top: calc(560px + var(--dy)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .cta { margin-top: 110px; font-family: "Frank Ruhl Libre", serif; font-size: 76px; font-weight: 400; line-height: 1.15; }
+  .cta-rule { height: 3px; background: var(--orange); width: 0; margin: 34px auto 0; }
+  .legal { position: absolute; left: 90px; right: 90px; top: calc(1462px + var(--dy)); text-align: center; font-size: 28px; line-height: 1.4; color: rgba(251,248,241,.66); }
+  /* credits: marketer (MS Group, secondary to the project logo) and AI narration note */
+  .credits { position: absolute; left: 0; right: 0; top: calc(1548px + var(--dy)); display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .credits .mkt { display: flex; align-items: center; gap: 22px; direction: rtl; }
+  .credits .mkt span { font-size: 28px; font-weight: 300; letter-spacing: .04em; color: rgba(251,248,241,.72); }
+  .credits .mkt img { display: block; width: 190px; height: auto; opacity: .92; }
+  .credits .sep { display: none; }
+  .credits .ai { font-size: 24px; font-weight: 300; letter-spacing: .04em; color: rgba(251,248,241,.55); }
+
+  /* SLOT: phone number. Hidden unless SLOTS.phone is set in the script (adds .slot-on).
+     Owner decided 2026-11-24: no price in the reel, so there is no price slot. */
+  .slot { display: none; }
+  .slot.slot-on { display: block; }
+  .slot-phone { margin-top: 56px; font-size: 92px; font-weight: 500; font-variant-numeric: lining-nums; color: var(--ink); direction: ltr; letter-spacing: .02em; }
+
+  .black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+  /* location map (schematic) */
+  #L-map { background: #0b1a3a; }
+  #mapSvg { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); }
+  #mapSvg .ln { fill: none; vector-effect: non-scaling-stroke; }
+  .mlab { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; white-space: nowrap; will-change: transform; }
+  .mlab i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 5px rgba(251,248,241,.14); }
+  .mlab span { margin-top: 14px; font-size: 36px; font-weight: 400; letter-spacing: .02em; color: var(--mist); text-shadow: 0 2px 14px rgba(4,10,24,.9); }
+  .mlab.region span { font-family: "Frank Ruhl Libre", serif; font-size: 34px; font-weight: 300; letter-spacing: .14em; color: rgba(159,178,219,.62); margin-top: 0; }
+  .mlab.city-bs span { font-size: 40px; font-weight: 500; color: var(--ink); }
+  #pin { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+  #pin .ring, #pin .halo, #pin .dot { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 50%; }
+  #pin .ring { border: 2px solid var(--orange); }
+  #pin .halo { border: 3px solid rgba(246,241,231,.9); }
+  #pin .dot { background: var(--orange); }
+  #pinLab { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; white-space: nowrap; will-change: transform; }
+  #pinLab .a { font-family: "Frank Ruhl Libre", serif; font-size: 76px; font-weight: 400; line-height: 1.05; text-shadow: 0 4px 24px rgba(4,10,24,.85); }
+  #pinLab .b { margin-top: 10px; font-size: 42px; font-weight: 300; color: var(--mist); text-shadow: 0 2px 14px rgba(4,10,24,.9); }
+  #pinLab .bar { width: 0; height: 3px; background: var(--orange); margin-top: 24px; }
+  .land #pinLab .a { font-size: 64px; }
+  .land #pinLab .b { font-size: 36px; }
+  .land .mlab span { font-size: 32px; }
+
+  /* developer chapter */
+  #L-trust { background: radial-gradient(ellipse 95% 62% at 50% 46%, #15284b 0%, var(--navy) 60%, #050c1d 100%); }
+  /* lit windows: a field of small lights that fills from the bottom under "עשרות אלפי יחידות דיור" */
+  .tgrid { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; opacity: 0;
+    background-image: radial-gradient(circle, rgba(255,214,170,.95) 0 2.2px, transparent 2.8px);
+    background-size: 27px 27px; background-position: center bottom;
+    -webkit-mask-image: linear-gradient(to top, #000 var(--fill, 0%), transparent calc(var(--fill, 0%) + 22%));
+            mask-image: linear-gradient(to top, #000 var(--fill, 0%), transparent calc(var(--fill, 0%) + 22%)); }
+  .tgrid-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,24,54,1) 38%, rgba(10,24,54,.55) 70%, rgba(10,24,54,.15) 100%); }
+  .trust { position: absolute; left: 0; right: 0; top: calc(960px + var(--dy)); display: flex; flex-direction: column; align-items: center; text-align: center; will-change: transform; }
+  /* credits row: יזם · קבלן מבצע, logos sized to equal area (equal visual weight) */
+  .trust .cred { margin-top: 64px; display: flex; flex-direction: row; align-items: stretch; padding-top: 40px; border-top: 1px solid rgba(251,248,241,0); }
+  .trust .cred .c { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 0 70px; }
+  .trust .cred .c span { font-size: 28px; font-weight: 500; color: var(--orange); letter-spacing: .08em; white-space: nowrap; }
+  .trust .cred .c .lg { flex: 1; display: flex; align-items: center; }
+  .trust .cred .c img { display: block; width: auto; }
+  .trust .cred .sep { width: 1px; background: var(--hair); }
+  .trust .ts { margin-top: 0; font-size: 46px; font-weight: 300; line-height: 1.35; color: var(--mist); }
+  .trust .tbig { margin-top: 96px; font-family: "Frank Ruhl Libre", serif; font-size: 172px; font-weight: 400; line-height: 1; white-space: nowrap; }
+  .trust .tbig .w { display: inline-block; }
+  .trust .tu { margin-top: 20px; font-size: 66px; font-weight: 300; color: var(--ink); letter-spacing: .02em; }
+  .trust .tbar { width: 0; height: 3px; background: var(--orange); margin-top: 30px; }
+  .land .trust { top: 540px; }
+  .land .trust .ts { margin-top: 0; font-size: 38px; }
+  .land .trust .tbig { margin-top: 50px; font-size: 138px; }
+  .land .trust .tu { margin-top: 12px; font-size: 54px; }
+  .land .trust .tbar { margin-top: 22px; }
+  .land .trust .cred { margin-top: 40px; padding-top: 26px; }
+  .land .trust .cred .c { padding: 0 110px; gap: 16px; }
+  .land .trust .cred .c span { font-size: 24px; }
+  .land .tgrid { height: 52%; }
+
+  /* ===== LANDSCAPE 1920x1080 (html.land, from ?w=1920&h=1080) ===== */
+  .land .hadmaya { left: 64px; top: 56px; font-size: 24px; padding: 6px 16px 7px; }
+  .land .shade { background: radial-gradient(ellipse 62% 78% at 100% 100%, rgba(4,10,24,.86) 0%, rgba(4,10,24,.58) 42%, rgba(4,10,24,0) 80%); }
+  .land .shade-top { background: linear-gradient(to bottom, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 18%); }
+  .land .vignette { background: radial-gradient(ellipse 85% 95% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,.42) 100%); }
+  .land .cap { right: 128px; left: auto; width: 1000px; bottom: 112px; }
+  .land .cap .k { font-size: 30px; margin-bottom: 12px; }
+  .land .cap .h { font-size: 80px; }
+  .land .cap .s { margin-top: 16px; font-size: 36px; }
+  .land .cap .bar { margin-top: 24px; }
+  .land .logoWrap { top: 250px; }
+  .land .logo-img { width: 640px; }
+  .land .tag { margin-top: 44px; font-size: 52px; }
+  /* apartment types: render (or the plan) on the left, card panel on the right */
+  .land #tvis { position: absolute; overflow: hidden; }
+  .land #tvis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: transform; }
+  .land #tvis .hadmaya { left: 28px; top: 28px; }
+  .land .thead { left: auto; right: 128px; width: 600px; top: 112px; text-align: right; }
+  .land .thead .t { font-size: 30px; }
+  .land .segs { justify-content: flex-start; gap: 10px; margin-top: 18px; }
+  .land .segs i { width: 88px; }
+  .land .card .k { left: auto; right: 128px; width: 600px; top: 236px; text-align: right; font-size: 30px; }
+  .land .card .h { left: auto; right: 128px; width: 640px; top: 282px; text-align: right; font-size: 108px; }
+  .land .card .num { left: auto; right: 128px; width: 640px; top: 446px; text-align: right; }
+  .land .card .num .pre { display: block; font-size: 40px; font-weight: 300; color: var(--mist); margin-bottom: 4px; }
+  .land .card .num .v { font-size: 172px; }
+  .land .card .num .u { font-size: 40px; margin-top: 6px; }
+  .land .rows { left: auto; right: 128px; width: 600px; }
+  .land .row { padding: 18px 4px; }
+  .land .row span { font-size: 36px; }
+  .land .row b { font-size: 44px; }
+  .land .plannote { font-size: 24px; }
+  /* end card */
+  .land .endtxt { top: 128px; }
+  .land .endtxt .logo-img { width: 500px !important; }
+  .land .cta { margin-top: 60px; font-size: 66px; }
+  .land .cta-rule { margin-top: 28px; }
+  .land .slot-phone { margin-top: 40px; font-size: 84px; }
+  .land .legal { left: 200px; right: 200px; top: 862px; font-size: 26px; }
+  .land .credits { top: 924px; flex-direction: row; justify-content: center; gap: 0; }
+  .land .credits .mkt img { width: 150px; }
+  .land .credits .ai { font-size: 26px; }
+  .land .credits .sep { display: block; width: 1px; height: 44px; background: rgba(251,248,241,.3); margin: 0 48px; }
+</style>
+</head>
+<body>
+
+<!-- 0–5 aerial rise at dusk -->
+<div class="layer" id="L-aerial">
+  <div class="media" data-scene="aerial"></div>
+  <div class="vignette"></div><div class="shade"></div><div class="shade-top"></div>
+  <div class="cap" id="cap-aerial"><div class="h">הבית הבא שלכם<br>כבר נראה באופק</div><div class="bar"></div></div>
+  <div class="hadmaya">הדמיה</div>
+</div>
+
+<!-- 5–8.6 NEO logo -->
+<div class="layer" id="L-logo" style="background: radial-gradient(ellipse 90% 55% at 50% 45%, #13203a 0%, #050a14 75%)">
+  <div class="logoWrap" id="logo1">
+    <div class="logo">
+      <img class="logo-img" src="../brand/neo-beit-shemesh/neo-beit-shemesh-on-dark.png" alt="NEO Beit Shemesh">
+      <div class="rule" id="rule1"></div>
+      <div class="tag" id="tag1">מהיסודות – אל הבית שלכם</div>
+    </div>
+  </div>
+</div>
+
+<!-- 8.6–14.6 location map (schematic) -->
+<div class="layer" id="L-map">
+  <svg id="mapSvg" viewBox="0 0 1080 1920"><g id="mapGrid" stroke="#f6f1e7" stroke-opacity=".045" stroke-width="1"></g><g id="mapW"></g><g id="mapRoads"></g></svg>
+  <div id="mapLabs"></div>
+  <div id="pin">
+    <div class="ring" id="ring1"></div><div class="ring" id="ring2"></div>
+    <div class="halo" id="pinHalo"></div><div class="dot" id="pinDot"></div>
+  </div>
+  <div id="pinLab"><div class="a">שכונת רמת לח״י</div><div class="b">בית שמש</div><div class="bar" id="pinBar"></div></div>
+  <div class="vignette"></div>
+  <div class="hadmaya" id="mapNote">מפה סכמטית, להמחשה</div>
+</div>
+
+<!-- 14.6–20 the complex -->
+<div class="layer" id="L-complex">
+  <div class="media" data-scene="complex"></div>
+  <div class="vignette"></div><div class="shade"></div><div class="shade-top"></div>
+  <div class="cap" id="cap-complex"><div class="k">NEO · בית שמש</div><div class="h">רובע מגורים חדש בבית שמש</div><div class="s">מגדלי מגורים, לובי מעוצב וקאנטרי</div><div class="bar"></div></div>
+  <div class="hadmaya">הדמיה</div>
+</div>
+
+<!-- 20–28 lobby walk -->
+<div class="layer" id="L-lobby">
+  <div class="media" data-scene="lobby"></div>
+  <div class="vignette"></div><div class="shade"></div><div class="shade-top"></div>
+  <div class="cap" id="cap-lobby"><div class="k">הלובי</div><div class="h">כניסה של מלון בוטיק</div><div class="s">שיש, עץ טבעי ותאורה מעוצבת</div><div class="bar"></div></div>
+  <div class="hadmaya">הדמיה</div>
+</div>
+
+<!-- 28–40 living room, push toward the view -->
+<div class="layer" id="L-living">
+  <div class="media" data-scene="living"></div>
+  <div class="vignette"></div><div class="shade"></div><div class="shade-top"></div>
+  <div class="cap" id="cap-living1"><div class="k">הדירה</div><div class="h">מרחב שמתמלא באור</div><div class="s">חלונות גדולים וסלון פתוח למטבח</div><div class="bar"></div></div>
+  <div class="cap" id="cap-living2"><div class="k">הנוף</div><div class="h">ההרים בתוך הסלון</div><div class="s">נוף פתוח ומרפסת לארוחות שקיעה</div><div class="bar"></div></div>
+  <div class="hadmaya">הדמיה</div>
+</div>
+
+<!-- 40–48 country club -->
+<div class="layer" id="L-country">
+  <div class="media" data-scene="country"></div>
+  <div class="vignette"></div><div class="shade"></div><div class="shade-top"></div>
+  <div class="cap" id="cap-country"><div class="k">קאנטרי בתוך הפרויקט</div><div class="h">חופשה, כל יום</div><div class="s">בריכה · חדר כושר · מדשאות</div><div class="bar"></div></div>
+  <div class="hadmaya">הדמיה</div>
+</div>
+
+<!-- 48–74 apartment types, one card per room count. Numbers: wiki + owner, 2026-11-24 (phases A and B). -->
+<div class="layer" id="types">
+  <div class="thead" id="thead"><div class="t">סוגי הדירות</div><div class="segs" id="segs"></div></div>
+  <div id="tvis"></div>
+  <svg id="box" viewBox="0 0 1080 1920"><rect id="boxr" fill="none" stroke="#E8622C" stroke-width="3" pathLength="1"/></svg>
+  <svg id="plan" viewBox="0 0 1080 1920">
+    <defs>
+      <!-- draw-on: a pixel shows once the reveal value passes its value in plan-order.png -->
+      <filter id="reveal" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+        <feComponentTransfer>
+          <feFuncR id="fr" type="linear" slope="-20" intercept="0"/>
+          <feFuncG id="fg" type="linear" slope="-20" intercept="0"/>
+          <feFuncB id="fb" type="linear" slope="-20" intercept="0"/>
+        </feComponentTransfer>
+      </filter>
+      <clipPath id="planClip"><rect x="180" y="90" width="1160" height="1170"/></clipPath>
+      <mask id="planMask" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="1412">
+        <image href="img/plan-order.png" width="2000" height="1412" filter="url(#reveal)"/>
+      </mask>
+    </defs>
+    <g id="planG"><image href="img/plan.png" width="2000" height="1412" mask="url(#planMask)" clip-path="url(#planClip)"/></g>
+  </svg>
+  <div class="plannote" id="plannote">התוכנית להמחשה בלבד</div>
+  <div id="cards"></div>
+</div>
+
+<!-- 74–83 developer (trust) chapter -->
+<div class="layer" id="L-trust">
+  <div class="tgrid" id="tgrid"></div><div class="tgrid-fade"></div>
+  <div class="vignette"></div>
+  <div class="trust" id="trust">
+    <div class="ts" id="ts">מהחברות המובילות בישראל<br>בהתחדשות עירונית</div>
+    <div class="tbig" id="tbig"><span class="w" id="tw1">עשרות</span> <span class="w" id="tw2">אלפי</span></div>
+    <div class="tu" id="tu">יחידות דיור</div>
+    <div class="tbar" id="tbar"></div>
+    <div class="cred" id="tcred"><!-- credits row, filled from CREDITS --></div>
+  </div>
+</div>
+
+<!-- 83–95 end card -->
+<div class="layer" id="L-end">
+  <div class="media" data-scene="end" style="filter: blur(8px) brightness(.34) saturate(.9)"></div>
+  <div class="vignette"></div>
+  <div class="endtxt" id="endTxt">
+    <div class="logo">
+      <img class="logo-img" style="width:660px" src="../brand/neo-beit-shemesh/neo-beit-shemesh-on-dark.png" alt="NEO Beit Shemesh">
+    </div>
+    <div class="cta" id="cta">תאמו פגישה<br>במשרד המכירות</div>
+    <div class="cta-rule" id="ctaRule"></div>
+    <div class="slot slot-phone" id="slotPhone" dir="ltr"><!-- SLOT: phone, filled from SLOTS.phone --></div>
+  </div>
+  <div class="legal" id="legal">ההדמיות והתוכניות להמחשה בלבד ואינן מהוות חלק ממסמכי המכר</div>
+  <div class="credits" id="credits">
+    <div class="mkt"><span>שיווק:</span><img src="../brand/ms-group/ms-group-on-dark.png" alt="M.S. Group"></div>
+    <div class="sep"></div><div class="ai">קריינות: AI</div>
+  </div>
+</div>
+
+<div class="black" id="black"></div>
+
+<script>
+// Frame size from ?w= / ?h=. Vertical (w=1080, default): height >= 1920, text keeps its 1920 layout,
+// centred: DY = (H - 1920) / 2. Landscape (w > 1080, e.g. ?w=1920&h=1080): html.land layout, DY = 0.
+const Q = new URLSearchParams(location.search);
+const W = Math.max(1080, Math.round(+Q.get('w') || 1080)), LAND = W > 1080;
+const H = LAND ? Math.round(+Q.get('h') || 1080) : Math.max(1920, Math.round(+Q.get('h') || 1920)), DY = LAND ? 0 : (H - 1920) / 2;
+if (LAND) document.documentElement.classList.add('land');
+document.documentElement.style.setProperty('--w', W + 'px');
+document.documentElement.style.setProperty('--h', H + 'px');
+document.documentElement.style.setProperty('--dy', DY + 'px');
+['box', 'plan', 'mapSvg'].forEach((id) => document.getElementById(id).setAttribute('viewBox', `0 0 ${W} ${H}`));
+// ======================= CONFIG (edit here) =======================
+// One entry per shot. To use an AI video, change `src` to a .mp4/.webm file; nothing else.
+// start/end: on-screen seconds (crossfades are centred on them). cam: image-only Ken Burns,
+// from/to = { s: zoom over cover-fit, fx, fy: focus point as a fraction of the image }.
+// `land` is the same move framed for the 16:9 film (wide: towers, corridor end, windows and
+// balcony, and the club signs stay in frame; at s=1 a 3:2 or 16:9 shot fills the width).
+const SCENES = {
+  // AI shots (video/*.mp4, 24 fps). Crops: towers / corridor end / windows and balcony / club signs.
+  aerial:  { src: 'video/aerial.mp4', frames: 193, fps: 24, start: 0, end: 5,
+             cam: { from: { s: 1.00, fx: .34, fy: .50 }, to: { s: 1.05, fx: .40, fy: .46 } },
+             land: { from: { s: 1.00, fx: .50, fy: .47 }, to: { s: 1.04, fx: .48, fy: .45 } } },
+  complex: { src: 'img/aerial.jpg',  start: 14.6, end: 20,
+             cam: { from: { s: 1.02, fx: .30, fy: .45 }, to: { s: 1.20, fx: .36, fy: .40 } },
+             land: { from: { s: 1.00, fx: .50, fy: .48 }, to: { s: 1.10, fx: .44, fy: .46 } } },
+  lobby:   { src: 'video/lobby.mp4', frames: 193, fps: 24, start: 20, end: 28,
+             cam: { from: { s: 1.00, fx: .56, fy: .50 }, to: { s: 1.08, fx: .51, fy: .48 } },
+             land: { from: { s: 1.00, fx: .50, fy: .50 }, to: { s: 1.06, fx: .50, fy: .47 } } },
+  living:  { src: 'video/living.mp4', frames: 241, fps: 24, start: 28, end: 40,
+             cam: { from: { s: 1.00, fx: .66, fy: .50 }, to: { s: 1.07, fx: .72, fy: .50 } },
+             land: { from: { s: 1.00, fx: .50, fy: .50 }, to: { s: 1.06, fx: .60, fy: .48 } } },
+  country: { src: 'video/country.mp4', frames: 193, fps: 24, start: 40, end: 48,
+             cam: { from: { s: 1.00, fx: .73, fy: .50 }, to: { s: 1.03, fx: 1.0, fy: .50 } },
+             land: { from: { s: 1.00, fx: .50, fy: .00 }, to: { s: 1.03, fx: 1.0, fy: .00 } } },
+  end:     { src: 'img/aerial.jpg',  start: 83,   end: 95,
+             cam: { from: { s: 1.05, fx: .40, fy: .40 }, to: { s: 1.14, fx: .42, fy: .38 } },
+             land: { from: { s: 1.04, fx: .48, fy: .46 }, to: { s: 1.12, fx: .46, fy: .44 } } },
+};
+const LOGO = { start: 5, end: 8.6 };
+// Location map, 8.6–14.6. World coordinates in km from Beit Shemesh, x east, y south; rough and
+// schematic (the frame says so). The pin is NEO in Ramat Lehi (owner, 2026-11-24).
+const MAP = { start: 8.6, end: 14.6, zoom: [9.5, 12.9], pinAt: 12.35 };
+const MAP_W = {
+  pin: [0.9, 0.5], bs: [0, 0], jlm: [22, -3], tlv: [-20.5, -37],
+  coast: [[-36, 30], [-30.5, 5], [-27, -15], [-23.5, -32], [-21.6, -40], [-18.5, -62]],
+  roads: [[[0, 0], [6, -1.4], [13, -3.6], [22, -3]], [[0, 0], [-3.5, -12], [-11, -24.5], [-20.5, -37]]],
+};
+// Developer chapter, 74–83. Name and claims: owner, 2026-11-24 (docs/wiki/neo-bat-yam.md, neo-beit-shemesh.md).
+const TRUST = { start: 74, end: 83 };
+// ע.ט logo (owner, 2026-11-24; marketing/brand/README.md), shown in the credits row; '' drops it from the row.
+const DEVELOPER_LOGO = '../brand/at-urban-renewal/at-urban-renewal-on-dark.png';
+// Credits row (owner, 2026-11-24): developer and executing contractor (Electra Construction, Beit Shemesh only).
+// `ar` = logo width/height; logos get equal area (equal visual weight).
+const CREDITS = [
+  { label: 'יזם', img: DEVELOPER_LOGO, ar: 1460 / 422, alt: 'ע.ט החברה להתחדשות עירונית' },
+  { label: 'קבלן מבצע', img: '../brand/electra-construction/electra-construction-on-dark.png', ar: 900 / 393, alt: 'אלקטרה בנייה' },
+].filter((c) => c.img);
+const CRED_T = 4.0;   // chapter-local time the row comes in; both logos fully in by ~5.45 s (79.45), 3.5 s before the fade
+// Landscape only: the render beside the apartment cards (left of the panel). `img` per card index;
+// the Type D card shows the plan instead. Same files as the scenes, labelled "הדמיה".
+const TYPES_LAND = { vis: { x: 64, y: 64, w: 1056, h: 952 },
+  imgs: [{ src: 'img/living.jpg', cards: [0, 1], from: { s: 1.02, x: 50 }, to: { s: 1.10, x: 62 } },
+         { src: 'video/frames/living/0241.jpg', cards: [3, 4], from: { s: 1.02, x: 46 }, to: { s: 1.10, x: 56 } }] };
+const TYPES = { start: 48, end: 74 };
+// Apartment cards. area/balcony/garden in m²; ranges as [min, max]. Source: docs/wiki/neo-beit-shemesh.md and
+// the owner's 2026-11-24 confirmation that phase B (buildings 7–10) is NEO. Do not add numbers that are not there.
+const CARDS = [
+  { t: 52.5, title: '<b>3</b> חדרים', area: [75],       rows: [['מרפסת', [10, 15]]] },
+  { t: 57,   title: '<b>4</b> חדרים', area: [85, 91],   rows: [['מרפסת', [10, 17]]] },
+  { t: 64,   title: '<b>4.5</b> חדרים', area: [101, 105], plan: true,
+             rows: [['שטח הדירה', [101, 105]], ['מרפסת', [10, 15.5]]] },
+  { t: 68.8, title: '<b>5</b> חדרים', area: [108, 121], rows: [['מרפסת', [12, 18]]] },
+  { t: 74,   title: 'דירות <b>גן</b>', garden: 148,     rows: [['חדרים', [4, 5]], ['קומה', 'קרקע']] },
+];
+// Phone slot: null hides it. Number confirmed by the owner on 2026-11-24.
+const SLOTS = { phone: '054-522-0030' };
+window.TOTAL = 95;
+const FADE = 1.0;
+// ==================================================================
+
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eout = (x) => 1 - Math.pow(1 - x, 3);
+const sine = (x) => -(Math.cos(Math.PI * x) - 1) / 2;
+const mix = (a, b, x) => a + (b - a) * x;
+const isVideo = (src) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(src);
+const fmt = (r) => Array.isArray(r) ? (r.length > 1 ? `<span class="n">${r[0]}–${r[1]}</span>` : `<span class="n">${r[0]}</span>`) : r;
+
+// ---------- build media (img or video per SCENES.src) ----------
+const media = {};
+document.querySelectorAll('.media[data-scene]').forEach((box) => {
+  const key = box.dataset.scene, sc = SCENES[key];
+  const vid = isVideo(sc.src);
+  const el = document.createElement('img'); el.className = 'shot';
+  let el2 = null, dir = null;
+  if (vid) {   // two stacked frame images: el = frame i, el2 = frame i+1 blended on top
+    dir = sc.src.replace(/\/([^/]+)\.\w+$/, '/frames/$1/');
+    el.src = dir + '0001.jpg'; el2 = document.createElement('img'); el2.className = 'shot'; el2.src = dir + '0002.jpg';
+    el2.style.opacity = 0;
+  } else el.src = sc.src;
+  let lines = null, scan = null;
+  if (!vid && sc.blueprint) {
+    box.insertAdjacentHTML('afterbegin', '<div class="grid"></div>');
+    lines = document.createElement('img'); lines.className = 'shot lines'; lines.src = sc.blueprint;
+    box.appendChild(lines);
+    scan = document.createElement('div'); scan.className = 'scan';
+  }
+  box.appendChild(el); if (el2) box.appendChild(el2); if (scan) box.appendChild(scan);
+  media[key] = { el, el2, dir, vid, lines, scan, sc };
+});
+window.__videos = () => [];   // no <video> elements: AI shots play from frame images
+
+// scene-local time u -> clip time. Plays at 1x; if the scene (D s) outlasts the clip (L s), it
+// eases linearly down to half speed and reaches the last frame exactly at u = D.
+function clipTime(u, D, L) {
+  if (D <= L) return { c: Math.min(u, L), sp: 1 };
+  let v = .5, k = (1 + v) / 2, a = (L - D * k) / (1 - k);
+  if (a < 0) { a = 0; v = 2 * L / D - 1; }
+  if (u <= a) return { c: u, sp: 1 };
+  const x = Math.min(u, D) - a, T = D - a;
+  return { c: Math.min(L, a + x - (1 - v) * x * x / (2 * T)), sp: 1 - (1 - v) * x / T };
+}
+function setFrame(img, url) {
+  if (img.dataset.f === url) return null;
+  img.dataset.f = url; img.src = url; return img.decode().catch(() => {});
+}
+function videoFrame(m, local, D) {
+  const sc = m.sc, L = (sc.frames - 1) / sc.fps, { c, sp } = clipTime(local, D, L);
+  const f = c * sc.fps, i = Math.min(Math.floor(f), sc.frames - 1), frac = f - i;
+  // at 1x show the nearest frame (normal 24-in-30 cadence); blend neighbours as playback slows
+  const w = i >= sc.frames - 1 ? 0 : clamp(.5 + (frac - .5) / Math.max(.001, 1 - sp) / 2);
+  const name = (n) => m.dir + String(n).padStart(4, '0') + '.jpg';
+  const ps = [setFrame(m.el, name(i + 1)), setFrame(m.el2, name(Math.min(i + 2, sc.frames)))];
+  m.el2.style.opacity = w;
+  return ps.filter(Boolean);
+}
+
+// cover-fit camera for an image: zoom s, focus (fx, fy), clamped so no edge shows
+function camera(m, s, fx, fy) {
+  const w = m.el.naturalWidth, h = m.el.naturalHeight; if (!w) return null;
+  const k = Math.max(W / w, H / h) * s;
+  const x = clamp(W / 2 - fx * w * k, W - w * k, 0), y = clamp(H / 2 - fy * h * k, H - h * k, 0);
+  const tf = `translate(${x}px,${y}px) scale(${k})`;
+  m.el.style.transform = tf; if (m.lines) m.lines.style.transform = tf; if (m.el2) m.el2.style.transform = tf;
+  return { x, y, k, h };
+}
+
+// layer visibility: later layers sit on top, so the incoming one fades in over the outgoing one
+function layerIn(t, start, first) { return first ? 1 : sine(lin(t, start - FADE / 2, start + FADE / 2)); }
+function layerVisible(t, start, end) { return t >= start - FADE / 2 && t <= end + FADE / 2; }
+function setLayer(el, t, start, end, first) {
+  const v = layerVisible(t, start, end); el.style.opacity = v ? layerIn(t, start, first) : 0;
+  el.style.visibility = v ? 'visible' : 'hidden'; return v;
+}
+function cap(el, t, a, b) {
+  const i = eout(lin(t, a, a + 1.0)), o = sine(lin(t, b - .7, b));
+  el.style.opacity = i * (1 - o);
+  el.style.transform = `translateY(${(1 - i) * 36 - o * 18}px)`;
+  const bar = el.querySelector('.bar'); if (bar) bar.style.width = (eout(lin(t, a + .35, a + 1.5)) * 200) + 'px';
+}
+function shot(key, t, p) {
+  const m = media[key], c = LAND && m.sc.land ? m.sc.land : m.sc.cam;
+  if (c) camera(m, mix(c.from.s, c.to.s, p), mix(c.from.fx, c.to.fx, p), mix(c.from.fy, c.to.fy, p));
+}
+
+// ---------- apartment cards ----------
+const BOX = { cx: 540, cy: 900 + DY, max: 520, maxArea: 148 };
+const PLAN = { cx: 540, cy: 915 + DY, side: 760, crop: [180, 90, 1160, 1170] };
+const segs = $('segs');
+CARDS.forEach((c, i) => {
+  c.from = i ? CARDS[i - 1].t : TYPES.start;
+  const big = c.garden || c.area[c.area.length - 1];
+  c.side = c.plan ? PLAN.side : BOX.max * Math.sqrt(big / BOX.maxArea);
+  const valTxt = c.garden ? `${c.garden}` : (c.area.length > 1 ? `${c.area[0]}–${c.area[1]}` : `${c.area[0]}`);
+  const unit = c.garden ? 'מ״ר גינה פרטית' : 'מ״ר';
+  const pre = c.garden ? (LAND ? '<span class="pre">עד</span>' : '<span style="display:block;font-size:44px;font-weight:300;color:var(--mist);margin-bottom:6px">עד</span>') : '';
+  const rowsTop = LAND ? (c.plan ? 470 : c.garden ? 760 : 712) : c.plan ? PLAN.cy + PLAN.side / 2 + 46 : BOX.cy + BOX.max / 2 + 40;
+  const el = document.createElement('div'); el.className = 'card';
+  el.innerHTML = `<div class="k"><span class="n">${String(i + 1).padStart(2, "0")} / ${String(CARDS.length).padStart(2, "0")}</span></div>
+    <div class="h">${c.title}</div>
+    ${c.plan ? '' : `<div class="num" style="top:0">${pre}<span class="v">${valTxt}</span><span class="u">${unit}</span></div>`}
+    <div class="rows" style="top:${rowsTop}px">${c.rows.map(([a, b]) => `<div class="row"><span>${a}</span><b>${fmt(b)}${Array.isArray(b) && a !== 'חדרים' ? ' מ״ר' : ''}</b></div>`).join('')}</div>`;
+  $('cards').appendChild(el); c.el = el;
+  segs.insertAdjacentHTML('beforeend', '<i><b></b></i>');
+});
+const TV = TYPES_LAND.vis;
+if (LAND) {
+  const tv = $('tvis');
+  Object.assign(tv.style, { left: TV.x + 'px', top: TV.y + 'px', width: TV.w + 'px', height: TV.h + 'px' });
+  TYPES_LAND.imgs.forEach((im) => { im.el = document.createElement('img'); im.el.src = im.src; tv.appendChild(im.el); });
+  tv.insertAdjacentHTML('beforeend', '<div class="hadmaya" id="tvisLabel">הדמיה</div>');
+}
+function layoutCards() {   // fit the number inside its box, then centre it vertically
+  if (LAND) {   // landscape: fixed size in the panel, shrunk only if wider than the panel
+    CARDS.forEach((c) => { const v = c.el.querySelector('.num .v'); if (!v) return;
+      c.el.querySelector('.num').style.top = '';
+      const w = v.getBoundingClientRect().width; if (w > 620) v.style.fontSize = (172 * 620 / w) + 'px'; });
+    return;
+  }
+  CARDS.forEach((c) => {
+    const num = c.el.querySelector('.num'); if (!num) return;
+    const v = num.querySelector('.v'); v.style.fontSize = '200px';
+    const fs = Math.min(200, 200 * (c.side * .80) / v.getBoundingClientRect().width);
+    v.style.fontSize = fs + 'px';
+    num.style.top = (BOX.cy - num.getBoundingClientRect().height / 2) + 'px';
+  });
+}
+function boxAt(t) {  // morph the square between cards
+  let side = CARDS[0].side, fill = 0, cy = BOX.cy;
+  CARDS.forEach((c, i) => {
+    if (i === 0) { side = c.side; fill = c.plan ? 1 : 0; cy = c.plan ? PLAN.cy : BOX.cy; return; }
+    const p = ease(lin(t, c.from - .45, c.from + .45));
+    // the white plan panel fills only once the old card's number has gone, and empties before the next one arrives
+    const pf = c.plan ? ease(lin(t, c.from + .05, c.from + .7)) : ease(lin(t, c.from - .5, c.from + .1));
+    side = mix(side, c.side, p); fill = mix(fill, c.plan ? 1 : 0, pf); cy = mix(cy, c.plan ? PLAN.cy : BOX.cy, p);
+  });
+  return { side, fill, cy };
+}
+function renderTypes(t) {
+  const lt = t - TYPES.start;
+  $('thead').style.opacity = eout(lin(lt, .2, 1.1)) * (1 - lin(t, TYPES.end - .3, TYPES.end + .4));
+  const b = boxAt(t), r = $('boxr');
+  if (LAND) {   // the outline frames the render; it fills white for the plan
+    r.setAttribute('x', TV.x); r.setAttribute('y', TV.y); r.setAttribute('width', TV.w); r.setAttribute('height', TV.h);
+    $('tvis').style.opacity = 1 - b.fill; $('tvisLabel').style.opacity = 1;
+    TYPES_LAND.imgs.forEach((im) => {
+      const a = CARDS[im.cards[0]].from, z = CARDS[im.cards[im.cards.length - 1]].t;
+      const p = sine(lin(t, a - .5, z + .5));
+      // shown from its first card until the plan panel has covered it (or to the end)
+      const on = im.cards[0] === 0 ? 1 - lin(t, CARDS[2].from + .8, CARDS[2].from + .9) : lin(t, CARDS[3].from - 1.2, CARDS[3].from - 1.1);
+      im.el.style.opacity = on;
+      im.el.style.objectPosition = `${mix(im.from.x, im.to.x, p)}% 50%`;
+      im.el.style.transform = `scale(${mix(im.from.s, im.to.s, p)})`;
+    });
+  } else {
+  r.setAttribute('x', 540 - b.side / 2); r.setAttribute('y', b.cy - b.side / 2);
+  r.setAttribute('width', b.side); r.setAttribute('height', b.side);
+  }
+  r.setAttribute('fill', `rgba(255,255,255,${b.fill})`);
+  r.setAttribute('stroke-dasharray', '1 1');
+  r.setAttribute('stroke-dashoffset', 1 - ease(lin(lt, .3, 1.6)));
+  $('box').style.opacity = 1 - sine(lin(t, TYPES.end - .4, TYPES.end + .3));
+  segs.querySelectorAll('b').forEach((el, i) => {
+    const c = CARDS[i]; el.style.width = (100 * ease(lin(t, c.from + .2, c.t - .2))) + '%';
+  });
+  CARDS.forEach((c, i) => {
+    const last = i === CARDS.length - 1;
+    const a = c.from + (i ? .15 : .5), z = c.t - .3;
+    const inp = eout(lin(t, a, a + .9)), out = last ? 0 : sine(lin(t, z, z + .5));
+    c.el.style.opacity = inp * (1 - out);
+    // RTL: the next card arrives from the left, the old one leaves to the right
+    c.el.style.transform = `translateX(${(1 - inp) * -70 + out * 70}px)`;
+    const k = c.el.querySelector('.k'), h = c.el.querySelector('.h'), num = c.el.querySelector('.num');
+    k.style.opacity = eout(lin(t, a, a + .6));
+    h.style.transform = `translateY(${(1 - eout(lin(t, a + .05, a + 1.0))) * 30}px)`;
+    if (num) { const q = eout(lin(t, a + .25, a + 1.1)); num.style.opacity = q; num.style.transform = `scale(${mix(.92, 1, q)})`; }
+    c.el.querySelectorAll('.row').forEach((row, j) => {
+      const q = eout(lin(t, a + .5 + j * .25, a + 1.3 + j * .25));
+      row.style.opacity = q; row.style.transform = `translateY(${(1 - q) * 20}px)`;
+    });
+    if (c.plan) {
+      // plan.png draws itself on: walls along their lines from the front door, then the rooms
+      const pr = ease(lin(t, a + .6, c.t - 1.4));
+      const v = mix(-.05, 1.06, pr);
+      ['fr', 'fg', 'fb'].forEach((id) => { $(id).setAttribute('slope', -20); $(id).setAttribute('intercept', 20 * v); });
+      const [cx0, cy0, cw, ch] = PLAN.crop, side = LAND ? TV.h - 96 : b.side - 110, k2 = side / Math.max(cw, ch);
+      const zoom = mix(1.0, 1.04, lin(t, a, c.t));
+      const pcx = LAND ? TV.x + TV.w / 2 : 540, pcy = LAND ? TV.y + TV.h / 2 - 16 : b.cy - 18;
+      const tf = `translate(${pcx - (cx0 + cw / 2) * k2 * zoom} ${pcy - (cy0 + ch / 2) * k2 * zoom}) scale(${k2 * zoom})`;
+      $('planG').setAttribute('transform', tf);
+      const po = lin(t, a + .3, a + .8) * (1 - lin(t, c.t - .4, c.t + .1));
+      $('plan').style.opacity = po;
+      $('plannote').style.top = (LAND ? TV.y + TV.h - 40 : b.cy + b.side / 2 - 46) + 'px';
+      if (LAND) Object.assign($('plannote').style, { left: TV.x + 'px', right: 'auto', width: TV.w + 'px' }); $('plannote').style.opacity = po * lin(t, a + 1.5, a + 2.2);
+    }
+  });
+}
+
+// ---------- location map (schematic) ----------
+const SVGNS = 'http://www.w3.org/2000/svg', mapW = $('mapW');
+function svgEl(tag, attrs, parent = mapW) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+function smooth(pts) {   // Catmull-Rom through the points, as cubic Béziers
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+}
+function blob(cx, cy, r, seed, n = 96) {   // soft irregular closed shape (contours, town areas)
+  const pts = [];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2;
+    const k = 1 + .13 * Math.sin(3 * a + seed) + .07 * Math.sin(5 * a + 2.1 * seed) + .035 * Math.sin(9 * a + 3.7 * seed);
+    pts.push(`${(cx + Math.cos(a) * r * k).toFixed(3)} ${(cy + Math.sin(a) * r * k * .82).toFixed(3)}`); }
+  return 'M' + pts.join(' L') + ' Z';
+}
+const MV = {};
+{
+  const W_ = MAP_W, defs = svgEl('defs', {});
+  const g = svgEl('radialGradient', { id: 'pinGlow' }, defs);
+  svgEl('stop', { offset: '0', 'stop-color': '#ffb08a', 'stop-opacity': '.8' }, g);
+  svgEl('stop', { offset: '1', 'stop-color': '#E8622C', 'stop-opacity': '0' }, g);
+  const bsArea = blob(0, 0, 2.7, 1.3);
+  const cp = svgEl('clipPath', { id: 'bsClip' }, defs); svgEl('path', { d: bsArea }, cp);
+  // sea west of the coast (colours as in marketing/neo-bat-yam-reel/map.js)
+  const sg = svgEl('linearGradient', { id: 'seaG', x1: '0', x2: '1', gradientUnits: 'userSpaceOnUse' }, defs);
+  sg.setAttribute('x1', -60); sg.setAttribute('x2', -18);
+  svgEl('stop', { offset: '0', 'stop-color': '#0e3a57', 'stop-opacity': '.85' }, sg);
+  svgEl('stop', { offset: '1', 'stop-color': '#0b2e45', 'stop-opacity': '.35' }, sg);
+  const c = W_.coast;
+  svgEl('path', { d: smooth(c) + ` L-90 ${c[c.length - 1][1]} L-90 ${c[0][1]} Z`, fill: 'url(#seaG)' });
+  svgEl('path', { class: 'ln', d: smooth(c.map(([x, y]) => [x - 2.4, y])), stroke: 'rgba(207,226,236,.12)', 'stroke-width': 1, 'stroke-dasharray': '2 8' });
+  svgEl('path', { class: 'ln', d: smooth(c), stroke: 'rgba(207,226,236,.42)', 'stroke-width': 1.4 });
+  // relief: the Judean hills rising east toward Jerusalem, and the low foothills around Beit Shemesh
+  [[17, -3, [4, 7, 10, 13.5, 17, 21, 25.5], .16], [-3.5, 6, [2, 4, 6.5], .11], [6, 9.5, [2.2, 4.8], .11], [-8, -7, [2.4, 5], .10], [-4, -20, [2.6, 5.5], .08], [9, 16, [3, 6, 9.5], .10], [-13, 13, [3, 6.5], .08]]
+    .forEach(([x, y, rs, o], j) => rs.forEach((r, i) => svgEl('path', { class: 'ln', d: blob(x, y, r, j * 2.3 + i * .9), stroke: `rgba(159,178,219,${o})`, 'stroke-width': 1.4 })));
+  // towns (soft areas)
+  [[W_.jlm, 3.4, 2.2], [W_.tlv, 4.2, 3.1]].forEach(([p, r, sd]) => svgEl('path', { d: blob(p[0], p[1], r, sd), fill: 'rgba(159,178,219,.10)', stroke: 'rgba(159,178,219,.22)', 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' }));
+  svgEl('path', { d: bsArea, fill: 'rgba(159,178,219,.13)', stroke: 'rgba(159,178,219,.34)', 'stroke-width': 1.4, 'vector-effect': 'non-scaling-stroke' });
+  // street pattern inside Beit Shemesh, shown as the camera arrives
+  MV.streets = svgEl('g', { 'clip-path': 'url(#bsClip)', opacity: 0 });
+  for (let i = -12; i <= 12; i++) {
+    svgEl('path', { class: 'ln', d: `M${i * .24 - 4} -4 L${i * .24 + 4} 4.6`, stroke: 'rgba(251,248,241,.16)', 'stroke-width': 1 }, MV.streets);
+    svgEl('path', { class: 'ln', d: `M-4 ${i * .3 + 1.5} L4 ${i * .3 - 1.2}`, stroke: 'rgba(251,248,241,.12)', 'stroke-width': 1 }, MV.streets);
+  }
+  // soft lines toward Jerusalem and Tel Aviv (direction only; no distances)
+  // (drawn in screen space each frame, so the draw-on dash and the line width stay exact)
+  MV.roads = W_.roads.map(() => svgEl('path', { fill: 'none', stroke: 'rgba(251,248,241,.5)', 'stroke-width': 3, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 }, $('mapRoads')));
+  MV.glow = svgEl('circle', { cx: W_.pin[0], cy: W_.pin[1], r: 1.3, fill: 'url(#pinGlow)', opacity: 0 });
+  // frame geometry: the regional view fits Tel Aviv to Jerusalem inside the safe area
+  const top = LAND ? 90 : 220 + DY, bot = LAND ? 990 : 1540 + DY;
+  MV.box = LAND ? [150, 1770, 64, 980] : [130, 850, 350 + DY, 1490 + DY];   // label clamp: x0, x1, y0, y1
+  MV.s0 = Math.min((MV.box[1] - MV.box[0] - 40) / 44, (bot - top) / 50);
+  MV.s1 = MV.s0 * 7;
+  const C0 = [.75, -17], O0 = [(MV.box[0] + MV.box[1]) / 2, (top + bot) / 2];
+  MV.p0 = [O0[0] + (W_.pin[0] - C0[0]) * MV.s0, O0[1] + (W_.pin[1] - C0[1]) * MV.s0];
+  MV.p1 = [W / 2, LAND ? 420 : 860 + DY];
+  // labels (HTML, positioned each frame so the text never scales)
+  MV.labs = [
+    { at: W_.jlm, txt: 'ירושלים', cls: 'city', clamp: true },
+    { at: W_.tlv, txt: 'תל אביב', cls: 'city', clamp: true },
+    { at: W_.bs, txt: 'בית שמש', cls: 'city city-bs', bs: true },
+    { at: [-31, -22], txt: 'הים התיכון', cls: 'region' },
+    { at: [-8.5, 9.5], txt: 'שפלת יהודה', cls: 'region' },
+  ];
+  MV.labs.forEach((l) => { l.el = document.createElement('div'); l.el.className = 'mlab ' + l.cls;
+    l.el.innerHTML = (l.cls === 'region' ? '' : '<i></i>') + `<span>${l.txt}</span>`; $('mapLabs').appendChild(l.el); });
+}
+function renderMap(t) {
+  const P = MAP_W.pin, z = ease(lin(t, MAP.zoom[0], MAP.zoom[1]));
+  const s = MV.s0 * Math.pow(MV.s1 / MV.s0, z) * (1 + .025 * lin(t, MAP.zoom[1], MAP.end + .5));
+  const px = mix(MV.p0[0], MV.p1[0], z), py = mix(MV.p0[1], MV.p1[1], z);
+  mapW.setAttribute('transform', `translate(${px - P[0] * s} ${py - P[1] * s}) scale(${s})`);
+  { const go = 60 * mix(1, 1.25, z), gx = (px - P[0] * s * .3) % go, gy = (py - P[1] * s * .3) % go; let g = '';   // parallax grid, slower than the map
+    for (let x = gx - go; x <= W + go; x += go) g += `<path d="M${x.toFixed(1)} 0 V${H}"/>`;
+    for (let y = gy - go; y <= H + go; y += go) g += `<path d="M0 ${y.toFixed(1)} H${W}"/>`;
+    $('mapGrid').innerHTML = g; }
+  const S = (w) => [px + (w[0] - P[0]) * s, py + (w[1] - P[1]) * s];
+  MV.roads.forEach((r, i) => { r.setAttribute('d', smooth(MAP_W.roads[i].map(S)));
+    r.setAttribute('stroke-dashoffset', 1 - ease(lin(t, 8.9 + i * .25, 10.7 + i * .25))); });
+  MV.streets.setAttribute('opacity', lin(z, .45, 1));
+  MV.glow.setAttribute('opacity', eout(lin(t, MAP.pinAt, MAP.pinAt + .9))); MV.glow.setAttribute('r', 80 / s);   // ~80 px at any zoom
+  const [x0, x1, y0, y1] = MV.box;
+  MV.labs.forEach((l) => {
+    let [x, y] = S(l.at), o = lin(t, 9.0, 9.8), off = x < x0 || x > x1 || y < y0 || y > y1;
+    if (l.clamp && off) {   // keep the name on the frame edge, along the line from the pin toward the city
+      const dx = x - px, dy = y - py; let k = 1;
+      if (x < x0) k = Math.min(k, (x0 - px) / dx); if (x > x1) k = Math.min(k, (x1 - px) / dx);
+      if (y < y0) k = Math.min(k, (y0 - py) / dy); if (y > y1) k = Math.min(k, (y1 - py) / dy);
+      x = px + dx * k; y = py + dy * k;
+    } else if (off) o = 0;
+    if (l.cls === 'region') o *= 1 - lin(z, .25, .6);
+    if (l.bs) o *= 1 - lin(t, MAP.pinAt - .4, MAP.pinAt + .1);
+    l.el.style.opacity = o;
+    const dot = l.el.querySelector('i'); if (dot) dot.style.opacity = l.clamp && off ? 0 : 1;
+    l.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, ${l.cls === 'region' ? '-50%' : '-7px'})`;
+  });
+  // NEO pin: lands with a gentle pulse (same pin as marketing/neo-bat-yam-reel/map.js, at film scale)
+  const pa = MAP.pinAt, pp = eout(lin(t, pa, pa + .9)), land = 1 + .35 * (1 - pp);
+  $('pin').style.transform = `translate(${px}px, ${py}px)`;
+  const circ = (el, r) => Object.assign(el.style, { width: 2 * r + 'px', height: 2 * r + 'px', left: -r + 'px', top: -r + 'px' });
+  circ($('pinDot'), 15 * pp * land); circ($('pinHalo'), 23 * pp); $('pinHalo').style.opacity = pp;
+  ['ring1', 'ring2'].forEach((id, k) => {
+    const ph = (t - pa + k * 1.3) % 2.6 / 2.6, el = $(id);
+    el.style.opacity = t > pa ? (1 - ph) * .75 * pp : 0; circ(el, 26 + 76 * eout(ph));
+  });
+  const q = eout(lin(t, pa + .45, pa + 1.3));
+  $('pinLab').style.opacity = q;
+  $('pinLab').style.transform = `translate(${px}px, ${py + 48 + (1 - q) * 22}px) translateX(-50%)`;
+  $('pinBar').style.width = ease(lin(t, pa + .9, pa + 2.0)) * 180 + 'px';
+}
+
+// ---------- developer chapter ----------
+function renderTrust(t) {
+  const lt = t - TRUST.start;
+  const rise = (el, a, d = .9, dy = 24) => { const q = eout(lin(lt, a, a + d)); el.style.opacity = q; el.style.transform = `translateY(${(1 - q) * dy}px)`; };
+  $('trust').style.opacity = 1 - sine(lin(t, TRUST.end - .6, TRUST.end + .1));
+  $('trust').style.transform = `translateY(-50%) scale(${1 + .025 * lin(lt, 0, 9)})`;
+  const cq = eout(lin(lt, CRED_T - .4, CRED_T + .8));
+  $('tcred').style.borderTopColor = `rgba(251,248,241,${(.16 * cq).toFixed(3)})`;
+  CREDITS.forEach((c, i) => rise($('tc' + i), CRED_T + i * .25, 1.2, 14));
+  $('tcred').querySelectorAll('.sep').forEach((el) => { el.style.opacity = eout(lin(lt, CRED_T + .3, CRED_T + 1.3)); });
+  rise($('ts'), .6, 1.0);   // top line since the heading (היזם / ע.ט / rule) was removed
+  ['tw1', 'tw2'].forEach((id, i) => {   // the two big words settle in from a soft blur
+    const a = 5.3 + i * .45, q = eout(lin(lt, a, a + 1.2)), el = $(id);
+    el.style.opacity = q; el.style.filter = `blur(${(1 - q) * 14}px)`;
+    el.style.transform = `translateY(${(1 - q) * 40}px) scale(${mix(.9, 1, q)})`; el.style.letterSpacing = `${(1 - q) * .12}em`;
+  });
+  rise($('tu'), 6.2, 1.0);
+  $('tbar').style.width = ease(lin(lt, 6.5, 7.7)) * 260 + 'px';
+  const g = $('tgrid'); g.style.opacity = .3 * lin(lt, 5.0, 6.0); g.style.setProperty('--fill', (ease(lin(lt, 5.0, 8.6)) * 100) + '%');
+}
+
+// ---------- render ----------
+let laidOut = false;
+window.render = function (t) {
+  if (!laidOut) { layoutCards(); laidOut = true; }
+  const seeks = [];
+  const L = (key) => $('L-' + key);
+  Object.entries(SCENES).forEach(([key, sc], idx) => {
+    const vis = setLayer(L(key), t, sc.start, sc.end, idx === 0);
+    const m = media[key];
+    if (m.vid && vis) {   // show the AI shot's frame for scene-local time; wait until it is decoded
+      const local = Math.max(0, t - (sc.start - FADE / 2));
+      seeks.push(...videoFrame(m, local, sc.end - sc.start + FADE));
+    }
+  });
+
+  // aerial rise: blueprint scans into the dusk render (image stand-in only), drone rises
+  { const m = media.aerial, p = ease(lin(t, 0, 5.4));
+    shot('aerial', t, p);
+    if (m.lines) {
+      const draw = ease(lin(t, 0, 1.1));
+      m.lines.style.clipPath = `inset(${(1 - draw) * 100}% 0 0 0)`;
+      const rise = ease(lin(t, .7, 2.6));
+      const cam = camera(m, mix(m.sc.cam.from.s, m.sc.cam.to.s, p), mix(m.sc.cam.from.fx, m.sc.cam.to.fx, p), mix(m.sc.cam.from.fy, m.sc.cam.to.fy, p));
+      if (cam) {
+        const edgeImg = cam.h * (1 - rise);              // in image px
+        m.el.style.clipPath = `inset(${edgeImg}px 0 0 0)`;
+        m.scan.style.top = (cam.y + edgeImg * cam.k - 2) + 'px';
+        m.scan.style.opacity = rise > 0 && rise < 1 ? 1 : 0;
+      }
+      m.lines.style.opacity = 1 - lin(t, 2.4, 3.2);
+    }
+    cap($('cap-aerial'), t, 2.4, 5.3); }
+
+  // logo
+  { const vis = setLayer($('L-logo'), t, LOGO.start, LOGO.end); const lt = t - LOGO.start;
+    if (vis) {
+      const i = eout(lin(lt, .1, 1.3));
+      $('logo1').style.opacity = i;
+      $('logo1').style.transform = `scale(${mix(.93, 1, i) + .03 * lin(lt, 1.3, 4)})`;
+      $('rule1').style.width = (ease(lin(lt, .9, 2.0)) * 260) + 'px';
+      $('tag1').style.opacity = eout(lin(lt, 1.4, 2.4));
+      $('tag1').style.transform = `translateY(${(1 - eout(lin(lt, 1.4, 2.4))) * 20}px)`;
+    } }
+
+  // location map
+  if (setLayer($('L-map'), t, MAP.start, MAP.end)) renderMap(t);
+
+  // complex
+  shot('complex', t, ease(lin(t, SCENES.complex.start - .5, SCENES.complex.end + .5)));
+  cap($('cap-complex'), t, 15.4, 19.7);
+  // lobby walk
+  shot('lobby', t, ease(lin(t, 19.5, 28.5)));
+  cap($('cap-lobby'), t, 21.0, 27.4);
+  // living: push toward the view
+  shot('living', t, ease(lin(t, 27.5, 40.5)));
+  cap($('cap-living1'), t, 29.0, 33.8);
+  cap($('cap-living2'), t, 34.4, 39.5);
+  // country: lateral dolly
+  shot('country', t, ease(lin(t, 39.5, 48.5)));
+  cap($('cap-country'), t, 41.0, 47.3);
+
+  // apartment types
+  if (setLayer($('types'), t, TYPES.start, TYPES.end)) renderTypes(t);
+
+  // developer chapter
+  if (setLayer($('L-trust'), t, TRUST.start, TRUST.end)) renderTrust(t);
+
+  // end card
+  { const et = t - SCENES.end.start;
+    shot('end', t, sine(lin(t, 82.5, 95)));
+    const i = eout(lin(et, .5, 1.9));
+    $('endTxt').style.opacity = i; $('endTxt').style.transform = `scale(${mix(.95, 1, i)})`;
+    const c = eout(lin(et, 1.8, 2.9));
+    $('cta').style.opacity = c; $('cta').style.transform = `translateY(${(1 - c) * 24}px)`;
+    $('ctaRule').style.width = (ease(lin(et, 2.4, 3.6)) * 240) + 'px';
+    $('legal').style.opacity = eout(lin(et, 2.6, 3.6));
+    $('credits').style.opacity = eout(lin(et, 3.2, 4.3));
+    $('slotPhone').style.opacity = eout(lin(et, 3.0, 4.0)); }
+
+  $('black').style.opacity = sine(lin(t, 94.0, 95));
+  return Promise.all(seeks);
+};
+
+// slots: shown only when filled
+if (LAND) $('cta').innerHTML = $('cta').innerHTML.replace(/<br>/g, ' ');   // one line in the wide frame
+if (LAND) $('ts').innerHTML = $('ts').innerHTML.replace(/<br>/g, ' ');
+{ const area = LAND ? 44000 : 40000;
+  $('tcred').innerHTML = CREDITS.map((c, i) => (i ? '<i class="sep"></i>' : '') +
+    `<div class="c" id="tc${i}" style="opacity:0"><span>${c.label}</span><div class="lg"><img src="${c.img}" alt="${c.alt}" style="height:${Math.round(Math.sqrt(area / c.ar))}px"></div></div>`).join(''); }
+if (SLOTS.phone) { $('slotPhone').textContent = SLOTS.phone; $('slotPhone').classList.add('slot-on'); }
+</script>
+</body>
+</html>

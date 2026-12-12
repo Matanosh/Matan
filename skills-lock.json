@@ -28,6 +28,11 @@
       "sourceType": "github",
       "skillPath": "skills/observe-whatsapp/SKILL.md",
       "computedHash": "6056519fc0f8007d2bc09c90a89153b054e1d0aba85de53d373e98a283d9daef"
+    },
+    "hebrew-document-generator": {
+      "source": "skills-il/localization",
+      "sourceType": "github",
+      "computedHash": "83d58961b4c612cd23f4c60db5c92e39b1d09dcdae5a5302c436f558328701b9"
     }
   }
 }

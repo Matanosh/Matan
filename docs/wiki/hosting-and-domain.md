@@ -9,3 +9,4 @@
 - 2026-12-12: The owner switched the GitHub default branch to `main`.
 
 Related: [open-items](open-items.md).
+- 2026-11-25: Open Graph, Twitter card and canonical tags on all 12 pages now point at https://global.msgp.co.il (set once in tools/social_meta.py). Share previews only show the image once that domain is live.
