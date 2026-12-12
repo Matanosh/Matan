@@ -90,6 +90,15 @@
         ],
         "createdAt": "2026-11-21T21:24:29.702Z",
         "reason": "Claude triage: board-only device frames (.b-frame) deliberately show the nav rail and phone bar flush to the screen edge they attach to; the pslide flag is a false positive (72px+ top padding). Not product UI."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "marketing/neo-film/film.html"
+        ],
+        "createdAt": "2026-11-24T07:40:14.152Z",
+        "reason": "Claude: the glow is the moving construction scan-line in a video frame (a literal light effect in motion), not a UI accent"
       }
     ]
   }
