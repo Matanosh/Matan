@@ -63,6 +63,15 @@
         ],
         "createdAt": "2026-11-25T18:41:34.899Z",
         "reason": "Claude: vertical twin of tour.html render template; shot <img> src and opacity are set per frame by render(t)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "marketing/neo-bat-yam/film.html"
+        ],
+        "createdAt": "2026-11-26T19:53:04.208Z",
+        "reason": "Claude: remaining shadows are neutral black legibility shadows under captions/titles over video footage (video frame compositor, not a UI)"
       }
     ]
   }

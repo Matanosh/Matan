@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>NEO Bat Yam film</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* Rendered frame by frame by render.js: every value comes from render(t); nothing animates on its own. */
+  :root { --blue: #1b91df; --blue2: #0d5f99; --coral: #ff5a5a; --ink: #ffffff; --deep: #06223a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: Heebo, sans-serif; color: var(--ink); }
+  #shots { position: absolute; inset: 0; z-index: 0; }
+  .shot { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+  .shot img { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; will-change: transform; }
+  .fx { position: absolute; inset: 0; pointer-events: none; }
+  #grade { background: linear-gradient(180deg, rgba(4, 22, 40, 0.55) 0%, rgba(4, 22, 40, 0) 22%, rgba(4, 22, 40, 0) 58%, rgba(4, 22, 40, 0.78) 100%); }
+  #vignette { background: radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%); }
+  #leak { mix-blend-mode: screen; }
+  #flash { background: #fff; mix-blend-mode: overlay; }
+  canvas#grain { position: absolute; inset: 0; opacity: 0.07; mix-blend-mode: overlay; }
+  /* brand bug */
+  #bug { position: absolute; top: 96px; right: 70px; width: 210px; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.35)); }
+  #bug img { width: 100%; display: block; }
+  #ai { position: absolute; top: 112px; left: 70px; font-size: 22px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.75); background: rgba(0, 0, 0, 0.28); padding: 6px 14px; border-radius: 30px; }
+  /* typography */
+  .layer { position: absolute; left: 0; right: 0; text-align: center; will-change: transform, opacity; opacity: 0; }
+  .kick { font-size: 30px; font-weight: 700; letter-spacing: 0.32em; color: var(--coral); direction: ltr; }
+  .h1 { font-size: 118px; font-weight: 800; line-height: 1; letter-spacing: -0.01em; text-shadow: 0 8px 40px rgba(0, 0, 0, 0.45); }
+  .h2 { font-size: 64px; font-weight: 700; line-height: 1.12; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.5); }
+  .h3 { font-size: 44px; font-weight: 400; line-height: 1.25; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55); }
+  .c { color: var(--coral); }
+  .b { color: #6cc4ff; }
+  .chip { display: inline-flex; align-items: center; gap: 18px; padding: 20px 36px; border-radius: 80px; background: rgba(255, 255, 255, 0.94); color: var(--deep); font-size: 44px; font-weight: 700; box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6); }
+  .chip i { width: 22px; height: 22px; border-radius: 50%; background: var(--coral); border: 5px solid #fff; outline: 3px solid var(--coral); }
+  .chip.dark { background: rgba(6, 34, 58, 0.82); color: #fff; backdrop-filter: blur(8px); }
+  /* big numbers */
+  .num { font-size: 300px; font-weight: 900; line-height: 0.9; letter-spacing: -0.04em; text-shadow: 0 20px 80px rgba(0, 0, 0, 0.5); }
+  .numlbl { font-size: 54px; font-weight: 700; margin-top: 6px; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6); }
+  .stat { position: absolute; width: 540px; text-align: center; opacity: 0; }
+  /* distance graphic */
+  #dist { top: 560px; height: 760px; }
+  #dist svg { width: 1080px; height: 760px; overflow: visible; }
+  /* lower third */
+  #lt { position: absolute; right: 70px; bottom: 470px; text-align: right; opacity: 0; }
+  #lt .bar { height: 8px; width: 120px; background: var(--coral); border-radius: 8px; margin-bottom: 18px; margin-right: 0; margin-left: auto; transform-origin: right; }
+  #lt .n { font-size: 66px; font-weight: 800; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+  #lt .r { font-size: 36px; font-weight: 400; opacity: 0.9; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+  /* rooms */
+  .rooms { display: flex; justify-content: center; gap: 34px; direction: rtl; }
+  .room { width: 210px; height: 210px; border-radius: 36px; background: rgba(255, 255, 255, 0.95); color: var(--deep); display: grid; place-items: center; font-size: 130px; font-weight: 900; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7); opacity: 0; }
+  .room:nth-child(2) { background: var(--blue); color: #fff; }
+  .room:nth-child(3) { background: var(--coral); color: #fff; }
+  /* captions */
+  #cap { position: absolute; left: 70px; right: 70px; bottom: 250px; text-align: center; font-size: 52px; font-weight: 700; line-height: 1.25; }
+  #cap span { display: inline-block; margin: 0 7px; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 6px 26px rgba(0, 0, 0, 0.7); transition: none; }
+  #cap span.on { color: #ffd166; }
+  /* end card */
+  #end { position: absolute; inset: 0; opacity: 0; background: radial-gradient(90% 60% at 50% 38%, #ffffff 0%, #eef6fd 60%, #d9ebf8 100%); }
+  #endlogo { position: absolute; left: 140px; width: 800px; top: 520px; }
+  #endlogo img { width: 100%; display: block; }
+  #endline { position: absolute; left: 0; right: 0; top: 1080px; text-align: center; color: var(--deep); font-size: 58px; font-weight: 800; }
+  #endaddr { position: absolute; left: 0; right: 0; top: 1170px; text-align: center; color: var(--blue2); font-size: 40px; font-weight: 500; }
+  #endcta { position: absolute; left: 50%; top: 1290px; transform: translateX(-50%); padding: 30px 74px; border-radius: 90px; background: var(--coral); color: #fff; font-size: 48px; font-weight: 800; white-space: nowrap; box-shadow: 0 24px 50px -24px rgba(6, 34, 58, 0.55); }
+  #endfine { position: absolute; left: 60px; right: 60px; bottom: 90px; text-align: center; color: rgba(6, 34, 58, 0.75); font-size: 26px; line-height: 1.5; }
+  #wave { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 520px; }
+  /* landscape (?land=1): 16:9 frame; #ov keeps the 1920-high design space, scaled by 1080/1920 */
+  #ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  html.land, html.land body { width: 1920px; height: 1080px; }
+  html.land #ov { width: 3414px; transform: scale(0.5625); transform-origin: 0 0; }
+  html.land .h1 { font-size: 180px; } html.land .h2 { font-size: 104px; } html.land .h3 { font-size: 74px; }
+  html.land .num { font-size: 440px; } html.land .numlbl { font-size: 84px; } html.land .chip { font-size: 68px; padding: 28px 52px; }
+  html.land #st1 { right: 1000px; } html.land #st2 { left: 1000px; } html.land .stat { width: 700px; }
+  html.land #dist svg { width: 1800px; height: 1267px; } html.land #dist { top: 420px; }
+  html.land .room { width: 300px; height: 300px; font-size: 190px; }
+  html.land #cap { font-size: 88px; bottom: 150px; left: 400px; right: 400px; }
+  html.land #bug { width: 360px; top: 80px; right: 110px; } html.land #ai { font-size: 40px; top: 110px; left: 110px; }
+  html.land #lt { right: 200px; bottom: 560px; } html.land #lt .n { font-size: 110px; } html.land #lt .r { font-size: 64px; }
+  html.land #endlogo { left: 1107px; width: 1200px; top: 330px; }
+  html.land #endline { top: 1080px; font-size: 96px; } html.land #endaddr { top: 1220px; font-size: 64px; }
+  html.land #endcta { top: 1380px; font-size: 76px; padding: 40px 110px; } html.land #endfine { font-size: 40px; }
+  html.land #intro img { width: 1300px !important; } html.land #intro { top: 440px !important; } html.land #introsub { top: 1430px !important; }
+  html.land #close img { width: 640px !important; } html.land #close { top: 1300px !important; }
+</style>
+</head>
+<body>
+<script>const LAND = /[?&]land=1/.test(location.search); if (LAND) document.documentElement.classList.add("land");</script>
+<div id="shots"></div>
+<div class="fx" id="grade"></div>
+<div class="fx" id="vignette"></div>
+<div id="ov">
+
+<!-- intro -->
+<div class="layer" id="intro" style="top:620px"><img src="src/neo-logo-white.png" style="width:760px; filter: drop-shadow(0 10px 40px rgba(0,0,0,0.45))"></div>
+<div class="layer h3" id="introsub" style="top:1150px">שני מגדלים · עשרים וחמש קומות · מול הים</div>
+
+<div class="layer" id="lt" style="left:auto"><div class="bar" id="ltbar"></div><div class="n">נֵאוֹ בַּת יָם</div><div class="r">חנה סנש פינת בלפור</div></div>
+<div id="texts"></div>
+
+<div class="layer" id="dist">
+  <svg viewBox="0 0 1080 760">
+    <defs>
+      <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ff5a5a"/><stop offset="1" stop-color="#1b91df"/></linearGradient>
+    </defs>
+    <path id="dline" d="M 820 380 L 260 380" stroke="url(#lg)" stroke-width="10" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="0.02 0.03"/>
+    <path id="dsolid" d="M 820 380 L 260 380" stroke="url(#lg)" stroke-width="10" stroke-linecap="round" fill="none" pathLength="1"/>
+    <g id="pinA" transform="translate(820 380)">
+      <circle id="ringA" r="40" fill="none" stroke="#ff5a5a" stroke-width="6"/>
+      <circle r="62" fill="#fff"/>
+      <path d="M0 -30 C 17 -30 28 -18 28 -3 C 28 14 0 36 0 36 C 0 36 -28 14 -28 -3 C -28 -18 -17 -30 0 -30 Z" fill="#ff5a5a"/>
+      <circle cy="-4" r="10" fill="#fff"/>
+    </g>
+    <g id="pinB" transform="translate(260 380)">
+      <circle r="62" fill="#1b91df"/>
+      <g fill="#fff" transform="translate(-26 -32)">
+        <rect x="4" y="0" width="44" height="50" rx="12"/>
+        <rect x="11" y="9" width="30" height="16" rx="4" fill="#1b91df"/>
+        <circle cx="15" cy="37" r="5" fill="#1b91df"/><circle cx="37" cy="37" r="5" fill="#1b91df"/>
+        <path d="M10 52 L2 64 M42 52 L50 64" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </g>
+    <text id="dnum" x="540" y="300" text-anchor="middle" font-family="Heebo" font-weight="900" font-size="170" fill="#fff" style="direction:ltr">120</text>
+    <text id="dunit" x="540" y="350" text-anchor="middle" font-family="Heebo" font-weight="700" font-size="44" fill="#ffd166">מטר בלבד</text>
+    <text id="dA" x="820" y="510" text-anchor="middle" font-family="Heebo" font-weight="700" font-size="40" fill="#fff">נֵאוֹ בַּת יָם</text>
+    <text id="dB" x="260" y="510" text-anchor="middle" font-family="Heebo" font-weight="700" font-size="40" fill="#fff">תחנת רוטשילד</text>
+    <text id="dB2" x="260" y="560" text-anchor="middle" font-family="Heebo" font-weight="400" font-size="34" fill="#cfe9ff">הרכבת הקלה</text>
+  </svg>
+</div>
+
+<div class="stat" id="st1" style="top:380px; right:0"><div class="num"><span id="n1">0</span></div><div class="numlbl">מגדלים</div></div>
+<div class="stat" id="st2" style="top:380px; left:0"><div class="num"><span id="n2">0</span></div><div class="numlbl">קומות</div></div>
+<div class="layer" id="four" style="top:330px"><div class="num">4</div><div class="numlbl">דירות בלבד בכל קומה</div></div>
+<div class="layer" id="rooms" style="top:330px"><div class="rooms"><div class="room" id="r3">3</div><div class="room" id="r4">4</div><div class="room" id="r5">5</div></div><div class="numlbl" id="roomsl" style="margin-top:26px; opacity:0">חדרים</div></div>
+<div class="layer h1" id="v2" style="top:700px">וזה הנוף<br><span style="color:#ffd166">שלכם</span></div>
+<div class="layer" id="close" style="top:1190px"><img src="src/neo-logo-white.png" style="width:420px; filter: drop-shadow(0 6px 24px rgba(0,0,0,0.5))"></div>
+
+<div class="fx" id="leak"></div>
+<div class="fx" id="flash" style="opacity:0"></div>
+<div id="cap"></div>
+<div id="bug"><img src="src/neo-logo-white.png"></div>
+<div id="ai">נוצר בעזרת AI</div>
+
+<div id="end">
+  <svg id="wave" viewBox="0 0 1080 520" preserveAspectRatio="none"><path id="wpath" fill="#1b91df" opacity="0.12"/><path id="wpath2" fill="#1b91df" opacity="0.18"/></svg>
+  <div id="endlogo"><img src="src/neo-logo.png"></div>
+  <div id="endline">2 מגדלים · 25 קומות · נוף לים</div>
+  <div id="endaddr">חנה סנש פינת בלפור, בת ים</div>
+  <div id="endcta">השאירו פרטים עכשיו</div>
+  <div id="endfine">ההדמיות להמחשה בלבד · הסרטון נוצר בעזרת AI</div>
+</div>
+</div>
+<canvas id="grain" width="540" height="960"></canvas>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const env = (t, a, b, d = 0.35) => Math.min(ease(span(t, a, a + d)), 1 - ease(span(t, b - d, b)));
+const rise = (t, a, d = 0.45) => (1 - ease(span(t, a, a + d)));
+const show = (el, t, a, b, dy = 50, blur = true) => {
+  if (typeof el === 'string') el = $(el);
+  const o = env(t, a, b), k = rise(t, a), out = ease(span(t, b - 0.35, b));
+  el.style.opacity = o.toFixed(3);
+  el.style.transform = `translateY(${(k * dy - out * 30).toFixed(1)}px) scale(${(1 + k * 0.06).toFixed(3)})`;
+  el.style.filter = blur && o < 0.999 ? `blur(${((k + out) * 14).toFixed(1)}px)` : '';
+};
+
+const M = window.MEDIA || {}; // frame counts of the generated clips, written by render.js
+// The edit below is timed on the original 2:33 clock. TIMELINE.warp maps that clock to the
+// narration actually used; render(t) takes film time and converts it back before laying out.
+const TL = window.TIMELINE || { total: 153, warp: [[0, 0], [153, 153]], segments: [] };
+const SEG = Object.fromEntries(TL.segments.map((s) => [s.id, s]));
+const unwarp = (tn) => { const w = TL.warp; for (let i = 1; i < w.length; i++) if (tn <= w[i][1] || i === w.length - 1) { const [o0, n0] = w[i - 1], [o1, n1] = w[i]; return o0 + (o1 - o0) * clamp((tn - n0) / ((n1 - n0) || 1)); } return tn; };
+let TN = 0, TOLD = 0; // current film time, and the same moment on the original clock
+const PT = (id) => (SEG[id] ? TN - SEG[id].start + SEG[id].clip_start : 0); // time inside the presenter clip
+const FPS = 30;
+
+/* ---------- shots (film clock, seconds) ----------
+   img: a still moved by a camera path [scale, x, y] from -> to (x, y in px on the 1080x1920 frame)
+   seq: frames of a generated clip; `at` maps film time to clip time. Without the clip, the still is used. */
+const PRES = LAND ? 'src/presenter2-169.jpg' : 'src/presenter2-916.jpg';
+const FW = LAND ? 1920 : 1080, FH = LAND ? 1080 : 1920, FDIR = LAND ? 'frames-land' : 'frames';
+const SHOTS = [
+  { id: 'intro', a: 0.0, b: 6.15, still: 'src/aerial-sea.jpg', cam: [[1.25, -40, -80], [1.05, -40, 40]] },
+  { id: 'p1a', a: 6.0, b: 12.15, seq: 'presenter', at: () => PT('v1'), still: PRES, cam: [[1.0, 0, 0], [1.03, 0, 10]] },
+  { id: 'p1b', a: 12.1, b: 17.4, seq: 'presenter', at: () => PT('v1'), still: PRES, cam: [[1.16, 0, 90], [1.19, 0, 95]] },
+  { id: 'drone', a: 17.3, b: 23.0, seq: 'drone', at: (t) => t - 17.3, still: 'src/k-aerial.jpg', cam: [[1.0, 0, 0], [1.18, 0, 60]] },
+  { id: 'tlv', a: 22.9, b: 29.35, still: 'src/aerial-tlv.jpg', cam: [[1.05, 380, 0], [1.2, 160, -20]] },
+  { id: 'tlv2', a: 29.3, b: 36.9, still: 'src/aerial-tlv.jpg', cam: [[1.6, -120, 120], [1.75, -180, 150]] },
+  { id: 'towers', a: 36.8, b: 43.0, still: 'src/aerial-sea.jpg', cam: [[1.0, -60, 0], [1.14, -120, 70]] },
+  { id: 'tdetail', a: 42.9, b: 50.6, still: 'src/k-aerial.jpg', cam: [[2.0, 120, 120], [2.2, 120, 420]] },
+  { id: 'lobby', a: 50.5, b: 57.4, seq: 'lobby', at: (t) => t - 50.5, still: 'src/k-lobby.jpg', cam: [[1.0, 0, 0], [1.2, 30, 0]] },
+  { id: 'ldetail', a: 57.3, b: 60.15, still: 'src/lobby.jpg', cam: [[2.1, -170, 260], [2.3, -230, 260]] },
+  { id: 'lwide', a: 60.1, b: 63.95, still: 'src/lobby.jpg', cam: [[1.05, 420, 0], [1.1, -300, 0]] },
+  { id: 'wall', a: 63.9, b: 68.1, still: 'src/elevators.jpg', cam: [[1.25, 520, 40], [1.35, 380, 40]] },
+  { id: 'elev', a: 68.0, b: 72.0, still: 'src/elevators.jpg', cam: [[1.1, -320, 0], [1.28, -380, 0]] },
+  { id: 'corr', a: 71.9, b: 79.0, still: 'src/corridor.jpg', cam: [[1.0, 0, 0], [1.3, -20, -40]] },
+  { id: 'cdetail', a: 78.9, b: 85.3, still: 'src/corridor.jpg', cam: [[1.9, 420, 200], [2.05, 300, 200]] },
+  { id: 'p2', a: 85.2, b: 88.6, seq: 'presenter', at: () => PT('v6'), still: PRES, cam: [[1.1, 0, 50], [1.14, 0, 60]] },
+  { id: 'apt2', a: 88.5, b: 94.4, still: 'src/apt-living2.jpg', cam: [[1.05, 520, 0], [1.1, 120, 0]] },
+  { id: 'apt3', a: 94.3, b: 98.2, still: 'src/apt-living3.jpg', cam: [[1.05, -200, 0], [1.1, 220, 0]] },
+  { id: 'hqlamp', a: 98.1, b: 103.1, still: 'src/apt-living-hq.jpg', cam: [[2.4, -480, 560], [2.55, -480, 620]] },
+  { id: 'hq', a: 103.0, b: 109.8, still: 'src/apt-living-hq.jpg', cam: [[1.0, -560, 0], [1.06, 380, 0]] },
+  { id: 'hqpan', a: 109.7, b: 114.0, still: 'src/apt-living-hq.jpg', cam: [[1.6, 1500, 150], [1.6, -420, 150]] },
+  { id: 'kitchen', a: 113.9, b: 117.5, still: 'src/apt-living2.jpg', cam: [[1.35, 1050, 60], [1.42, 880, 60]] },
+  { id: 'dining', a: 117.4, b: 122.6, still: 'src/apt-living3.jpg', cam: [[1.3, 1050, 80], [1.4, 860, 80]] },
+  { id: 'balc', a: 122.5, b: 130.5, seq: 'balcony', at: (t) => (t - 122.5) * (LAND ? 1.2 : 1), still: 'src/k-balcony.jpg', cam: [[1.0, 0, 0], [1.35, 40, 0]] },
+  { id: 'sea', a: 130.4, b: 134.1, still: 'src/apt-living-hq.jpg', cam: [[2.6, 2050, -230], [2.9, 2050, -300]] },
+  { id: 'p3a', a: 134.0, b: 138.05, seq: 'presenter', at: () => PT('v10'), still: PRES, cam: [[1.0, 0, 0], [1.03, 0, 10]] },
+  { id: 'p3b', a: 138.0, b: 144.6, seq: 'presenter', at: () => PT('v10'), still: PRES, cam: [[1.15, 0, 90], [1.2, 0, 100]] },
+];
+// transition for the incoming shot; a cut within the same camera setup has none
+const XF = { p1a: 'zoom', drone: 'zoom', tlv: 'whip', tlv2: 'zoom', towers: 'whip', tdetail: 'zoom', lobby: 'zoom', ldetail: 'zoom', lwide: 'whip', wall: 'whip', elev: 'whip',
+  corr: 'zoom', cdetail: 'zoom', p2: 'zoom', apt2: 'zoom', apt3: 'whip', hqlamp: 'zoom', hq: 'zoom', hqpan: 'whip', kitchen: 'whip', dining: 'whip', balc: 'zoom', sea: 'zoom', p3a: 'zoom' };
+const CUTS = SHOTS.slice(1).filter((s) => XF[s.id]).map((s) => s.a);
+window.CUTS = CUTS;
+
+/* ---------- words on screen: [html, class, top, start, end] ---------- */
+const TEXTS = [
+  ['<span class="chip"><i></i>חנה סנש פינת בלפור</span>', '', 330, 19.5, 23.0],
+  ['צפון־מערב בת ים', 'h3', 460, 21.2, 23.0],
+  ['<span class="chip dark">צמוד לגבול <b style="color:#6cc4ff">תל אביב־יפו</b></span>', '', 330, 23.0, 25.4],
+  ['ממש <span class="c">מעבר לפינה</span>', 'h2', 1270, 33.4, 36.7],
+  ['קווים רכים · מרפסות מעוגלות', 'h3', 330, 43.1, 47.9],
+  ['נוף <span class="b">מרהיב</span> לים', 'h2', 330, 47.9, 50.4],
+  ['בואו נִכָּנֵס', 'h1', 330, 51.4, 53.4],
+  ['מרגישים את <span class="c">ההבדל</span>', 'h2', 330, 53.5, 55.3],
+  ['תכנון אדריכלי <span class="c">מעוצב</span>', 'h2', 330, 55.35, 59.9],
+  ['ירידה לפרטים הקטנים ביותר', 'h3', 420, 57.6, 59.9],
+  ['עץ חם', 'h2', 330, 60.1, 63.8],
+  ['אור רך', 'h2', 410, 61.1, 63.8],
+  ['קירות מעוגלים', 'h2', 490, 62.2, 63.8],
+  ['כל פרט <span class="c">נבחר בקפידה</span>', 'h2', 330, 64.0, 67.9],
+  ['המעליות לוקחות אתכם לקומה', 'h3', 330, 68.9, 71.8],
+  ['פחות שכנים', 'h2', 330, 79.0, 85.0],
+  ['יותר פרטיות', 'h2', 410, 80.9, 85.0],
+  ['תחושה אמיתית של <span class="c">בית</span>', 'h2', 490, 82.4, 85.0],
+  ['תמהיל דירות מגוון', 'h3', 330, 88.9, 90.9],
+  ['מיני פנטהאוזים', 'h2', 330, 94.5, 98.0],
+  ['<span class="c">פנטהאוזים</span>', 'h1', 430, 96.1, 98.0],
+  ['מפרט טכני<br><span class="b">גבוה ביותר</span>', 'h2', 330, 99.1, 102.9],
+  ['חלונות גדולים', 'h2', 330, 104.9, 109.6],
+  ['הרבה אור טבעי', 'h2', 410, 106.4, 109.6],
+  ['מצד אחד <span class="b">הים</span>', 'h2', 330, 109.8, 113.8],
+  ['מצד שני <span class="c">קו הרקיע של תל אביב</span>', 'h3', 420, 111.0, 113.8],
+  ['מטבח פתוח', 'h2', 330, 114.0, 117.3],
+  ['חללים נדיבים', 'h2', 330, 116.7, 122.3],
+  ['בסיס מושלם <span class="c">לבית שלכם</span>', 'h3', 420, 117.9, 122.3],
+  ['פותחים את הוויטרינה', 'h2', 330, 125.3, 128.5],
+  ['כל בוקר.', 'h2', 1230, 130.4, 133.9],
+];
+const host = $('texts');
+// landscape: lines placed low in the portrait frame move further down, clear of the centre graphics
+const TEL = TEXTS.map(([html, cls, top]) => { const d = document.createElement('div'); d.className = 'layer ' + cls; d.style.top = (LAND ? (top >= 1200 ? top + 220 : 330 + (top - 330) * 1.45) : top) + 'px'; d.innerHTML = html; host.appendChild(d); return d; });
+
+const shotsEl = $('shots');
+for (const s of SHOTS) {
+  const d = document.createElement('div'); d.className = 'shot';
+  const img = document.createElement('img'); d.appendChild(img); shotsEl.appendChild(d);
+  s.el = d; s.img = img; s.hasSeq = !!(s.seq && M[s.seq]); img.src = s.still;
+  if (s.hasSeq) s.cam = s.seq === 'presenter' ? s.cam : [[1, 0, 0], [1.04, 0, 0]];
+}
+function place(s, k, extra) {
+  const img = s.img, W = img.naturalWidth || FW, H = img.naturalHeight || FH;
+  const base = Math.max(FW / W, FH / H);
+  const [s0, x0, y0] = s.cam[0], [s1, x1, y1] = s.cam[1], e = easeIO(k) * 0.35 + k * 0.65;
+  const sc = base * lerp(s0, s1, e) * (extra.scale || 1);
+  // keep the frame covered: clamp the offset to what the scaled image allows
+  const mx = Math.max(0, (W * sc - FW) / 2), my = Math.max(0, (H * sc - FH) / 2);
+  const x = clamp(lerp(x0, x1, e), -mx, mx) + (extra.x || 0), y = clamp(lerp(y0, y1, e), -my, my);
+  img.style.width = W + 'px'; img.style.height = H + 'px';
+  img.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+}
+
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const g = $('grain').getContext('2d'), gi = g.createImageData(540, 960);
+function grain(f) { seed = 11 + (f % 24) * 977; for (let i = 0; i < gi.data.length; i += 4) { const v = rnd() * 255; gi.data[i] = gi.data[i + 1] = gi.data[i + 2] = v; gi.data[i + 3] = 255; } g.putImageData(gi, 0, 0); }
+
+// captions from the voiceover word timings, in short lines
+const WORDS = window.WORDS || [];
+const LINES = [];
+{ let cur = []; for (const w of WORDS) { cur.push(w); if (/[.,]$/.test(w.text) || cur.length >= 4) { LINES.push(cur); cur = []; } } if (cur.length) LINES.push(cur); }
+const cap = $('cap');
+function captions(t) {
+  const i = LINES.findIndex((l, j) => t >= l[0].start - 0.08 && t < (LINES[j + 1] ? Math.min(LINES[j + 1][0].start - 0.08, l[l.length - 1].end + 0.6) : l[l.length - 1].end + 0.6));
+  if (i < 0 || TOLD > 144.3) { cap.innerHTML = ''; return; }
+  const line = LINES[i];
+  cap.innerHTML = line.map((w) => `<span class="${t >= w.start - 0.03 ? 'on' : ''}">${w.text.replace(/[.,]$/, '')}</span>`).join('');
+  const k = ease(span(t, line[0].start - 0.08, line[0].start + 0.16));
+  cap.style.opacity = k.toFixed(3); cap.style.transform = `translateY(${((1 - k) * 18).toFixed(1)}px)`;
+}
+
+const leak = $('leak');
+window.TOTAL = TL.total;
+window.render = (tn) => {
+  TN = tn; const t = TOLD = unwarp(tn);
+  const f = Math.round(tn * FPS);
+  SHOTS.forEach((s, n) => {
+    if (!(t >= s.a && t < s.b)) { s.el.style.opacity = 0; return; }
+    const k = span(t, s.a, s.b), xin = XF[s.id], tin = span(t, s.a, s.a + 0.45);
+    const extra = {}; let op = 1, blur = 0;
+    if (xin && tin < 1) {
+      op = ease(tin);
+      if (xin === 'zoom') { extra.scale = 1 + (1 - ease(tin)) * 0.25; blur = (1 - ease(tin)) * 18; }
+      if (xin === 'whip') { extra.x = (1 - easeIO(tin)) * -520; blur = (1 - ease(tin)) * 26; }
+    } else if (!xin && n > 0) op = 1;
+    const next = SHOTS[n + 1];
+    if (next && t > next.a && XF[next.id]) { const to = span(t, next.a, s.b); extra.scale = (extra.scale || 1) * (1 + ease(to) * 0.18); blur = Math.max(blur, ease(to) * 14); }
+    if (s.hasSeq) {
+      const idx = clamp(Math.floor(s.at(t) * FPS), 0, M[s.seq] - 1);
+      const src = `${FDIR}/${s.seq}/${String(idx + 1).padStart(4, '0')}.jpg`;
+      if (s.img.getAttribute('src') !== src) s.img.src = src;
+    }
+    place(s, k, extra);
+    s.el.style.opacity = op.toFixed(3);
+    s.el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : '';
+    s.el.style.zIndex = n;
+  });
+  let lk = 0, fl = 0;
+  for (const c of CUTS) { const d = t - c; if (d > -0.25 && d < 0.6) lk = Math.max(lk, Math.sin(clamp((d + 0.25) / 0.85) * Math.PI)); if (d > -0.05 && d < 0.25) fl = Math.max(fl, 1 - d / 0.25); }
+  leak.style.background = `radial-gradient(60% 45% at ${(30 + 40 * Math.sin(t * 0.7)).toFixed(1)}% ${(35 + 20 * Math.cos(t * 0.5)).toFixed(1)}%, rgba(255,90,90,${(0.55 * lk).toFixed(3)}), transparent 70%), radial-gradient(55% 40% at 80% 70%, rgba(27,145,223,${(0.5 * lk).toFixed(3)}), transparent 70%)`;
+  $('flash').style.opacity = (0.35 * fl).toFixed(3);
+
+  // intro: fade up from black, logo resolves out of blur, subtitle follows
+  $('shots').style.opacity = ease(span(t, 0, 1.2)).toFixed(3);
+  const il = $('intro'), io = env(t, 0.8, 5.9, 0.6); il.style.opacity = io.toFixed(3);
+  il.style.transform = `scale(${(0.9 + 0.1 * ease(span(t, 0.8, 2.6)) + 0.03 * span(t, 2.6, 5.9)).toFixed(3)})`;
+  il.style.filter = `blur(${(rise(t, 0.8, 1.2) * 24).toFixed(1)}px)`;
+  il.style.letterSpacing = '0';
+  show('introsub', t, 2.4, 5.8, 40);
+
+  $('lt').style.opacity = env(t, 7.0, 11.9).toFixed(3);
+  $('lt').style.transform = `translateX(${(rise(t, 7.0, 0.6) * 60).toFixed(1)}px)`;
+  $('ltbar').style.transform = `scaleX(${ease(span(t, 7.0, 7.7)).toFixed(3)})`;
+
+  TEXTS.forEach(([, cls, , a, b], i) => show(TEL[i], t, a, b, cls === 'h1' ? 70 : 50));
+
+  // 120 m to the light rail (25.4-36.7)
+  const dist = $('dist'); dist.style.opacity = env(t, 25.4, 36.7, 0.4).toFixed(3); dist.style.transform = `translateY(${(rise(t, 25.4, 0.5) * 60).toFixed(1)}px)`;
+  const draw = easeIO(span(t, 27.5, 29.4));
+  $('dsolid').style.strokeDasharray = `${draw} 1`; $('dline').style.opacity = (1 - draw).toFixed(3);
+  $('dnum').textContent = Math.round(120 * ease(span(t, 27.5, 28.9)));
+  $('dnum').style.opacity = ease(span(t, 27.4, 27.7)).toFixed(3); $('dunit').style.opacity = ease(span(t, 28.5, 28.9)).toFixed(3);
+  $('pinA').setAttribute('transform', `translate(820 380) scale(${back(span(t, 25.5, 26.0)).toFixed(3)})`);
+  $('pinB').setAttribute('transform', `translate(260 380) scale(${back(span(t, 29.4, 29.9)).toFixed(3)})`);
+  const rp = (t * 0.9) % 1; $('ringA').setAttribute('r', (62 + rp * 50).toFixed(1)); $('ringA').style.opacity = (1 - rp).toFixed(3);
+  $('dA').style.opacity = ease(span(t, 25.7, 26.1)).toFixed(3);
+  $('dB').style.opacity = $('dB2').style.opacity = ease(span(t, 29.5, 29.9)).toFixed(3);
+
+  // 2 towers, 25 floors (38.4-42.8)
+  for (const [id, a, n, nid] of [['st1', 38.4, 2, 'n1'], ['st2', 39.7, 25, 'n2']]) {
+    $(id).style.opacity = env(t, a, 42.8, 0.35).toFixed(3);
+    $(id).style.transform = `translateY(${(rise(t, a, 0.5) * 80).toFixed(1)}px) scale(${(0.9 + 0.1 * back(span(t, a, a + 0.5))).toFixed(3)})`;
+    $(nid).textContent = Math.round(n * ease(span(t, a, a + 0.9)));
+  }
+  show('four', t, 76.3, 78.8, 80);
+
+  // 3 / 4 / 5 rooms (90.9-94.2)
+  $('rooms').style.opacity = env(t, 90.8, 94.2).toFixed(3); $('rooms').style.transform = 'none';
+  for (const [id, a] of [['r3', 91.4], ['r4', 92.1], ['r5', 92.5]]) { const k = back(span(t, a, a + 0.45)); $(id).style.opacity = ease(span(t, a, a + 0.2)).toFixed(3); $(id).style.transform = `scale(${k.toFixed(3)}) rotate(${((1 - ease(span(t, a, a + 0.45))) * -12).toFixed(1)}deg)`; }
+  $('roomsl').style.opacity = ease(span(t, 93.4, 93.8)).toFixed(3);
+
+  // the view (128.6-130.4)
+  const v2 = $('v2'), vo = env(t, 128.6, 130.35, 0.5); v2.style.opacity = vo.toFixed(3);
+  v2.style.letterSpacing = `${(rise(t, 128.6, 1.2) * 0.25).toFixed(3)}em`;
+  v2.style.filter = `blur(${(rise(t, 128.6, 0.8) * 20).toFixed(1)}px)`;
+
+  show('close', t, 142.6, 144.55, 40);
+
+  const endk = ease(span(t, 144.4, 145.1));
+  $('bug').style.opacity = (env(t, 6.4, 144.6, 0.5) * (1 - env(t, 134.1, 144.6))).toFixed(3);
+  $('ai').style.opacity = (ease(span(t, 0.5, 1.2)) * (1 - endk)).toFixed(3);
+  const end = $('end'); end.style.opacity = endk.toFixed(3);
+  const lg = $('endlogo'); lg.style.opacity = ease(span(t, 144.8, 145.6)).toFixed(3);
+  lg.style.transform = `scale(${(0.86 + 0.14 * back(span(t, 144.8, 145.7))).toFixed(3)})`;
+  lg.style.filter = `blur(${(rise(t, 144.8, 0.7) * 16).toFixed(1)}px)`;
+  for (const [id, a] of [['endline', 145.7], ['endaddr', 146.0], ['endcta', 146.4], ['endfine', 146.8]]) {
+    const el = $(id); el.style.opacity = ease(span(t, a, a + 0.5)).toFixed(3);
+    el.style.transform = (id === 'endcta' ? 'translateX(-50%) ' : '') + `translateY(${(rise(t, a, 0.5) * 40).toFixed(1)}px)` + (id === 'endcta' ? ` scale(${(1 + 0.03 * Math.sin(Math.max(0, t - 147) * 5)).toFixed(3)})` : '');
+  }
+  const wv = (ph, amp, base) => { let d = `M0 ${base}`; for (let x = 0; x <= 1080; x += 30) d += ` L${x} ${(base + Math.sin(x / 140 + t * 1.4 + ph) * amp).toFixed(1)}`; return d + ' L1080 520 L0 520 Z'; };
+  $('wpath').setAttribute('d', wv(0, 22, 300)); $('wpath2').setAttribute('d', wv(2, 18, 380));
+  // fade to white at the very end
+  end.style.filter = '';
+  captions(TN);
+  grain(f);
+};
+</script>
+</body>
+</html>
