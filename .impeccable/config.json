@@ -72,6 +72,15 @@
         ],
         "createdAt": "2026-11-26T19:53:04.208Z",
         "reason": "Claude: remaining shadows are neutral black legibility shadows under captions/titles over video footage (video frame compositor, not a UI)"
+      },
+      {
+        "rule": "radial-spotlight-glow",
+        "value": "*",
+        "files": [
+          "marketing/greetings/hanukkah.html"
+        ],
+        "createdAt": "2026-11-23T18:22:05.755Z",
+        "reason": "Claude: warm glow behind the lit menorah represents candlelight, the subject of a Hanukkah greeting card"
       }
     ]
   }
