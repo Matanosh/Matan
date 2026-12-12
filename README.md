@@ -49,6 +49,17 @@ render.yaml               הגדרות האחסון ב־Render
 
 האתר הוא אתר סטטי (HTML, CSS ו־JS, בלי שלב build) שמתארח ב־Render. ההעלאה נעשית מהענף `main`. ההגדרות נמצאות ב־[render.yaml](render.yaml) והפרטים ב־[hosting-and-domain](docs/wiki/hosting-and-domain.md).
 
+## הכלים של Claude בפרויקט
+
+| מה | איפה | כמה |
+|---|---|---|
+| סקילים (כישורים מוכנים) | `.claude/skills/` | 76: מסמכים ו־PDF, עיצוב, שיווק ורשתות בישראל, ווטסאפ וטלגרם לעסקים, ועוד. רישיונות ב־[THIRD_PARTY_NOTICES](.claude/skills/THIRD_PARTY_NOTICES.md) |
+| סוכנים מומחים | `.claude/agents/` | 288, עם [אינדקס בעברית](docs/agents/the-agency-roster.he.md) |
+| תוספים (plugins) | `.claude/settings.json` | 44 חבילות, כולל SEO |
+| מקורות נתונים ישראליים | `.mcp.json` | data.gov.il, שערי בנק ישראל, הלמ״ס. Claude מבקש אישור בשימוש הראשון |
+| כללים אוטומטיים | `.claude/hooks/` | חסימת עריכה של דפים מתורגמים, בניית תרגום אוטומטית, בדיקת עיצוב |
+| חוקת הפרויקט | `.specify/memory/constitution.md` | 5 העקרונות שכל שינוי חייב לעמוד בהם |
+
 ## למפתחים ול־Claude
 
 הפקודות הרלוונטיות, מתוך תיקיית הפרויקט:

@@ -19,3 +19,10 @@ Where each kind of file lives:
 Before each commit, run `python3 tools/check_images.py`. It finds missing files, unused files, duplicates and badly named project images.
 
 Related: [hosting-and-domain](hosting-and-domain.md).
+
+## Claude tooling (2026-12-12)
+
+- Merged into main from earlier session branches: israeli-social-content (PR 8), israeli-telegram-business-bot, algorithm-mode and tools/docx-review-writer-generic (PR 4), Kapso WhatsApp skills (PR 3; real files in `.agents/skills/`, symlinked from `.claude/skills/`), spec-kit skills with `.specify/` and the project constitution, the claude-seo plugin, and the craft design skills (skills only).
+- Not merged: the Azure presentation pages and homepage changes on ccr-d459e5b6-0oxm02 (site content, needs the owner's review), and hebrew-document-generator (already installed for the owner as a plugin; a second copy would duplicate it).
+- `.mcp.json` combines three Israeli data servers (data-gov-il, boi-exchange, israel-statistics), versions pinned, `-y` so npx never waits for input. Each needs one approval on first use.
+- Every skill has a valid SKILL.md whose `name` matches its folder; the three hooks were run against sample input and work.
