@@ -32,6 +32,13 @@
         "source": "github",
         "repo": "alirezarezvani/claude-skills"
       }
+    },
+    "agricidaniel-claude-seo": {
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo",
+        "ref": "v2.7.1"
+      }
     }
   },
   "enabledPlugins": {
@@ -77,6 +84,7 @@
     "compliance-os@claude-code-skills": true,
     "agent-launcher-skills@claude-code-skills": true,
     "loop-library@claude-code-skills": true,
-    "agenthub@claude-code-skills": true
+    "agenthub@claude-code-skills": true,
+    "claude-seo@agricidaniel-claude-seo": true
   }
 }
