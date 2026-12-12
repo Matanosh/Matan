@@ -10,6 +10,7 @@
 - 2026-11-24: Asked for the NEO Beit Shemesh film in "normal size, not Reels size", and on a follow-up question chose horizontal 16:9 (session transcript). Ask about format at the start of each new film rather than assuming vertical.
 - 2026-11-24: Wants a beautiful location map in every project film; for Bat Yam, the light-rail map with an arrow from the project to Rothschild station (session transcript).
 - 2026-11-24: Owner complained, not for the first time, that replies came in English. Rule: every reply to the owner is in Hebrew, including short status notes and replies after automatic system checks. (session transcript)
+- 2026-12-10: Nothing the agents make goes live or out (site, ads, messages) until the owner has seen the result and approved it. (session transcript)
 - 2026-12-12: Asked for everything to be organised "at the level of a CEO of the biggest company"; delegated the tooling decisions ("you're the professional").
 
 Related: [open-items](open-items.md), [site-conventions](site-conventions.md).
