@@ -8,3 +8,4 @@
 - 2026-12-12: Deploy branch moved from ccr-c38204d4-t5wcpg to `main` (render.yaml and the Render Blueprint `exs-dbsf7qmi0phs73cv8mr0`). First deploy from `main` (commit 4fa9c74) went live at 12:37 UTC; site files identical to the previous live deploy f3f4c4f. The old branch was kept as a fallback. The GitHub default branch could not be changed from the Claude environment (settings writes blocked) and is still the old branch.
 
 Related: [open-items](open-items.md).
+- 2026-11-25: Open Graph, Twitter card and canonical tags on all 12 pages now point at https://global.msgp.co.il (set once in tools/social_meta.py). Share previews only show the image once that domain is live.
