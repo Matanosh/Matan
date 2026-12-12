@@ -13,6 +13,7 @@ Sorted by who has to act next. Each item keeps the date it was opened; "Checked 
 | 2026-11-15 | Hero images not sharp enough | Larger original renders for SORA, VOXA and Bay (commit cac2ef9). | Not supplied yet. |
 | 2026-11-14 | 12 project films have only partial text descriptions | The video files, so full descriptions can be written (commit a1eb2c9). | Not supplied yet. |
 | 2026-12-12 | GitHub still opens on the old branch | In GitHub: Settings → General → Default branch → switch to `main`. The site already deploys from `main`. | Old branch is still the default. |
+| 2026-11-24 | NEO reel (Beit Shemesh) | Remaining floor plans (only Type D on hand). The Drive folder "NEO בית שמש" was not visible to Claude. See [marketing-films](marketing-films.md). | Not checked. |
 | (found 2026-12-12) | Country cards for Portugal, Romania and Georgia have no photo | A photo for each country. The places are already marked in `index.html`. | Empty placeholders. |
 
 ## Waiting on a third party
