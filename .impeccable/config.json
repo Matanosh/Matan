@@ -99,6 +99,15 @@
         ],
         "createdAt": "2026-11-24T07:40:14.152Z",
         "reason": "Claude: the glow is the moving construction scan-line in a video frame (a literal light effect in motion), not a UI accent"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dubai.html"
+        ],
+        "createdAt": "2026-12-10T06:07:59.283Z",
+        "reason": "Claude: static scan misses padding from dubai.css/site.css (sections 72-120px block + .wrap gutter, fact rows 22px, chips from site.css); desktop and phone screenshots on 2026-12-10 show ample inset"
       }
     ]
   }
