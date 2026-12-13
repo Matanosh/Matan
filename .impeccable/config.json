@@ -5,5 +5,29 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "home-redesign.html"
+        ],
+        "createdAt": "2026-12-13T12:35:59.867Z",
+        "reason": "Claude triage: only source is .ly-live in the kit's assets/layout/layout.css, a class this page never uses; kit files must not be edited"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "home-redesign.html"
+        ],
+        "createdAt": "2026-12-13T12:35:59.876Z",
+        "reason": "Claude triage: only sources are panel and layout ground rules in kit assets/ui/cards.css and assets/layout/layout.css that this light page never applies; its grounds are flat tokens"
+      }
+    ]
   }
 }
