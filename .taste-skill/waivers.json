@@ -1,0 +1,4 @@
+[
+  { "check": "phone-number", "target": "072-2133266", "reason": "the owner gave this number: it is the real MS Group office line (PRODUCT.md, Evidence on Hand), printed exactly as given" },
+  { "check": "phone-number", "target": "tel:+972722133266", "reason": "the tel: link dials the real office number the owner gave (PRODUCT.md), not an invented one" }
+]

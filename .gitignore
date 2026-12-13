@@ -5,3 +5,12 @@ downloads/
 .venv/
 .env
 .claude/settings.local.json
+
+# design-taste-frontend working files (browser profiles, check output, scratch screenshots)
+.taste-skill/chrome-*/
+.taste-skill/consistency-*/
+.taste-skill/gate/
+.taste-skill/gate.json
+.taste-skill/build.done.json
+shots/before/
+shots/layout/

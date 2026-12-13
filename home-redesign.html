@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MS Group Global: ליווי בהשקעות נדל״ן בחו״ל למשקיעים מישראל</title>
+<meta name="description" content="חברת הבת של MS Group מלווה משקיעים מישראל בקניית דירה בקפריסין, פורטוגל, רומניה, גאורגיה, דובאי ומיאמי, מבחירת היעד לפי התקציב ועד קבלת המפתח.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="MS Group Global: הבית שלך להשקעות נדל״ן בחו״ל">
+<meta property="og:description" content="24 פרויקטים בשבע מדינות, וליווי אחד מהתקציב ועד המפתח.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<meta name="theme-color" content="#fbf8f1">
+<!-- <link rel="canonical" href="https://global.msgp.co.il/"> once the domain is connected -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<!-- Preview of the homepage redesign (design-taste-frontend). Not linked from the live site until the owner approves. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<!-- palette: the client's own colours through start.mjs brand (ivory, navy, gold from msgp.co.il);
+     type: dealt newsreader (a text serif with a grotesk), set in the brand's own Hebrew faces of the same kind,
+     Frank Ruhl Libre and Heebo, since no dealt face carries Hebrew -->
+<style>
+:root {
+  --p-bg: #fbf8f1; --p-surface: #f3eee3; --p-ink: #0a1836; --p-muted: #5a6679;
+  --p-accent: #a47b30; --p-accent-ink: #111111; --p-action: #a47b30; --p-action-ink: #111111;
+  --p-inv-bg: #0a1836; --p-inv-surface: #172542; --p-inv-ink: #fbf8f1; --p-inv-muted: #959ba6;
+  --p-inv-accent: #a47b30; --p-inv-accent-ink: #111111; --p-inv-action: #a47b30; --p-inv-action-ink: #111111;
+  --font-display: "Frank Ruhl Libre", "David Libre", Georgia, serif;
+  --font-text: "Heebo", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+  --ly-scale: 1.06;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: the logo image in the bar and the footer -->
+<style>
+  .nav__logo img { height: 36px; width: auto; }
+  .closing .nav__logo img { height: 48px; }
+  @media (max-width: 639px) { .nav__logo img { height: 28px; } }
+  /* right-to-left: the link arrow points the way the text reads */
+  [dir="rtl"] .link::after { content: "\2190"; }
+  @media (hover: hover) and (pointer: fine) { [dir="rtl"] .link:hover::after { transform: translateX(-3px); } }
+  /* the consent checkbox in the form */
+  .field--check { grid-column: 1 / -1; }
+  .field--check .check { display: flex; gap: var(--s-3); align-items: flex-start; font-weight: 400; font-size: var(--t-body); line-height: 1.5; }
+  .field--check .check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--p-ink); }
+  /* the consultation form in one column, so it fills its screen beside the contact rows */
+  #consult .form { grid-template-columns: minmax(0, 1fr); background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-7); }
+  @media (max-width: 639px) { #consult .form { padding: var(--s-5); } }
+  /* tile rows on a phone sit farther apart than a picture from its own name */
+  @media (max-width: 639px) { #projects .grid { row-gap: var(--s-6); } }
+  /* tablet: the stacked splits take two screens; the project tiles turn 4:3 so eight fit two screens */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #journey, #press, #team { --h: 2; }
+    /* the three smaller projects stay three-up on a tablet, not two and a lone wide one */
+    #projects .grid > .tile.tile--portrait { grid-column: auto / span 4; --tile-ratio: 1 / 1; }
+  }
+  @media (max-width: 639px) {
+    #journey, #team { --hm: 2; }
+    #projects .tile--portrait { --tile-ratio: 4 / 3; }
+  }
+  /* stacked team: the six names run long, so the portrait takes a fixed square under them on the second screen */
+  @media (max-width: 1023px) {
+    #team .grid.fill > .frame--fill { flex: 0 0 auto; aspect-ratio: 1 / 1; min-height: 0; }
+  }
+  /* project names in the display face, like every other title on the page */
+  #projects .tile__head h3 { font-family: var(--font-display); font-weight: var(--display-weight); }
+</style>
+</head>
+<body>
+<!-- type: service (an Israeli firm that markets real-estate projects abroad and accompanies the buyer)
+     deal: hero photo, nav nav-centre, close close-type, footer footer-columns, rhythm surface-pairs, buttons solid,
+     mark wordmark (replaced by the client's own logo), grounds none (kind other)
+     palette: the client's brand (start.mjs brand): ivory ground, navy ink, gold action, the colours of msgp.co.il
+     moments: word-highlight in #promise -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">דילוג לתוכן</a>
+    <a class="nav__logo" href="#top" aria-label="MS Group Global, לראש הדף"><img src="assets/img/msgroup-logo-navy.png" alt="" width="494" height="191"></a>
+    <nav class="nav__links" aria-label="ניווט ראשי">
+      <div class="nav__item"><a class="nav__link" href="#journey">ליווי</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">פרויקטים</a></div>
+      <div class="nav__item"><a class="nav__link" href="#team">צוות</a></div>
+      <div class="nav__item"><a class="nav__link" href="#press">תקשורת</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#consult">לתיאום שיחת ייעוץ</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="תפריט"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO (photo): Unity Tower render; the words in the solid box on the start side -->
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="assets/img/projects/unity/unity-hero-2560.webp" alt="מגדלי מגורים חדשים בין עצים ושמיים בהירים" width="2560" height="2560" style="--ly-pos: 50% 30%; --ly-pos-phone: 30% 30%" fetchpriority="high" data-source="client" data-subject="project render">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">הבית שלך להשקעות נדל״ן בחו״ל</h1>
+        <p class="hero__lead">24 פרויקטים בקפריסין, פורטוגל, רומניה, גאורגיה, דובאי, מיאמי ואוקראינה, וליווי אחד מבחירת הדירה לפי התקציב שלך ועד קבלת המפתח.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#consult">לתיאום שיחת ייעוץ</a><a class="btn btn--secondary" href="#projects">לצפייה בפרויקטים</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- word-highlight: one statement, one strong word -->
+  <section class="section statement" id="promise" data-moment="word-highlight" aria-label="המחויבות שלנו">
+    <div class="wrap">
+      <p class="t-label">המחויבות שלנו</p>
+      <p class="mo-wh__text">השקעה בחו״ל לא צריכה להרגיש כמו קפיצה למים. אצלנו יש לך <strong>בית</strong>: צוות אחד, שפה אחת ואחריות אחת, מהשיחה הראשונה ועד שהמפתח בידיים שלך.</p>
+    </div>
+  </section>
+
+  <!-- services-list: the six steps of the accompaniment beside one photograph of a finished project -->
+  <section class="section" id="journey" aria-labelledby="journey-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="journey-h">הליווי שלנו, מהתקציב ועד המפתח</h2>
+          <p>לא מוכרים לך דירה. בונים איתך תוכנית: מה נכון עבורך, בכמה ובאיזו מדינה.</p>
+        </div>
+        <ol class="rows">
+          <li><span class="rows__name">היכרות ותקציב</span><p>שיחה ראשונה בלי התחייבות: כמה רוצים להשקיע, לאיזו מטרה ובאיזה טווח זמן.</p></li>
+          <li><span class="rows__name">בחירת היעד</span><p>משווים איתך בין המדינות שלנו לפי התקציב והמטרה, בלי לרוץ בין חברות.</p></li>
+          <li><span class="rows__name">בדיקת היזם והדירה</span><p>כל יזם עובר בדיקה: איתנות פיננסית, פרויקטים שמסר, עמידה בזמנים ואיכות הבנייה.</p></li>
+          <li><span class="rows__name">מימון</span><p>בנקים בישראל ובמדינת היעד, כפוף לאישור הבנקים ולתנאיהם.</p></li>
+          <li><span class="rows__name">העסקה</span><p>חוזים ותשלומים בעברית ובשקיפות מלאה.</p></li>
+          <li><span class="rows__name">הבנייה והמפתח</span><p>עדכונים לאורך הבנייה, עד שהמפתח עובר לידיים שלך.</p></li>
+        </ol>
+      </div>
+      <div class="span-5 start-8">
+        <div class="frame frame--photo frame--portrait"><img class="frame__img" src="assets/img/projects/navarre/navarre-1-1600.webp" alt="בריכה ומרפסות בפרויקט Navarre בלימסול" loading="lazy" width="1600" height="1071" data-source="client" data-subject="project render"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- projects: six projects from six countries, two large and four portraits, on the surface band -->
+  <section class="section g2 ground-surface" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="projects-h">24 פרויקטים בשבע מדינות</h2>
+          <p>מבחר מהפרויקטים שאנחנו משווקים. את השאר נציג לך בשיחת הייעוץ, לפי התקציב שלך.</p>
+        </div>
+        <div class="grid">
+          <article class="tile tile--wide span-6">
+            <div class="tile__media"><img src="assets/img/projects/sora/sora-1-1600.webp" alt="SORA Beach Residence מהים" loading="lazy" width="1600" height="1280" data-source="client" data-subject="project render"></div>
+            <div class="tile__head"><h3><bdi>SORA Beach Residence</bdi></h3></div>
+            <p class="tile__facts">ראס אל חיימה, איחוד האמירויות</p>
+            <p>בבנייה, החל מ־2,850,000 דירהם</p>
+          </article>
+          <article class="tile tile--wide span-6">
+            <div class="tile__media"><img src="assets/img/projects/azura/azura-1-1600.webp" alt="Azura Residences בלימסול בשקיעה" loading="lazy" width="1600" height="869" data-source="client" data-subject="project render"></div>
+            <div class="tile__head"><h3><bdi>Azura Residences</bdi></h3></div>
+            <p class="tile__facts">לימסול, קפריסין</p>
+            <p>בבנייה, החל מ־220,000 אירו</p>
+          </article>
+        </div>
+      </div>
+      <div class="stack-6">
+      <div class="grid">
+        <article class="tile tile--portrait span-4">
+          <div class="tile__media"><img src="assets/img/projects/almeda/almeda-1-900.webp" alt="בניין Almeda בליסבון" loading="lazy" width="900" height="601" data-source="client" data-subject="project render"></div>
+          <div class="tile__head"><h3><bdi>Almeda</bdi></h3></div>
+          <p class="tile__facts">ליסבון, פורטוגל</p>
+          <p>אוכלס</p>
+        </article>
+        <article class="tile tile--portrait span-4">
+          <div class="tile__media"><img src="assets/img/projects/best-residence/best-residence-1-900.webp" alt="Best Residence בבוקרשט" loading="lazy" width="900" height="677" data-source="client" data-subject="project render"></div>
+          <div class="tile__head"><h3><bdi>Best Residence</bdi></h3></div>
+          <p class="tile__facts">בוקרשט, רומניה</p>
+          <p>אוכלס</p>
+        </article>
+        <article class="tile tile--portrait span-4">
+          <div class="tile__media"><img src="assets/img/projects/gale/gale-7-1600.webp" alt="GALE Miami, מלון ודירות" loading="lazy" width="1600" height="1201" data-source="client" data-subject="project render"></div>
+          <div class="tile__head"><h3><bdi>GALE Miami</bdi></h3></div>
+          <p class="tile__facts">מיאמי, ארה״ב</p>
+          <p>אוכלס</p>
+        </article>
+      </div>
+      <p><a class="link" href="#consult">לקבלת רשימת כל 24 הפרויקטים</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- peek-list: the six people the brief names; the portrait changes to the row under the pointer, the focus or a tap -->
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="team-h">הצוות של <bdi>MS Group Global</bdi></h2>
+              </div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-6">
+          <li data-peek-to="matan" tabindex="0"><span class="rows__name">מתן שטרית</span><p>בעלים ומנכ״ל. שיווק ומימון יזמויות נדל״ן בארץ ובחו״ל.</p></li>
+          <li data-peek-to="haim" tabindex="0"><span class="rows__name">חיים לוזון</span><p>סמנכ״ל קשרי לקוחות ומשקיעים. מגיע מעולם היזמות בנדל״ן, ומחובר למשקיעים בארץ ולתושבי חוץ.</p></li>
+          <li data-peek-to="yoram" tabindex="0"><span class="rows__name">עו״ד יורם שטרית</span><p>עורך דין החברה. עורך דין ונוטריון למעלה מ־35 שנה, ומלווה את החברה מאז 2008.</p></li>
+          <li data-peek-to="shahar" tabindex="0"><span class="rows__name">שחר אלוני</span><p>מנהל מכירות בכיר. מנהל פרויקטי נדל״ן בארץ ובחו״ל, עם ניסיון עשיר במשא ומתן.</p></li>
+          <li data-peek-to="shir" tabindex="0"><span class="rows__name">שיר מאור</span><p>מנהלת מכירות. מתמחה בשיווק פרויקטים למגורים ובליווי לקוחות לאורך הרכישה.</p></li>
+          <li data-peek-to="avital" tabindex="0"><span class="rows__name">אביטל גליל</span><p>מנהלת מכירות. בנדל״ן משנת 2021, ושיווקה למעלה מ־500 יחידות דיור.</p></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="matan" src="assets/img/team/matan.webp" alt="מתן שטרית" width="600" height="750" style="object-position: 50% 20%" data-source="client" data-subject="team portrait">
+          <img class="frame__img" data-peek-for="haim" src="assets/img/team/haim.webp" alt="חיים לוזון" width="600" height="750" style="object-position: 50% 20%" data-source="client" data-subject="team portrait" hidden>
+          <img class="frame__img" data-peek-for="yoram" src="assets/img/team/yoram.webp" alt="עו״ד יורם שטרית" width="600" height="750" style="object-position: 50% 20%" data-source="client" data-subject="team portrait" hidden>
+          <img class="frame__img" data-peek-for="shahar" src="assets/img/team/shahar.webp" alt="שחר אלוני" width="600" height="750" style="object-position: 50% 20%" data-source="client" data-subject="team portrait" hidden>
+          <img class="frame__img" data-peek-for="shir" src="assets/img/team/shir.webp" alt="שיר מאור" width="600" height="750" style="object-position: 50% 20%" data-source="client" data-subject="team portrait" hidden>
+          <img class="frame__img" data-peek-for="avital" src="assets/img/team/avital.webp" alt="אביטל גליל" width="600" height="750" style="object-position: 50% 20%" data-source="client" data-subject="team portrait" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- press: TV appearances and articles as one list beside a frame from the TV interview -->
+  <section class="section" id="press" aria-labelledby="press-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="press-h"><bdi>MS Group</bdi> בטלוויזיה ובעיתונות</h2>
+          <p>ראיונות וכתבות על החברה, על הפרויקטים שאנחנו משווקים ועל הדרך שבה אנחנו עובדים.</p>
+        </div>
+        <ul class="rows">
+          <li><a class="rows__name link" href="https://www.youtube.com/watch?v=0wuVvbJpYGg" target="_blank" rel="noopener">מתן שטרית בערוץ 257</a><span class="rows__value">וידאו</span></li>
+          <li><a class="rows__name link" href="https://www.youtube.com/watch?v=v-EXaS_0kg4" target="_blank" rel="noopener">מתן שטרית ב״סודות הנדל״ן״</a><span class="rows__value">וידאו</span></li>
+          <li><a class="rows__name link" href="https://www.youtube.com/watch?v=pgeveUh15TU" target="_blank" rel="noopener">בת גלים</a><span class="rows__value">וידאו</span></li>
+          <li><a class="rows__name link" href="assets/press/moadon-30-million.pdf" target="_blank" rel="noopener">מועדון שלושים המיליון</a><span class="rows__value">מגזין פסיפס</span></li>
+          <li><a class="rows__name link" href="assets/press/presale.pdf" target="_blank" rel="noopener">״פריסייל נכון חוסך אלפי שקלים ללקוח״</a><span class="rows__value">ראיון</span></li>
+          <li><a class="rows__name link" href="assets/img/press/clip2-1600.webp" target="_blank" rel="noopener">״בונים השקעה מושכלת ורווחית למשקיעים הסולידיים״</a><span class="rows__value">מוסף נדל״ן</span></li>
+        </ul>
+      </div>
+      <div class="span-5 start-8">
+        <div class="frame frame--photo frame--portrait"><img class="frame__img" src="assets/img/press/presale-800.webp" alt="הכתבה ״פריסייל נכון חוסך אלפי שקלים ללקוח״, עם תמונה של מתן שטרית" loading="lazy" width="621" height="813" data-source="client" data-subject="press clipping"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- booking-form: the consultation request; mailto to the office address the brief gives (no form service yet) -->
+  <section class="section" id="consult" aria-labelledby="consult-h">
+    <div class="wrap grid">
+      <div class="span-6 stack-6">
+        <div class="section-head">
+          <h2 id="consult-h">שיחת ייעוץ ראשונה, בלי התחייבות</h2>
+          <p>השאירו פרטים ונחזור אליכם לשיחה על התקציב, המטרה והיעדים שמתאימים לכם. אפשר גם להתקשר: <a href="tel:+972722133266" dir="ltr">072-2133266</a>.</p>
+        </div>
+        <div class="frame frame--photo" style="--ratio: 66.667%"><img class="frame__img" src="assets/img/projects/waves/waves-2-1600.webp" alt="The Waves Residences בלימסול בערב, עם הבריכה במרכז" loading="lazy" width="1600" height="897" data-source="client" data-subject="project render"></div>
+      </div>
+      <div class="span-6 start-7">
+        <form class="form" action="mailto:office@msgp.co.il" method="post" enctype="text/plain" data-endpoint="" data-sent="בקשת שיחת הייעוץ נשלחה. נחזור אליכם בהקדם." novalidate>
+          <div class="field"><label for="f-name">שם מלא</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>כתבו את השם המלא.</p></div>
+          <div class="field"><label for="f-phone">טלפון</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required aria-describedby="f-phone-err">
+            <p class="field__error" id="f-phone-err" hidden>כתבו מספר טלפון, למשל 050-1234567.</p></div>
+          <div class="field"><label for="f-budget">תקציב משוער להשקעה</label>
+            <select id="f-budget" name="budget">
+              <option value="">בחרו טווח</option>
+              <option>עד 500 אלף ₪</option>
+              <option>500 אלף עד מיליון ₪</option>
+              <option>מיליון עד 2 מיליון ₪</option>
+              <option>מעל 2 מיליון ₪</option>
+              <option>עוד לא יודע/ת</option>
+            </select></div>
+          <div class="field"><label for="f-country">היעד שמעניין אתכם</label>
+            <select id="f-country" name="country">
+              <option value="">עוד לא החלטתי</option>
+              <option>קפריסין</option>
+              <option>פורטוגל</option>
+              <option>רומניה</option>
+              <option>גאורגיה</option>
+              <option>דובאי והאמירויות</option>
+              <option>אוקראינה</option>
+              <option>ארה״ב (מיאמי)</option>
+            </select></div>
+          <div class="field field--check"><label class="check"><input type="checkbox" id="f-privacy" name="privacy" required aria-describedby="f-privacy-err"><span>קראתי את <a href="privacy.html">מדיניות הפרטיות</a> ואני מסכים/ה שתיצרו איתי קשר בנוגע לפנייה.</span></label>
+            <p class="field__error" id="f-privacy-err" hidden>כדי לשלוח צריך לאשר את מדיניות הפרטיות.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">לתיאום שיחת ייעוץ</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">השליחה פותחת הודעת דוא״ל מוכנה למשרד.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">דירה בחו״ל מתחילה בשיחת ייעוץ</h2>
+        <p>שיחה ראשונה בלי התחייבות, בעברית, עם הצוות שילווה אתכם עד המפתח.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#consult">לתיאום שיחת ייעוץ<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M11 6H3"/><path class="m-arrow__head" d="M7.5 2.5 4 6l3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" aria-label="MS Group Global, לראש הדף"><img src="assets/img/msgroup-logo-navy.png" alt="" width="494" height="191"></a>
+          <p class="footer__lede">חברת הבת של <bdi>MS Group</bdi> להשקעות נדל״ן בחו״ל. <bdi>MS Group</bdi> נוסדה ב־2012 ושיווקה 34 פרויקטים ב־15 ערים בישראל.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>ליווי</h3><ul><li><a href="#journey">שלבי הליווי</a></li><li><a href="#promise">המחויבות שלנו</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>פרויקטים</h3><ul><li><a href="#projects">פרויקטים נבחרים</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>צוות</h3><ul><li><a href="#team">הצוות</a></li><li><a href="#press">בתקשורת</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>יצירת קשר</h3><ul><li><a href="mailto:office@msgp.co.il" dir="ltr">office@msgp.co.il</a></li><li>רחוב מצדה, בני ברק</li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 <bdi>MS Group Global</bdi> &nbsp; <a href="privacy.html">מדיניות פרטיות</a> &nbsp; <a href="terms.html">תנאי שימוש</a> &nbsp; <a href="accessibility.html">הצהרת נגישות</a> &nbsp; <a href="en/index.html" hreflang="en" lang="en">English</a> &nbsp; <a href="fr/index.html" hreflang="fr" lang="fr">Français</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
