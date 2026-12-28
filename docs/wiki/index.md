@@ -24,4 +24,5 @@ Historical record kept by the chief-of-staff session. Every claim is dated; page
 ## Research
 - [research-ai-real-estate](research-ai-real-estate.md): AI in real estate, Nov 2026 (points to the full report).
 - `docs/research/geva-4/`: competitor and price survey for Geva 4, Givatayim, 2026-12-28 (page, Excel, and `build.py` that generates both).
+- `docs/research/ein-gadi-14a/`: competitor and price survey for the Contempo project at Ein Gadi 14A, Givatayim, 2026-12-28 (page, Excel, `build.py`; reuses the Geva 4 deal sample).
 - `docs/research/`: all full reports (Israel housing market last 30 days, competitors in marketing property abroad), working notes under `docs/research/notes/`, lead briefs under `docs/research/leads/`.
