@@ -38,3 +38,5 @@
 ## Schedule approval
 
 The owner approved `schedule.json` on 2026-12-29 ("מאשר את הלוח"): 15 items, 30.12 to 1.1, with the AI info label on 01, 04, 06, 07 and 13. It applies to the new Avalanche account only, never to `matansito` or `msgroupproject`. If the dates move, show the owner the new dates first.
+
+**Route changed on 2026-12-29:** the owner chose to have someone in the office upload the items by hand from the upload pack, at the approved times. Nothing is scheduled through vidIQ. Do not schedule these items automatically, or they will be posted twice.
