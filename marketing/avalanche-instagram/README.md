@@ -34,3 +34,7 @@
     node render.mjs
     python3 reels.py <masterclass.mp4>
     python3 preview.py
+
+## Schedule approval
+
+The owner approved `schedule.json` on 2026-12-29 ("מאשר את הלוח"): 15 items, 30.12 to 1.1, with the AI info label on 01, 04, 06, 07 and 13. It applies to the new Avalanche account only, never to `matansito` or `msgroupproject`. If the dates move, show the owner the new dates first.
